@@ -1,5 +1,12 @@
 # Changelog
 
+## [17.1.1](https://github.com/zainadeel/compomo/compare/v17.1.0...v17.1.1) (2026-12-02)
+
+
+### Fixed
+
+* **deps:** update cross-spawn to 7.1.2 ([#742](https://github.com/zainadeel/compomo/issues/742)) ([0de1038](https://github.com/zainadeel/compomo/commit/0de10387fdceff83dc953297949dfc99cec179cd))
+
 ## [17.1.0](https://github.com/zainadeel/compomo/compare/v17.0.0...v17.1.0) (2026-12-02)
 
 
