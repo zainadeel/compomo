@@ -51,6 +51,8 @@
     --ds-responsive-source-dimension-card-width-sm: var(--dimension-card-width-sm);
     --ds-responsive-source-dimension-card-width-md: var(--dimension-card-width-md);
     --ds-responsive-source-dimension-card-width-lg: var(--dimension-card-width-lg);
+    --ds-responsive-source-dimension-card-width-xl: var(--dimension-card-width-xl);
+    --ds-responsive-source-dimension-card-width-2xl: var(--dimension-card-width-2xl);
     --ds-responsive-source-dimension-modal-width-xs: var(--dimension-modal-width-xs);
     --ds-responsive-source-dimension-modal-width-sm: var(--dimension-modal-width-sm);
     --ds-responsive-source-dimension-modal-width-md: var(--dimension-modal-width-md);
@@ -174,6 +176,12 @@
     );
     --dimension-card-width-lg: calc(
       var(--ds-responsive-source-dimension-card-width-lg) * var(--ds-responsive-scale)
+    );
+    --dimension-card-width-xl: calc(
+      var(--ds-responsive-source-dimension-card-width-xl) * var(--ds-responsive-scale)
+    );
+    --dimension-card-width-2xl: calc(
+      var(--ds-responsive-source-dimension-card-width-2xl) * var(--ds-responsive-scale)
     );
     --dimension-modal-width-xs: calc(
       var(--ds-responsive-source-dimension-modal-width-xs) * var(--ds-responsive-scale)
