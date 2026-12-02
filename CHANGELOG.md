@@ -1,5 +1,12 @@
 # Changelog
 
+## [17.1.0](https://github.com/zainadeel/compomo/compare/v17.0.0...v17.1.0) (2026-12-02)
+
+
+### Added
+
+* **deps:** support icomo 8.7 and tokomo 10.2 ([#740](https://github.com/zainadeel/compomo/issues/740)) ([f74b937](https://github.com/zainadeel/compomo/commit/f74b937b77fa4191ab3e20995ee82ccb2494f15a))
+
 ## [17.0.0](https://github.com/zainadeel/compomo/compare/v16.4.1...v17.0.0) (2026-11-13)
 
 
