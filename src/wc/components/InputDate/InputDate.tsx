@@ -83,6 +83,9 @@ export class InputDate {
   private inputEl?: HTMLInputElement;
   private controlEl?: HTMLElement;
   private calendarButton?: HTMLDsButtonUnfilledElement;
+  private calendarEl?: HTMLDsCalendarElement;
+  /** Focus moves into the grid only after the popover is shown and positioned. */
+  private focusCalendarWhenReady = false;
   @State() private formDisabled = false;
   @State() private focused = false;
   @State() private touched = false;
@@ -191,7 +194,14 @@ export class InputDate {
     this.syncFormValue();
   }
 
+  componentDidRender() {
+    if (!this.focusCalendarWhenReady || !this.open || !this.positionReady) return;
+    this.focusCalendarWhenReady = false;
+    void this.calendarEl?.setFocus();
+  }
+
   disconnectedCallback() {
+    this.focusCalendarWhenReady = false;
     this.pickerPopup.disconnect();
     this.positionReady = false;
     this.focused = false;
@@ -295,10 +305,12 @@ export class InputDate {
   private openPicker() {
     if (this.pickerInactive || this.open || !this.el.isConnected) return;
     this.positionReady = false;
+    this.focusCalendarWhenReady = true;
     this.pickerPopup.open();
   }
 
   private closePicker(restore: 'input' | 'button' | false) {
+    this.focusCalendarWhenReady = false;
     this.pickerPopup.close(() => {
       if (restore === 'input') this.inputEl?.focus();
       if (restore === 'button') void this.calendarButton?.setFocus();
@@ -464,12 +476,14 @@ export class InputDate {
             aria-label="Choose date"
           >
             <ds-calendar
+              ref={element => {
+                this.calendarEl = element as HTMLDsCalendarElement | undefined;
+              }}
               selectionMode="single"
               value={this.value}
               min={this.min}
               max={this.max}
               isInactive={pickerInactive}
-              autoFocus
               onDsChange={this.handleCalendarChange}
             />
           </div>

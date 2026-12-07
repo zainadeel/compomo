@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
+  calendarDayInMonth,
   calendarDays,
   calendarMonth,
   calendarMonthLabel,
@@ -25,6 +26,16 @@ describe('calendar grid', () => {
     assert.equal(calendarMonth('2026-09-10'), '2026-09');
     assert.equal(shiftCalendarMonth('2026-01', -1), '2025-12');
     assert.equal(calendarMonthLabel('2026-09'), 'September 2026');
+  });
+
+  it('clamps a day of month to the target month length', () => {
+    assert.equal(calendarDayInMonth('2026-02', 31), '2026-02-28');
+    assert.equal(calendarDayInMonth('2028-02', 31), '2028-02-29');
+    assert.equal(calendarDayInMonth('2100-02', 30), '2100-02-28');
+    assert.equal(calendarDayInMonth('0004-02', 30), '0004-02-29');
+    assert.equal(calendarDayInMonth('2026-04', 31), '2026-04-30');
+    assert.equal(calendarDayInMonth('2026-09', 10), '2026-09-10');
+    assert.equal(calendarDayInMonth('', 10), '');
   });
 
   it('keeps the previous committed range visible while a replacement is pending', () => {

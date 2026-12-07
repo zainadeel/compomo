@@ -89,6 +89,9 @@ export class InputTime {
   private inputEl?: HTMLInputElement;
   private controlEl?: HTMLElement;
   private clockButton?: HTMLDsButtonUnfilledElement;
+  private timePickerEl?: HTMLDsTimePickerElement;
+  /** Focus moves into the hour list only after the popover is shown and positioned. */
+  private focusPickerWhenReady = false;
   @State() private formDisabled = false;
   @State() private focused = false;
   @State() private touched = false;
@@ -197,7 +200,14 @@ export class InputTime {
     this.syncFormValue();
   }
 
+  componentDidRender() {
+    if (!this.focusPickerWhenReady || !this.open || !this.positionReady) return;
+    this.focusPickerWhenReady = false;
+    void this.timePickerEl?.setFocus();
+  }
+
   disconnectedCallback() {
+    this.focusPickerWhenReady = false;
     this.pickerPopup.disconnect();
     this.positionReady = false;
     this.focused = false;
@@ -311,10 +321,12 @@ export class InputTime {
   private openPicker() {
     if (this.pickerInactive || this.open || !this.el.isConnected) return;
     this.positionReady = false;
+    this.focusPickerWhenReady = true;
     this.pickerPopup.open();
   }
 
   private closePicker(restore: 'input' | 'button' | false) {
+    this.focusPickerWhenReady = false;
     this.pickerPopup.close(() => {
       if (restore === 'input') this.inputEl?.focus();
       if (restore === 'button') void this.clockButton?.setFocus();
@@ -479,13 +491,15 @@ export class InputTime {
             aria-label="Choose time"
           >
             <ds-time-picker
+              ref={element => {
+                this.timePickerEl = element as HTMLDsTimePickerElement | undefined;
+              }}
               hourFormat={this.hourFormat}
               value={this.value}
               min={this.min}
               max={this.max}
               step={this.step}
               isInactive={pickerInactive}
-              autoFocus
               onDsChange={this.handleTimeChange}
             />
           </div>
