@@ -1,5 +1,12 @@
 # Changelog
 
+## [17.1.2](https://github.com/zainadeel/compomo/compare/v17.1.1...v17.1.2) (2026-12-09)
+
+
+### Fixed
+
+* focus date and time pickers on open and keep calendar month ([#745](https://github.com/zainadeel/compomo/issues/745)) ([8c9935b](https://github.com/zainadeel/compomo/commit/8c9935b954fe174a849c1915d4bdc537fd1ab10d))
+
 ## [17.1.1](https://github.com/zainadeel/compomo/compare/v17.1.0...v17.1.1) (2026-12-02)
 
 
