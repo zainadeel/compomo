@@ -18,6 +18,7 @@ import {
 } from '../../utils';
 import {
   CALENDAR_WEEKDAYS,
+  calendarDayInMonth,
   calendarDays,
   calendarMonth,
   calendarMonthLabel,
@@ -64,8 +65,11 @@ export class Calendar {
 
   @Watch('value')
   onValueChange() {
-    this.month = calendarMonth(this.anchorDate());
     this.focusedDay = '';
+    // Keep the visible month when the new value still shows in it, e.g. a range
+    // completed after navigating past its start month.
+    if (this.valueDates().some(day => calendarMonth(day) === this.month)) return;
+    this.month = calendarMonth(this.anchorDate());
   }
 
   @Method()
@@ -80,6 +84,14 @@ export class Calendar {
       return calendarToday();
     }
     return isIsoCalendarDate(this.value) ? this.value : calendarToday();
+  }
+
+  private valueDates(): string[] {
+    if (this.selectionMode === 'range') {
+      const parsed = parseDateFilterValue(this.value);
+      return parsed?.kind === 'range' ? [parsed.start, parsed.end] : [];
+    }
+    return isIsoCalendarDate(this.value) ? [this.value] : [];
   }
 
   private isUnavailable(day: string): boolean {
@@ -159,9 +171,9 @@ export class Calendar {
       offset = 6 - new Date(`${day}T00:00:00Z`).getUTCDay();
     } else if (event.key === 'PageUp' || event.key === 'PageDown') {
       const month = shiftCalendarMonth(calendarMonth(day), event.key === 'PageUp' ? -1 : 1);
-      const candidate = `${month}-${day.slice(8, 10)}`;
       event.preventDefault();
-      this.focusDate(isIsoCalendarDate(candidate) ? candidate : `${month}-01`);
+      const target = calendarDayInMonth(month, Number(day.slice(8, 10)));
+      if (target) this.focusDate(target);
       return;
     }
     if (offset === null) return;

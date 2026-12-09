@@ -981,6 +981,7 @@ test('date and time inputs follow Input density, body text, and form association
   await dateField.getByRole('button', { name: 'Choose date' }).click();
   const picker = page.getByRole('dialog', { name: 'Choose date' });
   await expect(picker).toBeVisible();
+  await expect(picker.locator('[data-date-option="2026-09-10"]')).toBeFocused();
   await expect(picker.locator('[data-date-option="2026-08-31"]')).toBeDisabled();
   await expect(picker.locator('[data-date-option="2026-10-01"]')).toBeDisabled();
   const pickerAlignment = await dateField.evaluate(element => {
@@ -1021,6 +1022,11 @@ test('date and time inputs follow Input density, body text, and form association
   await timeField.getByRole('button', { name: 'Choose time' }).click();
   const timePicker = page.getByRole('dialog', { name: 'Choose time' });
   await expect(timePicker).toBeVisible();
+  await expect(
+    timePicker
+      .getByRole('listbox', { name: 'Hour' })
+      .getByRole('option', { name: '9', exact: true })
+  ).toBeFocused();
   const timePickerAlignment = await timeField.evaluate(element => {
     const control = element.querySelector<HTMLElement>('.input-control')!.getBoundingClientRect();
     const popup = element.querySelector<HTMLElement>('.input-time-popup')!.getBoundingClientRect();

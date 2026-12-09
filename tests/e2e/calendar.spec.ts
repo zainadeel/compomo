@@ -154,4 +154,22 @@ test('range selection ignores inactive dates and continues through month navigat
   await end.click();
   await expect(calendar).toHaveJSProperty('value', 'range:2026-09-30/2026-10-03');
   await expect(calendar).toHaveAttribute('data-change-count', '2');
+  await expect(calendar.getByRole('grid')).toHaveAttribute('aria-label', 'October 2026');
+  await expect(end).toBeFocused();
+});
+
+test('page navigation clamps to the last day of a shorter month @cross-browser', async ({
+  page,
+}) => {
+  const calendar = page.locator('#single');
+  await calendar.evaluate(element => {
+    (element as HTMLDsCalendarElement).value = '2026-03-31';
+  });
+  await expect(calendar.getByRole('grid')).toHaveAttribute('aria-label', 'March 2026');
+  await calendar.evaluate(element => (element as HTMLDsCalendarElement).setFocus());
+  const marchLast = calendar.locator('[data-date-option="2026-03-31"]');
+  await expect(marchLast).toBeFocused();
+  await marchLast.press('PageUp');
+  await expect(calendar.getByRole('grid')).toHaveAttribute('aria-label', 'February 2026');
+  await expect(calendar.locator('[data-date-option="2026-02-28"]')).toBeFocused();
 });

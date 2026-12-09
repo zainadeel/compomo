@@ -47,6 +47,17 @@ export function shiftCalendarMonth(value: string, offset: number): string {
   return year >= 1 && year <= 9999 ? date.toISOString().slice(0, 7) : '';
 }
 
+/** The same day of month in `month`, clamped to that month's last day. */
+export function calendarDayInMonth(month: string, day: number): string {
+  if (!isIsoCalendarDate(`${month}-01`) || !Number.isInteger(day)) return '';
+  const [year, monthNumber] = month.split('-').map(Number);
+  // setUTCFullYear avoids Date.UTC mapping years 0-99 onto 1900-1999.
+  const lastOfMonth = new Date(0);
+  lastOfMonth.setUTCFullYear(year, monthNumber, 0);
+  const clamped = Math.min(Math.max(day, 1), lastOfMonth.getUTCDate());
+  return `${month}-${String(clamped).padStart(2, '0')}`;
+}
+
 export function calendarMonthLabel(value: string): string {
   if (!isIsoCalendarDate(`${value}-01`)) return '';
   return MONTH_FORMATTER.format(new Date(`${value}-01T00:00:00Z`));
