@@ -112,7 +112,19 @@ export class Radio {
       state: this.value,
     });
     const missing = this.required && !inactive && !this.hasSelection;
-    setRequiredValidity(this.internals, missing, this.requiredMessage);
+    this.syncValidity(missing);
+  }
+
+  componentDidRender() {
+    // Refresh the anchor after Stencil mounts or replaces the control.
+    if (this.internals.validity.valueMissing) this.syncValidity(true);
+  }
+
+  private syncValidity(missing: boolean) {
+    const anchor = missing
+      ? this.el.querySelector<HTMLElement>('[data-radio-item][tabindex="0"]')
+      : null;
+    setRequiredValidity(this.internals, missing, this.requiredMessage, anchor);
   }
 
   formDisabledCallback(disabled: boolean) {
@@ -146,10 +158,8 @@ export class Radio {
     const items = this.activeItems;
     if (!items.length) return;
 
-    const focused = items.find(item => item === document.activeElement);
-    if (!focused) return;
-
-    const idx = items.indexOf(focused);
+    const idx = items.findIndex(item => item === e.target);
+    if (idx < 0) return;
     let next = -1;
 
     switch (e.key) {

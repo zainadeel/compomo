@@ -1,3 +1,4 @@
+import '/dist/components/ds-button-unfilled.js';
 import '/dist/components/ds-tooltip.js';
 
 await customElements.whenDefined('ds-tooltip');

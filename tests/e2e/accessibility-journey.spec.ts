@@ -7,6 +7,29 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
 });
 
+test('closing Select immediately removes its footer from keyboard navigation @cross-browser', async ({
+  page,
+}) => {
+  const delivery = page.locator('#delivery');
+  const choice = delivery.getByRole('combobox');
+  await choice.press('Enter');
+  const clear = delivery.getByRole('button', { name: 'Clear' });
+  await expect(clear).toBeVisible();
+  await choice.press('ArrowDown');
+  // Probe focus in the same task as Enter, before the next render removes the footer.
+  const retainedFocus = await clear.evaluate(button => {
+    const trigger = document.activeElement;
+    trigger?.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })
+    );
+    button.focus();
+    return document.activeElement === trigger;
+  });
+  expect(retainedFocus).toBe(true);
+  await expect(choice).toHaveAttribute('aria-expanded', 'false');
+  await expect(delivery).toHaveJSProperty('value', 'weekly');
+});
+
 test('keyboard settings journey preserves context through review, cancellation, and save @cross-browser', async ({
   page,
   browserName,

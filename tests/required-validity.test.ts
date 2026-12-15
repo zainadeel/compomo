@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { DEFAULT_REQUIRED_MESSAGE, setRequiredValidity } from '../src/wc/utils/required-validity';
 
 function fakeInternals() {
-  const calls: Array<[ValidityStateFlags, string]> = [];
+  const calls: Array<[ValidityStateFlags, string, HTMLElement?]> = [];
   return {
     internals: {
-      setValidity(flags: ValidityStateFlags, message: string) {
-        calls.push([flags, message]);
+      setValidity(flags: ValidityStateFlags, message: string, anchor?: HTMLElement) {
+        calls.push(anchor ? [flags, message, anchor] : [flags, message]);
       },
     } as unknown as ElementInternals,
     calls,
@@ -25,6 +25,17 @@ describe('setRequiredValidity', () => {
     const { internals, calls } = fakeInternals();
     setRequiredValidity(internals, false, 'Custom message');
     assert.deepEqual(calls, [[{}, '']]);
+  });
+
+  it('anchors only the missing state to the inner control', () => {
+    const { internals, calls } = fakeInternals();
+    const anchor = {} as HTMLElement;
+    setRequiredValidity(internals, true, 'Required', anchor);
+    setRequiredValidity(internals, false, 'Required', anchor);
+    assert.deepEqual(calls, [
+      [{ valueMissing: true }, 'Required', anchor],
+      [{}, ''],
+    ]);
   });
 
   it('exposes a shared default message', () => {

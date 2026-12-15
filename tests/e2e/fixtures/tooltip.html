@@ -56,7 +56,9 @@
 
     <section>
       <ds-tooltip id="aria-tooltip" label="Supplementary label" delay="0">
-        <button id="aria-anchor" aria-describedby="existing-description">ARIA trigger</button>
+        <button id="aria-anchor" tabindex="0" aria-describedby="existing-description">
+          ARIA trigger
+        </button>
       </ds-tooltip>
     </section>
 
@@ -73,17 +75,17 @@
       </ds-tooltip>
     </section>
 
-    <section id="scroll-container">
+    <section id="scroll-container" tabindex="-1">
       <div id="scroll-content">
         <ds-tooltip label="Scrolling label" side="right" delay="0">
-          <button id="scroll-anchor">Scrolling trigger</button>
+          <button id="scroll-anchor" tabindex="0">Scrolling trigger</button>
         </ds-tooltip>
       </div>
     </section>
 
     <section id="resize-row">
       <ds-tooltip label="Resize label" side="bottom" delay="0">
-        <button id="resize-anchor">Resize trigger</button>
+        <button id="resize-anchor" tabindex="0">Resize trigger</button>
       </ds-tooltip>
     </section>
 
@@ -106,6 +108,13 @@
     <section>
       <ds-tooltip label="Touch should not open" delay="0">
         <button id="touch-anchor">Touch trigger</button>
+      </ds-tooltip>
+    </section>
+
+    <section>
+      <button id="before-nested">Before nested</button>
+      <ds-tooltip label="Extra details" delay="0">
+        <ds-button-unfilled label="Details"></ds-button-unfilled>
       </ds-tooltip>
     </section>
 

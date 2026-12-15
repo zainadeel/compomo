@@ -60,7 +60,7 @@ export class PanelSubNav {
   }
 
   private focusItem(id: string) {
-    const item = this.el.querySelector(`[data-panel-sub-nav-id="${id}"]`) as HTMLElement | null;
+    const item = this.el.querySelector<HTMLElement>(`[data-panel-sub-nav-id="${CSS.escape(id)}"]`);
     item?.focus({ preventScroll: true });
   }
 

@@ -46,3 +46,8 @@ export function isTabDivider(item: TabItem): item is TabItemDivider {
 export function getSelectableTabs(tabs: TabItem[]): TabItemTab[] {
   return tabs.filter((t): t is TabItemTab => !isTabDivider(t));
 }
+
+/** Tab ids come from consumers and can contain CSS selector punctuation. */
+export function findTabElement(list: HTMLElement | null, id: string): HTMLElement | null {
+  return list?.querySelector<HTMLElement>(`[data-tab-id="${CSS.escape(id)}"]`) ?? null;
+}

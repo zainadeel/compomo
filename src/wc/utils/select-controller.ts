@@ -11,6 +11,7 @@ import { resolveCssTimeMs } from './resolve-css-time-ms';
 import { TOKEN_DEFAULTS } from './token-defaults';
 import { eventIntersectsComposedBoundary } from './anchored-overlay-interaction-controller';
 import { resolveAnchoredOverlayBoundaryRect } from './anchored-overlay-boundary';
+import { isCompositionKey } from './keyboard-composition';
 import { ConnectionTasks } from './connection-tasks';
 
 type PopupPosition = { x: number; y: number };
@@ -142,6 +143,8 @@ export class SelectController<T extends ChoiceOption> {
   }
 
   openChanged(open: boolean) {
+    // Tab can reach the footer before Stencil removes the closing popup.
+    if (this.popupEl) this.popupEl.inert = !open;
     if (open) {
       this.bindPopupListeners();
       this.schedulePositionUpdate(() => {
@@ -213,6 +216,7 @@ export class SelectController<T extends ChoiceOption> {
   };
 
   handleListKeyDown = (event: KeyboardEvent) => {
+    if (isCompositionKey(event)) return;
     switch (event.key) {
       case 'ArrowDown':
         event.preventDefault();

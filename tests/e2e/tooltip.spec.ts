@@ -1,12 +1,5 @@
 import { expect, test, type Locator } from '@playwright/test';
 
-async function focusByKeyboard(anchor: Locator) {
-  await anchor.evaluate(element => {
-    element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
-    (element as HTMLElement).focus();
-  });
-}
-
 async function waitForPopupPosition(popup: Locator) {
   await expect(popup).toHaveAttribute('data-side', /^(top|right|bottom|left)$/);
   await popup.evaluate(
@@ -28,7 +21,8 @@ test('links aria-describedby only while the popup exists and preserves consumer 
   const anchor = page.locator('#aria-anchor');
   await expect(anchor).toHaveAttribute('aria-describedby', 'existing-description');
 
-  await focusByKeyboard(anchor);
+  await page.keyboard.press('Tab');
+  await expect(anchor).toBeFocused();
   const popup = page.getByRole('tooltip', { name: 'Supplementary label' });
   await expect(popup).toBeVisible();
   await expect(popup).toHaveCSS('border-radius', '2px');
@@ -59,7 +53,9 @@ test('tracks its trigger through nested scrolling and viewport resize @pr-critic
     element.scrollTop = 300;
   });
   const scrollAnchor = page.locator('#scroll-anchor');
-  await focusByKeyboard(scrollAnchor);
+  await scroller.focus();
+  await page.keyboard.press('Tab');
+  await expect(scrollAnchor).toBeFocused();
   const popup = page.getByRole('tooltip', { name: 'Scrolling label' });
   await expect(popup).toBeVisible();
   await waitForPopupPosition(popup);
@@ -74,7 +70,8 @@ test('tracks its trigger through nested scrolling and viewport resize @pr-critic
 
   await page.keyboard.press('Escape');
   const resizeAnchor = page.locator('#resize-anchor');
-  await focusByKeyboard(resizeAnchor);
+  await page.keyboard.press('Tab');
+  await expect(resizeAnchor).toBeFocused();
   const resizePopup = page.getByRole('tooltip', { name: 'Resize label' });
   await expect(resizePopup).toBeVisible();
   await waitForPopupPosition(resizePopup);
@@ -151,4 +148,36 @@ test.describe('touch input', () => {
     await page.locator('#touch-anchor').tap();
     await expect(page.getByRole('tooltip', { name: 'Touch should not open' })).toHaveCount(0);
   });
+});
+
+test('Tab links a nested button to the tooltip and Escape preserves existing descriptions @cross-browser', async ({
+  page,
+}) => {
+  const button = page.getByRole('button', { name: 'Details', exact: true });
+  await button.evaluate(el => el.setAttribute('aria-describedby', 'existing-description'));
+  await page.locator('#before-nested').focus();
+  await page.keyboard.press('Tab');
+  await expect(button).toBeFocused();
+  const tip = page.getByRole('tooltip', { name: 'Extra details' });
+  await expect(tip).toBeVisible();
+  await expect(button).toHaveAccessibleDescription('Existing description Extra details');
+  await page.keyboard.press('Escape');
+  await expect(tip).toHaveCount(0);
+  await expect(button).toBeFocused();
+  await expect(button).toHaveAttribute('aria-describedby', 'existing-description');
+});
+
+test('pointer can rest over a tooltip and leave it with reduced motion @cross-browser', async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('#multiline-anchor').hover();
+  const popup = page.getByRole('tooltip');
+  await waitForPopupPosition(popup);
+  await popup.hover();
+  await page.clock.runFor(1000);
+  await expect(popup).toBeVisible();
+  await page.mouse.move(600, 300);
+  await expect(popup).toHaveCount(0);
 });

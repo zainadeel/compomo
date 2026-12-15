@@ -155,30 +155,39 @@ export class Tooltip {
   private skipEnterAnimation = false;
   private isOpen = false;
   private programmaticAnchor = false;
-  private lastInteractionWasKeyboard = false;
+  private focusTarget: HTMLElement | null = null;
+  private descriptionTarget: HTMLElement | null = null;
+  private hovered = false;
   private pointerEnterHandler = (event: PointerEvent) => {
     if (event.pointerType === 'touch') return;
+    this.hovered = true;
     this.show();
   };
   private pointerLeaveHandler = (event: PointerEvent) => {
     if (event.pointerType === 'touch') return;
-    this.hide();
+    this.hovered = false;
+    if (this.focusTarget || this.closeTimer) return;
+    if (!this.popupEl) {
+      this.hide();
+      return;
+    }
+    // Allow travel across the gap even when reduced motion disables the fade.
+    this.clearTimers();
+    const delay = TOKEN_DEFAULTS.animationDelayShort2;
+    this.delayTimer = setTimeout(() => this.hide(), resolveCssTimeMs(delay, delay));
   };
   private pointerDownHandler = (event: PointerEvent) => {
-    this.lastInteractionWasKeyboard = false;
     if (event.pointerType === 'touch' && (this.isOpen || this.popupEl)) this.hideInstant();
   };
-  private keyDownHandler = () => {
-    this.lastInteractionWasKeyboard = true;
+  private focusHandler = (event: FocusEvent) => {
+    // Tab is dispatched on the previous control. Focus can land inside a slotted host.
+    if (!(event.target instanceof HTMLElement) || !event.target.matches(':focus-visible')) return;
+    this.focusTarget = event.target;
+    this.show();
   };
-  /** focusin/focusout so nested focus targets (e.g. ds-button-* inner button) still open the tip. */
-  private focusHandler = () => {
-    if (this.lastInteractionWasKeyboard || this.anchor?.matches(':focus-visible')) this.show();
-  };
-  private blurHandler: (e: FocusEvent) => void = e => {
-    const next = e.relatedTarget as Node | null;
-    if (next && this.anchor?.contains(next)) return;
-    this.hide();
+  private blurHandler = () => {
+    this.focusTarget = null;
+    if (!this.hovered) this.hide();
   };
   private escapeHandler = (event: KeyboardEvent) => {
     if (event.key !== 'Escape' || !this.isOpen) return;
@@ -210,6 +219,7 @@ export class Tooltip {
     this.unbindAnchor();
     this.clearTimers();
     this.destroyPopup();
+    this.isOpen = false;
   }
 
   @Watch('label')
@@ -314,7 +324,6 @@ export class Tooltip {
     child.addEventListener('pointerenter', this.pointerEnterHandler);
     child.addEventListener('pointerleave', this.pointerLeaveHandler);
     child.addEventListener('pointerdown', this.pointerDownHandler);
-    child.addEventListener('keydown', this.keyDownHandler);
     child.addEventListener('focusin', this.focusHandler);
     child.addEventListener('focusout', this.blurHandler);
   }
@@ -326,30 +335,42 @@ export class Tooltip {
       this.anchor.removeEventListener('pointerenter', this.pointerEnterHandler);
       this.anchor.removeEventListener('pointerleave', this.pointerLeaveHandler);
       this.anchor.removeEventListener('pointerdown', this.pointerDownHandler);
-      this.anchor.removeEventListener('keydown', this.keyDownHandler);
       this.anchor.removeEventListener('focusin', this.focusHandler);
       this.anchor.removeEventListener('focusout', this.blurHandler);
     }
+    this.focusTarget = null;
+    this.hovered = false;
     this.anchor = null;
     this.programmaticAnchor = false;
   }
 
   private linkDescribedBy() {
     if (!this.describedBy || !this.anchor || !this.popupEl) return;
+    const target =
+      this.focusTarget ??
+      (this.anchor.tabIndex >= 0 || this.programmaticAnchor
+        ? this.anchor
+        : (this.anchor.querySelector<HTMLElement>(
+            'button, a[href], input, select, textarea, [tabindex]'
+          ) ?? this.anchor));
+    if (this.descriptionTarget !== target) this.unlinkDescribedBy();
+    this.descriptionTarget = target;
     const ids = new Set(
-      (this.anchor.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean)
+      (target.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean)
     );
     ids.add(this.tooltipId);
-    this.anchor.setAttribute('aria-describedby', Array.from(ids).join(' '));
+    target.setAttribute('aria-describedby', Array.from(ids).join(' '));
   }
 
   private unlinkDescribedBy() {
-    if (!this.anchor) return;
-    const ids = (this.anchor.getAttribute('aria-describedby') ?? '')
+    const target = this.descriptionTarget;
+    if (!target) return;
+    this.descriptionTarget = null;
+    const ids = (target.getAttribute('aria-describedby') ?? '')
       .split(/\s+/)
       .filter(id => id && id !== this.tooltipId);
-    if (ids.length) this.anchor.setAttribute('aria-describedby', ids.join(' '));
-    else this.anchor.removeAttribute('aria-describedby');
+    if (ids.length) target.setAttribute('aria-describedby', ids.join(' '));
+    else target.removeAttribute('aria-describedby');
   }
 
   private handleSlotChange = () => {
@@ -357,7 +378,7 @@ export class Tooltip {
     const slot = this.el.querySelector('slot') as HTMLSlotElement | null;
     const next = (slot?.assignedElements?.()[0] ?? this.el.firstElementChild) as HTMLElement | null;
     if (next === this.anchor || next?.tagName === 'SLOT') return;
-    if (this.isOpen || this.popupEl) this.hideInstant();
+    if (this.popupEl || this.delayTimer) this.hideInstant();
     this.unbindAnchor();
     this.bindAnchor();
   };
@@ -432,8 +453,13 @@ export class Tooltip {
     // Empty label = wrapper present for DOM stability (e.g. PanelNav expand/collapse)
     // but no tip should appear.
     if (!this.label?.trim()) return;
+    const closing = this.closeTimer !== null;
     this.clearTimers();
-    let instant = Date.now() - lastDismissedAt < this.instantReopenMs;
+    if (this.popupEl && !closing) {
+      this.linkDescribedBy();
+      return;
+    }
+    let instant = closing || Date.now() - lastDismissedAt < this.instantReopenMs;
     if (activeTooltip && activeTooltip !== this) {
       activeTooltip.hideInstant();
       instant = true;
@@ -490,8 +516,14 @@ export class Tooltip {
         left: '0',
         top: '0',
         zIndex: 'var(--dimension-z-index-tooltip)',
-        pointerEvents: 'none',
       });
+      if (!this.programmaticAnchor) {
+        tip.addEventListener('pointerenter', this.pointerEnterHandler);
+        tip.addEventListener('pointerleave', this.pointerLeaveHandler);
+      } else {
+        // External owners control disclosure and hit testing (e.g. table cells).
+        tip.style.pointerEvents = 'none';
+      }
       document.body.appendChild(tip);
       this.popupEl = tip;
     }

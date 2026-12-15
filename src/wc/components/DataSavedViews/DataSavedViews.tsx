@@ -1,4 +1,5 @@
 import { Component, Element, Event, EventEmitter, h, Host, Prop, State } from '@stencil/core';
+import { isCompositionKey } from '../../utils/keyboard-composition';
 import type { MenuItemData } from '../Menu/menu-types';
 import type {
   SelectOptionActionDetail,
@@ -284,7 +285,10 @@ export class DataSavedViews {
                 if (this.nameError) this.nameError = '';
               }}
               onKeyDown={(event: KeyboardEvent) => {
-                if (event.key === 'Enter') this.submitDialog();
+                if (event.key !== 'Enter' || isCompositionKey(event) || event.defaultPrevented)
+                  return;
+                event.preventDefault();
+                this.submitDialog();
               }}
             />
           </ds-field>

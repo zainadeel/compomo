@@ -20,7 +20,12 @@ import {
 import type { MenuItemData } from '../Menu/menu-types';
 import { ConnectionTasks } from '../../utils/connection-tasks';
 import { tabsOverflowContainer } from '../BarNav/bar-nav-tabs-menu-utils';
-import { getSelectableTabs, isTabDivider, type TabItemTab } from '../TabGroup/tab-item-utils';
+import {
+  findTabElement,
+  getSelectableTabs,
+  isTabDivider,
+  type TabItemTab,
+} from '../TabGroup/tab-item-utils';
 import {
   availableBarTitleActionMenuIds,
   barTitleActionIdIssues,
@@ -526,8 +531,7 @@ export class BarPageTitle {
 
   private focusVisibleTab(id: string) {
     this.focusedTabId = id;
-    const tab = this.visibleTabListEl?.querySelector(`[data-tab-id="${id}"]`) as HTMLElement | null;
-    tab?.focus({ preventScroll: true });
+    findTabElement(this.visibleTabListEl, id)?.focus({ preventScroll: true });
   }
 
   private findEnabledTab(from: number, step: 1 | -1): number | null {
