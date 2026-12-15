@@ -11,6 +11,7 @@ import {
   State,
   Watch,
 } from '@stencil/core';
+import { isCompositionKey } from '../../utils/keyboard-composition';
 import {
   choicePopupMinWidth,
   resolveChoicePopupAlignOffset,
@@ -247,6 +248,7 @@ export class DataSearch {
   }
 
   private handleKeyDown(event: KeyboardEvent): void {
+    if (isCompositionKey(event)) return;
     if (event.key === '/' && !this.menuOpen && !event.altKey && !event.ctrlKey && !event.metaKey) {
       event.preventDefault();
       this.openMenu(true);

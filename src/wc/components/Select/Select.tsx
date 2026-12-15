@@ -325,6 +325,8 @@ export class Select {
   }
 
   componentDidRender() {
+    // Refresh the anchor after Stencil mounts or replaces the control.
+    if (this.internals.validity.valueMissing) this.syncValidity(true);
     this.observeFooterContent();
     this.scheduleFooterSummaryMeasurement();
   }
@@ -373,7 +375,7 @@ export class Select {
       setFormControlValue(this.internals, value, { inactive, state: this.scalarValue });
     }
     const missing = this.required && !inactive && !this.hasSelection;
-    setRequiredValidity(this.internals, missing, this.requiredMessage);
+    this.syncValidity(missing);
     this.controller.optionsChanged();
   }
 
@@ -403,6 +405,11 @@ export class Select {
   @Watch('activeIndex')
   onActiveIndexChange() {
     this.controller.activeIndexChanged();
+  }
+
+  private syncValidity(missing: boolean) {
+    const anchor = missing ? this.el.querySelector<HTMLElement>('button[role="combobox"]') : null;
+    setRequiredValidity(this.internals, missing, this.requiredMessage, anchor);
   }
 
   formDisabledCallback(disabled: boolean) {

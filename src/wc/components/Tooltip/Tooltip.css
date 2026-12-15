@@ -9,7 +9,7 @@
   border-radius: var(--ds-radius-tooltip-control, var(--dimension-radius-025));
   box-shadow: var(--effect-elevation-elevated-floating);
   white-space: nowrap;
-  pointer-events: none;
+  pointer-events: auto;
   animation: tooltipFadeIn var(--effect-motion-short-2) forwards;
   will-change: transform;
   backface-visibility: hidden;
@@ -22,6 +22,7 @@
 }
 
 .tooltip-popup--closing {
+  pointer-events: none;
   animation: tooltipFadeOut var(--effect-motion-short-3) forwards;
 }
 

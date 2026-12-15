@@ -16,7 +16,9 @@ export const DEFAULT_REQUIRED_MESSAGE = 'This field is required.';
 export function setRequiredValidity(
   internals: ElementInternals,
   missing: boolean,
-  message: string
+  message: string,
+  anchor?: HTMLElement | null
 ): void {
-  internals.setValidity(missing ? { valueMissing: true } : {}, missing ? message : '');
+  if (missing) internals.setValidity({ valueMissing: true }, message, anchor ?? undefined);
+  else internals.setValidity({}, '');
 }

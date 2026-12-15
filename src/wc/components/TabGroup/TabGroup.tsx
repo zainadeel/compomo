@@ -11,6 +11,7 @@ import {
 } from '@stencil/core';
 import { controlWidthClass, CONTROL_TEXT_VARIANT, type ControlWidth } from '../../utils';
 import {
+  findTabElement,
   getSelectableTabs,
   isTabDivider,
   type TabGroupItem,
@@ -72,8 +73,7 @@ export class TabGroup {
   }
 
   private focusTab(id: string) {
-    const btn = this.el.querySelector(`[data-tab-id="${id}"]`) as HTMLElement | null;
-    btn?.focus({ preventScroll: true });
+    findTabElement(this.el, id)?.focus({ preventScroll: true });
   }
 
   /** Keep focus on the selected tab when value changes externally (e.g. BarNav menu). */
@@ -91,7 +91,7 @@ export class TabGroup {
       const focusId = this.selectableTabs.some(tab => tab.id === next && !tab.isInactive)
         ? next
         : this.focusableTabId;
-      const nextTab = this.el.querySelector(`[data-tab-id="${focusId}"]`) as HTMLElement | null;
+      const nextTab = findTabElement(this.el, focusId);
       if (nextTab) {
         nextTab.focus({ preventScroll: true });
       } else {

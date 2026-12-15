@@ -447,3 +447,54 @@ test('empty repeated state clears selections and malformed checkbox state is ign
   await expect(page.locator('#check')).toHaveJSProperty('indeterminate', false);
   expect((await inspectAll(page)).map(info => info.changes)).toEqual(cases.map(() => 0));
 });
+
+test('native validation focuses the first missing choice after options and triggers change @cross-browser', async ({
+  page,
+}) => {
+  const radio = page.locator('#radio');
+  const select = page.locator('#select');
+  await radio.evaluate((el: HTMLDsRadioElement) => {
+    el.required = true;
+    el.options = [
+      { value: 'a', label: 'Unavailable', isInactive: true },
+      { value: 'c', label: 'New choice' },
+    ];
+  });
+  await select.evaluate((el: HTMLDsSelectElement) => {
+    el.required = true;
+    el.value = '';
+    el.collapseLabel = true;
+  });
+  const choice = radio.getByRole('radio', { name: 'New choice' });
+  await expect(choice).toHaveAttribute('tabindex', '0');
+  const submit = async () => {
+    await page.locator('#after').focus();
+    await page.locator('#owner').evaluate((form: HTMLFormElement) => form.requestSubmit());
+  };
+  await submit();
+  await expect(choice).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(choice).toHaveAttribute('aria-checked', 'true');
+  await submit();
+  await expect(select.getByRole('combobox')).toBeFocused();
+});
+
+test('radio keyboard selection follows focus inside a consumer shadow root @cross-browser', async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    const root = document.body
+      .appendChild(document.createElement('div'))
+      .attachShadow({ mode: 'open' });
+    const radio = document.createElement('ds-radio');
+    radio.options = [
+      { label: 'North', value: 'n' },
+      { label: 'South', value: 's' },
+    ];
+    root.append(radio);
+  });
+  await page.getByRole('radio', { name: 'North' }).press('ArrowRight');
+  const south = page.getByRole('radio', { name: 'South' });
+  await expect(south).toBeFocused();
+  await expect(south).toHaveAttribute('aria-checked', 'true');
+});

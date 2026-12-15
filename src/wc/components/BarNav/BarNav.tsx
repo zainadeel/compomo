@@ -12,7 +12,12 @@ import {
 import type { NavChromeStyle } from '../../shell/nav-chrome';
 import { ConnectionTasks } from '../../utils/connection-tasks';
 import type { MenuItemData } from '../Menu/menu-types';
-import { getSelectableTabs, isTabDivider, type TabItemTab } from '../TabGroup/tab-item-utils';
+import {
+  findTabElement,
+  getSelectableTabs,
+  isTabDivider,
+  type TabItemTab,
+} from '../TabGroup/tab-item-utils';
 import type { BarNavTab } from './bar-nav-types';
 import { deriveBarNavValueFromUrl, shouldResyncBarNavProps } from './bar-nav-utils';
 import {
@@ -570,16 +575,12 @@ export class BarNav {
 
   /** Move focus to the selected tab in the visible tab group (after expand). */
   private focusVisibleSelectedTab() {
-    const tab = this.visibleTabListEl?.querySelector(
-      `[data-tab-id="${this.effectiveValue}"]`
-    ) as HTMLElement | null;
-    tab?.focus({ preventScroll: true });
+    findTabElement(this.visibleTabListEl, this.effectiveValue)?.focus({ preventScroll: true });
   }
 
   private focusVisibleTab(id: string) {
     this.focusedTabId = id;
-    const tab = this.visibleTabListEl?.querySelector(`[data-tab-id="${id}"]`) as HTMLElement | null;
-    tab?.focus({ preventScroll: true });
+    findTabElement(this.visibleTabListEl, id)?.focus({ preventScroll: true });
   }
 
   private focusLastVisibleTab() {
