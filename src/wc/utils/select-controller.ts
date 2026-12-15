@@ -143,6 +143,8 @@ export class SelectController<T extends ChoiceOption> {
   }
 
   openChanged(open: boolean) {
+    // Tab can reach the footer before Stencil removes the closing popup.
+    if (this.popupEl) this.popupEl.inert = !open;
     if (open) {
       this.bindPopupListeners();
       this.schedulePositionUpdate(() => {
