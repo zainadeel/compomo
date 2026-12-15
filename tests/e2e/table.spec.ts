@@ -30,13 +30,6 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
 });
 
-async function focusByKeyboard(anchor: Locator) {
-  await anchor.evaluate(element => {
-    element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
-    (element as HTMLElement).focus();
-  });
-}
-
 async function expectImageColumnToHugPreview(cell: Locator) {
   const difference = await cell.evaluate(element => {
     const preview = element.querySelector<HTMLElement>('.ds-table__cell-image')!;
@@ -469,7 +462,8 @@ test('shows dotted header help on the column label without a second control', as
   await score.locator('[data-sort-control="label"]').click();
   await expect(score).toHaveAttribute('aria-sort', 'ascending');
 
-  await focusByKeyboard(vehicle.locator('.ds-table__header-labels'));
+  await table.getByRole('button', { name: 'Sort Status ascending' }).press('Tab');
+  await expect(vehicle.locator('.ds-table__header-labels')).toBeFocused();
   await expect(page.getByRole('tooltip', { name: 'Assigned vehicle identifier.' })).toBeVisible();
 });
 
