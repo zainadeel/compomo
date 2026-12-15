@@ -570,6 +570,18 @@ test(
   }
 );
 
+test('modal preserves focus moved to a footer action during opening @cross-browser', async ({
+  page,
+}) => {
+  await page.locator('#modal').evaluate(async (modal: HTMLDsModalElement) => {
+    // Move focus before the first paint, as a fast keyboard user or app can do.
+    modal.open = true;
+    await modal.querySelector<HTMLDsButtonFilledElement>('#modal-save')!.setFocus();
+    await new Promise(resolve => requestAnimationFrame(resolve));
+  });
+  await expect(page.getByRole('button', { name: 'Save', exact: true })).toBeFocused();
+});
+
 test('modal Escape dismissal remains authoritative while its close tooltip is open @cross-browser', async ({
   page,
 }) => {
