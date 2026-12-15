@@ -55,12 +55,28 @@ test('keyboard settings journey preserves context through review, cancellation, 
   await expect(dialog).toContainText('Fleet team: weekly');
   await page.keyboard.press('Escape');
   await expect(review).toBeFocused();
+  const status = page.getByRole('status');
+  await expect(status).toBeEmpty();
   await expect(name).toHaveValue('Fleet team');
+  // A live region outside an open modal is inert. The final text alone can't
+  // tell us whether the update was exposed to assistive technology.
+  const announcements = await status.evaluateHandle(region => {
+    const updates: { text: string; modal: boolean }[] = [];
+    new MutationObserver(() => {
+      if (region.textContent) {
+        updates.push({ text: region.textContent, modal: !!document.querySelector('dialog:modal') });
+      }
+    }).observe(region, { childList: true, subtree: true, characterData: true });
+    return updates;
+  });
   await page.keyboard.press('Enter');
   await dialog.getByRole('button', { name: 'Save changes' }).focus();
   await page.keyboard.press('Enter');
   await expect(dialog).toBeHidden();
-  await expect(page.getByRole('status')).toHaveText('Notification settings saved.');
+  await expect(status).toHaveText('Notification settings saved.');
+  expect(await announcements.jsonValue()).toEqual([
+    { text: 'Notification settings saved.', modal: false },
+  ]);
   await expect(review).toBeFocused();
 });
 

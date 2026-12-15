@@ -25,6 +25,28 @@ verbosity settings and input method; version names alone do not prove coverage.
 The PR reviewer may adjust the matrix when the consuming product has a more
 specific support policy.
 
+## Where to start
+
+After `npm run build`, serve the local fixtures with
+`npx vite --config tests/e2e/vite.config.mts --host 127.0.0.1 --port 5199 --strictPort`.
+Open each path on that server in a fresh tab. Use Option+Tab in Safari if Tab
+skips buttons.
+
+- `/shell-managed.html` — Identify the selected Overview tab. Toggle Agents,
+  return to the tab list, visit History, and return to Overview.
+- `/accessibility-journey.html` — Clear Display name and submit. Recover with
+  a name, choose Weekly summary, and open Review changes. Cancel with Escape,
+  then reopen and save. Listen for one confirmation after focus returns.
+- `/accessibility-overlays.html` — Open Actions, arrow from Edit to Delete,
+  and escape. Open the modal and cycle in both directions before dismissing.
+- `/table.html#virtual` — Focus Virtual drivers scroll area. Page down until the
+  first rows change. Check column context, selection, and the row number on
+  a newly mounted row. Use `/table.html#loading` for the loading state.
+- `/accessibility-chat.html` — Read the dispatch prompt and ask when truck 42
+  will arrive. Listen through the scripted reply. Verify the question precedes
+  the answer, focus stays in the composer, and completion is announced once.
+  Submit again and stop the reply. No message leaves the browser.
+
 ## Reproducible listening pass
 
 1. Build and serve the rendered fixtures with the Vite command from
