@@ -1,5 +1,12 @@
 # Changelog
 
+## [17.1.3](https://github.com/zainadeel/compomo/compare/v17.1.2...v17.1.3) (2026-12-15)
+
+
+### Fixed
+
+* preserve text composition, validation focus and tooltip access ([#747](https://github.com/zainadeel/compomo/issues/747)) ([5d6bb0d](https://github.com/zainadeel/compomo/commit/5d6bb0d6afae3aeac1c6a62670e9c476e45b0500))
+
 ## [17.1.2](https://github.com/zainadeel/compomo/compare/v17.1.1...v17.1.2) (2026-12-09)
 
 
