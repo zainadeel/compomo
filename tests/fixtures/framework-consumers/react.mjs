@@ -1,11 +1,22 @@
 import '@ds-mo/tokens/css';
 import { createElement as h, createRef, StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { DsImagePanZoom, DsInput, DsModal, DsButtonFilled, DsShellApp } from '@ds-mo/ui/react';
+import { createUploadOwner } from './upload.mjs';
+import {
+  DsFileUpload,
+  DsImagePanZoom,
+  DsInput,
+  DsModal,
+  DsButtonFilled,
+  DsShellApp,
+} from '@ds-mo/ui/react';
 
 const inputRef = createRef();
 const state = { events: [], inputRef };
 function Consumer() {
+  const [files, setFiles] = useState([]);
+  const [upload] = useState(() => createUploadOwner(setFiles));
+  state.upload = upload;
   const [value, setValue] = useState('initial');
   const [mounted, setMounted] = useState(true);
   const [open, setOpen] = useState(false);
@@ -39,6 +50,13 @@ function Consumer() {
         onDsViewChange: event => {
           state.zoom = event.detail.zoom;
         },
+      }),
+      h(DsFileUpload, {
+        multiple: true,
+        accept: '.pdf',
+        items: files,
+        onDsFileSelect: upload.select,
+        onDsFileAction: upload.action,
       }),
       h('output', { id: 'value' }, value)
     )

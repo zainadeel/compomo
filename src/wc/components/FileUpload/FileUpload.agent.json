@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../../agent/schemas/component-agent.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "component:ds-file-upload",
+  "kind": "component",
+  "package": "@ds-mo/ui",
+  "tag": "ds-file-upload",
+  "audience": "general",
+  "status": "experimental",
+  "summary": "Select files, validate a batch and manage application-controlled transfers.",
+  "useWhen": [
+    "People need to choose or drop attachments and track or correct individual transfers."
+  ],
+  "avoidWhen": [
+    "The task only needs links to existing attachments.",
+    "A native form submission without an application-managed transfer queue is sufficient."
+  ],
+  "alternatives": [
+    {
+      "when": "A conversation displays existing attachments.",
+      "component": "component:ds-attachment-list",
+      "reason": "A static list of metadata and links avoids presenting upload controls."
+    }
+  ],
+  "accessibility": [
+    "Give each group a meaningful label. The native file chooser is the keyboard and touch alternative to dropping files.",
+    "Validation and transfer state changes are announced separately from progress. Each action identifies its file."
+  ],
+  "states": [
+    "The application owns stable IDs, transfer state, progress, retries, previews and thumbnail URL lifetimes. On removal, stop any queued or active transfer and remove the item. Ignore stale transfer callbacks and validate files again on the server.",
+    "Only completed files with preview enabled offer Preview, including in read-only mode. Disabling the group suppresses all actions."
+  ],
+  "responsiveBehavior": [
+    "Use a list for filenames and transfer details or tiles for visual review. Controls wrap as space narrows."
+  ],
+  "styling": {
+    "rationale": "The application sizes the host. The component owns picker, row, thumbnail, feedback and progress styling.",
+    "protected": [],
+    "customProperties": []
+  }
+}

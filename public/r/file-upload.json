@@ -1,0 +1,314 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-upload",
+  "title": "FileUpload",
+  "description": "Select files, validate a batch and manage application-controlled transfers.",
+  "type": "registry:ui",
+  "meta": {
+    "library": "@ds-mo/ui",
+    "distribution": "npm",
+    "storybook": "https://zainadeel.github.io/compomo/?path=/story/file-upload",
+    "source": "src/wc/components/FileUpload/FileUpload.tsx",
+    "intentStatus": "complete",
+    "intent": {
+      "audience": "general",
+      "status": "experimental",
+      "summary": "Select files, validate a batch and manage application-controlled transfers.",
+      "useWhen": [
+        "People need to choose or drop attachments and track or correct individual transfers."
+      ],
+      "avoidWhen": [
+        "The task only needs links to existing attachments.",
+        "A native form submission without an application-managed transfer queue is sufficient."
+      ],
+      "alternatives": [
+        {
+          "when": "A conversation displays existing attachments.",
+          "component": "component:ds-attachment-list",
+          "reason": "A static list of metadata and links avoids presenting upload controls."
+        }
+      ],
+      "accessibility": [
+        "Give each group a meaningful label. The native file chooser is the keyboard and touch alternative to dropping files.",
+        "Validation and transfer state changes are announced separately from progress. Each action identifies its file."
+      ],
+      "states": [
+        "The application owns stable IDs, transfer state, progress, retries, previews and thumbnail URL lifetimes. On removal, stop any queued or active transfer and remove the item. Ignore stale transfer callbacks and validate files again on the server.",
+        "Only completed files with preview enabled offer Preview, including in read-only mode. Disabling the group suppresses all actions."
+      ],
+      "responsiveBehavior": [
+        "Use a list for filenames and transfer details or tiles for visual review. Controls wrap as space narrows."
+      ],
+      "styling": {
+        "rationale": "The application sizes the host. The component owns picker, row, thumbnail, feedback and progress styling.",
+        "protected": [],
+        "customProperties": []
+      }
+    },
+    "api": {
+      "props": {
+        "accept": {
+          "type": "string",
+          "resolvedType": "string",
+          "attribute": "accept",
+          "default": "''",
+          "required": false,
+          "mutable": false,
+          "description": "Comma-separated extensions, MIME types or media wildcards. Include extensions for files without a known MIME type."
+        },
+        "disabled": {
+          "type": "boolean",
+          "resolvedType": "boolean",
+          "attribute": "disabled",
+          "default": "false",
+          "required": false,
+          "mutable": false,
+          "description": "Disable selection, drops and all item actions."
+        },
+        "items": {
+          "type": "FileUploadItem[]",
+          "resolvedType": "FileUploadItem[]",
+          "default": "[]",
+          "required": false,
+          "mutable": false,
+          "description": "Replace the array on change. The latest owner snapshot is authoritative."
+        },
+        "label": {
+          "type": "string",
+          "resolvedType": "string",
+          "attribute": "label",
+          "default": "'Attachments'",
+          "required": false,
+          "mutable": false,
+          "description": "Visible group label, also identifies the native file chooser."
+        },
+        "layout": {
+          "type": "'list' | 'tiles'",
+          "resolvedType": "\"list\" | \"tiles\"",
+          "attribute": "layout",
+          "default": "'list'",
+          "required": false,
+          "mutable": false,
+          "description": "Use tiles to emphasize thumbnails."
+        },
+        "maxFileSize": {
+          "type": "number",
+          "resolvedType": "number | undefined",
+          "attribute": "max-file-size",
+          "required": false,
+          "mutable": false,
+          "description": "Inclusive per-file limit in bytes."
+        },
+        "maxFiles": {
+          "type": "number",
+          "resolvedType": "number | undefined",
+          "attribute": "max-files",
+          "required": false,
+          "mutable": false,
+          "description": "Total file count including queued, failed and cancelled items."
+        },
+        "multiple": {
+          "type": "boolean",
+          "resolvedType": "boolean",
+          "attribute": "multiple",
+          "default": "false",
+          "required": false,
+          "mutable": false,
+          "description": "Allow more than one file in the list and picker."
+        },
+        "readOnly": {
+          "type": "boolean",
+          "resolvedType": "boolean",
+          "attribute": "read-only",
+          "default": "false",
+          "required": false,
+          "mutable": false,
+          "description": "Hide selection and editing actions. Completed files can still offer previews."
+        }
+      },
+      "events": [
+        {
+          "name": "dsFileAction",
+          "detail": "FileUploadAction",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "description": "Request a file operation by ID. On removal, the owner stops any pending transfer and removes the item."
+        },
+        {
+          "name": "dsFileSelect",
+          "detail": "FileUploadSelection",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "description": "Accepted files and rejections in selection order. The owner assigns IDs and updates items."
+        }
+      ],
+      "methods": [],
+      "slots": []
+    },
+    "props": {
+      "accept": {
+        "type": "string",
+        "resolvedType": "string",
+        "attribute": "accept",
+        "default": "''",
+        "required": false,
+        "mutable": false,
+        "description": "Comma-separated extensions, MIME types or media wildcards. Include extensions for files without a known MIME type."
+      },
+      "disabled": {
+        "type": "boolean",
+        "resolvedType": "boolean",
+        "attribute": "disabled",
+        "default": "false",
+        "required": false,
+        "mutable": false,
+        "description": "Disable selection, drops and all item actions."
+      },
+      "items": {
+        "type": "FileUploadItem[]",
+        "resolvedType": "FileUploadItem[]",
+        "default": "[]",
+        "required": false,
+        "mutable": false,
+        "description": "Replace the array on change. The latest owner snapshot is authoritative."
+      },
+      "label": {
+        "type": "string",
+        "resolvedType": "string",
+        "attribute": "label",
+        "default": "'Attachments'",
+        "required": false,
+        "mutable": false,
+        "description": "Visible group label, also identifies the native file chooser."
+      },
+      "layout": {
+        "type": "'list' | 'tiles'",
+        "resolvedType": "\"list\" | \"tiles\"",
+        "attribute": "layout",
+        "default": "'list'",
+        "required": false,
+        "mutable": false,
+        "description": "Use tiles to emphasize thumbnails."
+      },
+      "maxFileSize": {
+        "type": "number",
+        "resolvedType": "number | undefined",
+        "attribute": "max-file-size",
+        "required": false,
+        "mutable": false,
+        "description": "Inclusive per-file limit in bytes."
+      },
+      "maxFiles": {
+        "type": "number",
+        "resolvedType": "number | undefined",
+        "attribute": "max-files",
+        "required": false,
+        "mutable": false,
+        "description": "Total file count including queued, failed and cancelled items."
+      },
+      "multiple": {
+        "type": "boolean",
+        "resolvedType": "boolean",
+        "attribute": "multiple",
+        "default": "false",
+        "required": false,
+        "mutable": false,
+        "description": "Allow more than one file in the list and picker."
+      },
+      "readOnly": {
+        "type": "boolean",
+        "resolvedType": "boolean",
+        "attribute": "read-only",
+        "default": "false",
+        "required": false,
+        "mutable": false,
+        "description": "Hide selection and editing actions. Completed files can still offer previews."
+      }
+    },
+    "events": [
+      {
+        "name": "dsFileAction",
+        "detail": "FileUploadAction",
+        "bubbles": true,
+        "cancelable": true,
+        "composed": true,
+        "description": "Request a file operation by ID. On removal, the owner stops any pending transfer and removes the item."
+      },
+      {
+        "name": "dsFileSelect",
+        "detail": "FileUploadSelection",
+        "bubbles": true,
+        "cancelable": true,
+        "composed": true,
+        "description": "Accepted files and rejections in selection order. The owner assigns IDs and updates items."
+      }
+    ],
+    "methods": [],
+    "slots": [],
+    "exports": {
+      "customElement": "ds-file-upload",
+      "react": "DsFileUpload",
+      "vue": "DsFileUpload",
+      "angular": "DsFileUpload"
+    },
+    "consumption": {
+      "install": "npm install @ds-mo/ui @ds-mo/tokens @ds-mo/icons",
+      "cssSetup": "import '@ds-mo/tokens';\nimport '@ds-mo/tokens/reset';\nimport '@ds-mo/tokens/globals';",
+      "customElements": {
+        "import": "import '@ds-mo/ui/dist/components/ds-file-upload.js';",
+        "example": "<ds-file-upload></ds-file-upload>"
+      },
+      "react": {
+        "import": "import { DsFileUpload } from '@ds-mo/ui/react';",
+        "example": "<DsFileUpload />"
+      },
+      "vue": {
+        "import": "import { DsFileUpload } from '@ds-mo/ui/vue';",
+        "example": "<DsFileUpload />"
+      },
+      "angular": {
+        "import": "import { DsFileUpload } from '@ds-mo/ui/angular/ds-file-upload';",
+        "example": "<ds-file-upload></ds-file-upload>"
+      },
+      "complexPropertyNote": "Assign these non-primitive values as JavaScript properties: items.",
+      "peerDependencies": {
+        "required": [
+          "@ds-mo/tokens ^10.2.0",
+          "@ds-mo/icons ^8.7.0"
+        ],
+        "frameworks": "Custom Elements; React 18/19 wrappers; Vue 3 wrappers; Angular 19-22 standalone adapters."
+      }
+    }
+  },
+  "dependencies": [
+    "@ds-mo/ui",
+    "@ds-mo/tokens",
+    "@ds-mo/icons"
+  ],
+  "registryDependencies": [
+    "button-unfilled",
+    "icon",
+    "loader",
+    "text",
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "src/wc/components/FileUpload/FileUpload.css",
+      "content": "@import '../../utils/field-stack.css';\n@import '../../utils/radius.css';\n@import '../../utils/visually-hidden.css';\n@import '../../utils/forced-colors.css';\n\n:host {\n  display: block;\n  min-width: 0;\n  color: var(--color-foreground-primary);\n  overflow-wrap: anywhere;\n}\n\n.picker {\n  position: relative;\n  display: grid;\n  justify-items: center;\n  gap: var(--dimension-space-050);\n  padding: var(--dimension-space-300) var(--dimension-space-150);\n  border: var(--dimension-stroke-width-012) dashed var(--color-border-secondary);\n  border-radius: var(--ds-radius-card);\n  background: var(--color-background-secondary);\n}\n\n.picker input {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  padding: 0;\n  margin: 0;\n  opacity: 0;\n  cursor: pointer;\n}\n\n.picker:focus-within {\n  outline: var(--dimension-stroke-width-025) solid var(--color-interaction-focus);\n  outline-offset: var(--dimension-space-025);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .picker:not(.inactive):hover {\n    border-color: var(--color-border-bold-brand);\n  }\n}\n\n.picker.dragging {\n  border-style: solid;\n  border-color: var(--color-border-bold-brand);\n  background: var(--color-background-faint-brand);\n}\n\n.picker.inactive {\n  opacity: var(--effect-opacity-medium);\n}\n\n.picker.inactive input {\n  cursor: not-allowed;\n}\n\n.files,\n.errors ul {\n  display: grid;\n  gap: var(--dimension-space-100);\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.errors:empty {\n  position: absolute;\n}\n\n.errors ul {\n  gap: var(--dimension-space-025);\n}\n\n.file {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  min-width: 0;\n  gap: var(--dimension-space-100);\n  padding: var(--dimension-space-150);\n  border: var(--dimension-stroke-width-012) solid var(--color-border-tertiary);\n  border-radius: var(--ds-radius-card);\n  background: var(--color-background-primary);\n}\n\n.thumbnail {\n  position: relative;\n  display: grid;\n  place-items: center;\n  flex: none;\n  width: var(--dimension-size-600);\n  max-width: 100%;\n  aspect-ratio: 1;\n  overflow: hidden;\n  background: var(--color-background-secondary);\n  border-radius: var(--ds-radius-control);\n}\n\n.thumbnail img {\n  position: absolute;\n  inset: 0;\n  background: var(--color-background-secondary);\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  object-fit: contain;\n}\n\n.details {\n  display: flex;\n  flex-direction: column;\n  flex: 1 1 calc(var(--dimension-size-800) * 2);\n  gap: var(--dimension-space-025);\n  min-width: 0;\n}\n\n.actions,\n.state {\n  display: flex;\n  align-items: center;\n  gap: var(--dimension-space-050);\n}\n\n.actions {\n  flex-wrap: wrap;\n  margin-inline-start: auto;\n}\n\nprogress {\n  width: 100%;\n  height: var(--dimension-size-100);\n  accent-color: var(--color-background-bold-brand);\n}\n\n.tiles {\n  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--dimension-form-width-xs)), 1fr));\n}\n\n.tiles .file {\n  flex-direction: column;\n  align-items: stretch;\n}\n\n.tiles .thumbnail {\n  width: 100%;\n  aspect-ratio: 3 / 2;\n}\n\n.tiles .details {\n  flex-basis: auto;\n}\n\n@media (forced-colors: active) {\n  .picker,\n  .file {\n    border-color: var(--ds-forced-color-content);\n  }\n\n  .picker:focus-within,\n  .picker.dragging {\n    outline: var(--dimension-stroke-width-025) solid var(--ds-forced-color-selected);\n  }\n\n  .picker.inactive {\n    opacity: 1;\n    border-color: var(--ds-forced-color-disabled);\n  }\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/wc/components/FileUpload/FileUpload.tsx",
+      "content": "import {\n  Component,\n  Element,\n  Event,\n  EventEmitter,\n  h,\n  Host,\n  Prop,\n  State,\n  Watch,\n} from '@stencil/core';\nimport { resolveSafeUrl } from '../../utils';\nimport {\n  describeChanges,\n  fileActions,\n  fileSize,\n  selectFiles,\n  selectionHint,\n  statusText,\n  typeLabel,\n  type FileUploadAction,\n  type FileUploadItem,\n  type FileUploadSelection,\n} from './file-upload-model';\n\nlet nextId = 0;\nconst icons = { preview: 'Eye', retry: 'Refresh', remove: 'Cross' };\n\n@Component({ tag: 'ds-file-upload', styleUrl: 'FileUpload.css', scoped: true })\nexport class FileUpload {\n  @Element() el!: HTMLElement;\n\n  /** Visible group label, also identifies the native file chooser. */\n  @Prop() label = 'Attachments';\n  /** Replace the array on change. The latest owner snapshot is authoritative. */\n  @Prop() items: FileUploadItem[] = [];\n  /** Comma-separated extensions, MIME types or media wildcards. Include extensions for files without a known MIME type. */\n  @Prop() accept = '';\n  /** Allow more than one file in the list and picker. */\n  @Prop() multiple = false;\n  /** Total file count including queued, failed and cancelled items. */\n  @Prop() maxFiles?: number;\n  /** Inclusive per-file limit in bytes. */\n  @Prop() maxFileSize?: number;\n  /** Use tiles to emphasize thumbnails. */\n  @Prop() layout: 'list' | 'tiles' = 'list';\n  /** Hide selection and editing actions. Completed files can still offer previews. */\n  @Prop() readOnly = false;\n  /** Disable selection, drops and all item actions. */\n  @Prop() disabled = false;\n\n  /** Accepted files and rejections in selection order. The owner assigns IDs and updates items. */\n  @Event() dsFileSelect!: EventEmitter<FileUploadSelection>;\n  /** Request a file operation by ID. On removal, the owner stops any pending transfer and removes the item. */\n  @Event() dsFileAction!: EventEmitter<FileUploadAction>;\n\n  @State() private dragging = false;\n  @State() private errors: string[] = [];\n  @State() private announcement = '';\n  private readonly hintId = 'ds-file-upload-hint-' + ++nextId;\n  private input?: HTMLInputElement;\n  private batch = 0;\n  private pendingFocus?: { index: number; action: string };\n\n  @Watch('items')\n  itemsChanged(items: FileUploadItem[], previous: FileUploadItem[]) {\n    const message = describeChanges(items, previous);\n    if (message) this.announcement = message;\n    if (items.length < previous.length) this.errors = [];\n  }\n\n  @Watch('disabled')\n  @Watch('readOnly')\n  clearSelectionFeedback() {\n    this.dragging = false;\n    this.errors = [];\n  }\n\n  disconnectedCallback() {\n    this.dragging = false;\n    this.pendingFocus = undefined;\n  }\n\n  componentWillUpdate() {\n    const active = (this.el.getRootNode() as Document | ShadowRoot).activeElement;\n    const button = active?.closest<HTMLElement>('[data-file-action]');\n    const row = button?.closest<HTMLElement>('[data-file-id]');\n    if (!row || !button || !this.el.contains(row) || this.disabled) return;\n    const action = button.dataset.fileAction as FileUploadAction['action'];\n    const item = this.items.find(item => item.id === row.dataset.fileId);\n    if (!item || !fileActions(item, this.readOnly).includes(action)) {\n      this.pendingFocus = {\n        index: item ? this.items.indexOf(item) : Number(row.dataset.index),\n        action,\n      };\n    }\n  }\n\n  componentDidUpdate() {\n    const pending = this.pendingFocus;\n    this.pendingFocus = undefined;\n    if (!pending || !this.el.isConnected) return;\n    // Do not pull focus back from an owner-opened dialog.\n    const active = (this.el.getRootNode() as Document | ShadowRoot).activeElement;\n    if (active && active !== this.el.ownerDocument.body) return;\n    const rows = this.el.querySelectorAll('[data-file-id]');\n    const row = rows[Math.min(pending.index, rows.length - 1)];\n    const target =\n      row?.querySelector<HTMLDsButtonUnfilledElement>(`[data-file-action=\"${pending.action}\"]`) ??\n      row?.querySelector<HTMLDsButtonUnfilledElement>('[data-file-action]');\n    if (target) void target.setFocus();\n    else this.input?.focus();\n  }\n\n  private select(files: File[]) {\n    if (!this.el.isConnected || this.disabled || this.readOnly || !files.length) return;\n    const result = selectFiles(files, this);\n    this.batch++;\n    this.errors = result.rejected.map(({ file, message }) => file.name + ' — ' + message);\n    this.dsFileSelect.emit(result);\n  }\n\n  private dragOver = (event: DragEvent) => {\n    const data = event.dataTransfer;\n    if (!data?.types.includes('Files')) return;\n    event.preventDefault();\n    this.dragging = !this.disabled && !this.readOnly;\n    data.dropEffect = this.dragging ? 'copy' : 'none';\n  };\n\n  private drop = (event: DragEvent) => {\n    this.dragging = false;\n    const data = event.dataTransfer;\n    if (!data?.files.length) return;\n    event.preventDefault();\n    this.select(Array.from(data.files));\n  };\n\n  private action(item: FileUploadItem, action: FileUploadAction['action']) {\n    const label = action[0].toUpperCase() + action.slice(1);\n    return (\n      <ds-tooltip key={action} label={label} describedBy={false} size=\"sm\">\n        <ds-button-unfilled\n          data-file-action={action}\n          variant=\"icon\"\n          icon={icons[action]}\n          aria-label={label + ' ' + item.name}\n          hasBorder={false}\n          isInactive={this.disabled}\n          onDsClick={event => {\n            event.stopPropagation();\n            const current = this.items.find(file => file.id === item.id);\n            if (\n              this.el.isConnected &&\n              !this.disabled &&\n              current &&\n              fileActions(current, this.readOnly).includes(action)\n            )\n              this.dsFileAction.emit({ id: item.id, action });\n          }}\n        />\n      </ds-tooltip>\n    );\n  }\n\n  private renderItem(item: FileUploadItem, index: number) {\n    const thumbnail = resolveSafeUrl(item.thumbnailUrl, {\n      protocols: ['https:', 'http:', 'blob:'],\n    });\n    const actions = fileActions(item, this.readOnly);\n    const uploading = item.status === 'uploading';\n    const progress =\n      typeof item.progress === 'number' && Number.isFinite(item.progress)\n        ? Math.min(100, Math.max(0, Math.round(item.progress)))\n        : undefined;\n    return (\n      <li key={item.id} data-file-id={item.id} data-index={index} class=\"file\">\n        <div class=\"thumbnail\">\n          <ds-icon name=\"Document\" color=\"secondary\" size=\"lg\" />\n          {thumbnail && (\n            <img\n              key={thumbnail}\n              src={thumbnail}\n              alt=\"\"\n              onError={event => {\n                // A changed URL gets a new image node. Late failures only affect the old node.\n                (event.currentTarget as HTMLImageElement).hidden = true;\n              }}\n            />\n          )}\n        </div>\n        <div class=\"details\">\n          <ds-text variant=\"text-body-medium\" emphasis>\n            {item.name}\n          </ds-text>\n          <ds-text variant=\"text-body-small\" color=\"secondary\">\n            {typeLabel(item.type || '')} · {fileSize(item.size)}\n          </ds-text>\n          <div class=\"state\">\n            {uploading && progress === undefined && <ds-loader size=\"sm\" />}\n            {item.status === 'complete' && (\n              <ds-icon name=\"CheckCircle\" color=\"positive\" size=\"sm\" />\n            )}\n            <ds-text\n              as=\"span\"\n              variant=\"text-body-small\"\n              color={item.status === 'failed' ? 'negative' : 'secondary'}\n            >\n              {statusText(item)}\n              {uploading && progress !== undefined ? ' ' + progress + '%' : ''}\n            </ds-text>\n          </div>\n          {uploading && progress !== undefined && (\n            <progress max={100} value={progress} aria-label={'Uploading ' + item.name} />\n          )}\n        </div>\n        {actions.length > 0 && (\n          <div class=\"actions\">{actions.map(action => this.action(item, action))}</div>\n        )}\n      </li>\n    );\n  }\n\n  render() {\n    const choose = this.multiple ? 'Choose files' : 'Choose a file';\n    return (\n      <Host>\n        <div\n          class=\"upload ds-field-stack\"\n          role=\"group\"\n          aria-label={this.label}\n          aria-disabled={this.disabled ? 'true' : undefined}\n          onDragOver={this.dragOver}\n          onDragLeave={event => {\n            if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null))\n              this.dragging = false;\n          }}\n          onDrop={this.drop}\n        >\n          <ds-text variant=\"text-body-medium\" emphasis>\n            {this.label}\n          </ds-text>\n          {!this.readOnly && (\n            <div class={{ picker: true, dragging: this.dragging, inactive: this.disabled }}>\n              <ds-icon name=\"Upload\" size=\"lg\" color=\"secondary\" />\n              <ds-text variant=\"text-body-medium\" align=\"center\">\n                <ds-text as=\"span\" color=\"brand\" emphasis>\n                  {choose}\n                </ds-text>\n                {this.multiple ? ' or drop files here' : ' or drop a file here'}\n              </ds-text>\n              <ds-text\n                textId={this.hintId}\n                variant=\"text-body-small\"\n                color=\"secondary\"\n                align=\"center\"\n              >\n                {selectionHint(this)}\n              </ds-text>\n              <input\n                type=\"file\"\n                aria-label={choose + ' for ' + this.label}\n                aria-describedby={this.hintId}\n                ref={el => {\n                  this.input = el;\n                }}\n                disabled={this.disabled}\n                multiple={this.multiple}\n                accept={this.accept || undefined}\n                onChange={event => {\n                  const input = event.currentTarget as HTMLInputElement;\n                  const files = Array.from(input.files ?? []);\n                  input.value = '';\n                  this.select(files);\n                }}\n              />\n            </div>\n          )}\n          <div role=\"status\" aria-atomic=\"true\" class=\"errors\">\n            {this.errors.length > 0 && (\n              <ul key={this.batch}>\n                {this.errors.map(message => (\n                  <li>\n                    <ds-text variant=\"text-body-small\" color=\"negative\">\n                      {message}\n                    </ds-text>\n                  </li>\n                ))}\n              </ul>\n            )}\n          </div>\n          <span role=\"status\" class=\"ds-visually-hidden\">\n            {this.announcement}\n          </span>\n          {this.items.length > 0 ? (\n            <ul class={{ files: true, tiles: this.layout === 'tiles' }}>\n              {this.items.map((item, index) => this.renderItem(item, index))}\n            </ul>\n          ) : (\n            this.readOnly && (\n              <ds-text variant=\"text-body-small\" color=\"secondary\">\n                No files attached.\n              </ds-text>\n            )\n          )}\n        </div>\n      </Host>\n    );\n  }\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/wc/components/FileUpload/file-upload-model.ts",
+      "content": "export interface FileUploadItem {\n  /** Unique, stable owner ID. Do not reuse it for another file. */\n  id: string;\n  name: string;\n  /** Bytes. */\n  size: number;\n  type?: string;\n  status: 'queued' | 'uploading' | 'complete' | 'failed' | 'cancelled';\n  /** Percent complete. Omit when the total is unknown. */\n  progress?: number;\n  error?: string;\n  /** The caller owns this URL, including revocation of any blob URL. */\n  thumbnailUrl?: string;\n  /** Offer preview once this item is complete. */\n  previewable?: boolean;\n}\n\nexport interface FileUploadAction {\n  id: string;\n  action: 'preview' | 'retry' | 'remove';\n}\n\nexport interface FileUploadSelection {\n  files: File[];\n  rejected: {\n    file: File;\n    reason: 'type' | 'size' | 'duplicate' | 'count';\n    message: string;\n  }[];\n}\n\ninterface SelectionRules {\n  items: readonly FileUploadItem[];\n  multiple: boolean;\n  accept: string;\n  maxFiles?: number;\n  maxFileSize?: number;\n}\n\nfunction limit(value?: number) {\n  return value === undefined || !Number.isFinite(value) ? Infinity : Math.max(0, Math.floor(value));\n}\n\nexport function fileSize(bytes: number) {\n  if (bytes < 1024) return bytes + (bytes === 1 ? ' byte' : ' bytes');\n  const units = ['KB', 'MB', 'GB', 'TB'];\n  let size = bytes / 1024;\n  let i = 0;\n  while (size >= 1024 && i < units.length - 1) {\n    size /= 1024;\n    i++;\n  }\n  return Number(size.toFixed(1)) + ' ' + units[i];\n}\n\nfunction fileLimit(rules: SelectionRules) {\n  const count = limit(rules.maxFiles);\n  return rules.multiple ? count : Math.min(1, count);\n}\n\nfunction patternsFor(accept: string) {\n  return accept\n    .toLowerCase()\n    .split(',')\n    .map(part => part.trim())\n    .filter(Boolean);\n}\n\nexport function typeLabel(type: string) {\n  switch (type) {\n    case 'image/*':\n      return 'images';\n    case 'video/*':\n      return 'videos';\n    case 'audio/*':\n      return 'audio';\n    case 'application/pdf':\n      return 'PDF';\n    case 'image/svg+xml':\n      return 'SVG';\n    case 'text/plain':\n      return 'Plain text';\n    case '':\n      return 'Unknown type';\n    default: {\n      if (type.startsWith('.')) return type.slice(1).toUpperCase();\n      if (type.startsWith('image/')) return type.slice(6).toUpperCase();\n      return type;\n    }\n  }\n}\n\nfunction allowedTypes(patterns: string[]) {\n  const labels = new Set(patterns.map(typeLabel));\n  return Array.from(labels).join(', ');\n}\n\nexport function selectionHint(rules: SelectionRules) {\n  const count = fileLimit(rules);\n  const size = limit(rules.maxFileSize);\n  const hints = [allowedTypes(patternsFor(rules.accept)) || 'Any file type'];\n  if (Number.isFinite(size)) hints.push(fileSize(size) + ' per file');\n  if (Number.isFinite(count)) hints.push('Up to ' + count + (count === 1 ? ' file' : ' files'));\n  return hints.join(' · ');\n}\n\nfunction accepts(file: File, pattern: string) {\n  if (pattern.startsWith('.')) return file.name.toLowerCase().endsWith(pattern);\n  const type = file.type.toLowerCase();\n  if (pattern.endsWith('/*')) return type.startsWith(pattern.slice(0, -1));\n  return type === pattern;\n}\n\nfunction fingerprint(file: Pick<File, 'name' | 'size'>) {\n  return file.size + ':' + file.name;\n}\n\n/** Preserve input order. Only valid, distinct files consume the remaining capacity. */\nexport function selectFiles(files: readonly File[], rules: SelectionRules): FileUploadSelection {\n  const patterns = patternsFor(rules.accept);\n  const seen = new Set(rules.items.map(fingerprint));\n  const count = fileLimit(rules);\n  const size = limit(rules.maxFileSize);\n  const result: FileUploadSelection = { files: [], rejected: [] };\n  for (const file of files) {\n    const key = fingerprint(file);\n    if (patterns.length && !patterns.some(pattern => accepts(file, pattern))) {\n      result.rejected.push({\n        file,\n        reason: 'type',\n        message: 'Choose a supported file type (' + allowedTypes(patterns) + ').',\n      });\n    } else if (file.size > size) {\n      result.rejected.push({\n        file,\n        reason: 'size',\n        message: 'Choose a file no larger than ' + fileSize(size) + '.',\n      });\n    } else if (seen.has(key)) {\n      result.rejected.push({\n        file,\n        reason: 'duplicate',\n        message: 'A file with this name and size is already listed.',\n      });\n    } else if (rules.items.length + result.files.length >= count) {\n      result.rejected.push({\n        file,\n        reason: 'count',\n        message: count === 0 ? 'No files can be added.' : 'Remove a file before adding another.',\n      });\n    } else {\n      seen.add(key);\n      result.files.push(file);\n    }\n  }\n  return result;\n}\n\nexport function fileActions(item: FileUploadItem, readOnly: boolean) {\n  const actions: FileUploadAction['action'][] = [];\n  if (item.status === 'complete' && item.previewable) actions.push('preview');\n  if (!readOnly) {\n    if (item.status === 'failed' || item.status === 'cancelled') actions.push('retry');\n    actions.push('remove');\n  }\n  return actions;\n}\n\nexport function statusText(item: FileUploadItem) {\n  switch (item.status) {\n    case 'queued':\n      return 'Queued';\n    case 'uploading':\n      return 'Uploading';\n    case 'complete':\n      return 'Uploaded';\n    case 'cancelled':\n      return 'Cancelled';\n    case 'failed':\n      return item.error ? 'Upload failed. ' + item.error : 'Upload failed.';\n  }\n}\n\n/** Progress updates deliberately leave the live region untouched. */\nexport function describeChanges(items: FileUploadItem[], previous: FileUploadItem[]) {\n  const remaining = new Map(previous.map(item => [item.id, item]));\n  const messages: string[] = [];\n  for (const item of items) {\n    const before = remaining.get(item.id);\n    if (!before || statusText(before) !== statusText(item)) {\n      messages.push(item.name + ' — ' + statusText(item));\n    }\n    remaining.delete(item.id);\n  }\n  for (const item of remaining.values()) messages.push(item.name + ' removed');\n  return messages.join('. ');\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

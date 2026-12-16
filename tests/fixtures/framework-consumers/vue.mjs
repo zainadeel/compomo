@@ -1,6 +1,8 @@
 import '@ds-mo/tokens/css';
 import { createApp, h, ref } from 'vue';
+import { createUploadOwner } from './upload.mjs';
 import {
+  DsFileUpload,
   DsImagePanZoom,
   DsInput,
   DsSwitch,
@@ -13,7 +15,12 @@ const value = ref('initial');
 const checked = ref(false);
 const mounted = ref(true);
 const open = ref(false);
+const files = ref([]);
+const upload = createUploadOwner(items => {
+  files.value = items;
+});
 const state = {
+  upload,
   events: [],
   setValue: next => {
     value.value = next;
@@ -69,6 +76,13 @@ createApp({
             onDsViewChange: event => {
               state.zoom = event.detail.zoom;
             },
+          }),
+          h(DsFileUpload, {
+            multiple: true,
+            accept: '.pdf',
+            items: files.value,
+            onDsFileSelect: upload.select,
+            onDsFileAction: upload.action,
           }),
           h('output', { id: 'value' }, value.value),
           h('output', { id: 'checked' }, String(checked.value)),

@@ -48,6 +48,7 @@ import { DataSearchFieldsChangeDetail } from "./components/DataSearch/data-searc
 import { DisclosureHeadingLevel, DisclosureSize } from "./components/Disclosure/Disclosure";
 import { DividerBackground, DividerInset, DividerLength, DividerOrientation } from "./components/Divider/Divider";
 import { DrawerAfterCloseDetail, DrawerBodyInset, DrawerCloseDetail, DrawerSide, DrawerWidth } from "./components/Drawer/Drawer";
+import { FileUploadAction, FileUploadItem, FileUploadSelection } from "./components/FileUpload/file-upload-model";
 import { FilterMenuChangeDetail as FilterMenuChangeDetail1, FilterMenuFilter as FilterMenuFilter1, FilterMenuFooterLayout, FilterMenuMatchModeChangeDetail as FilterMenuMatchModeChangeDetail1, FilterMenuMatchModes as FilterMenuMatchModes1, FilterMenuSize, FilterMenuValues as FilterMenuValues1, FilterMenuWidth } from "./components/FilterMenu/FilterMenu";
 import { AnchoredAlign, AnchoredSide } from "./utils/anchored-position";
 import { IconColor as IconColor1, IconSize } from "./components/Icon/Icon";
@@ -142,6 +143,7 @@ export { DataSearchFieldsChangeDetail } from "./components/DataSearch/data-searc
 export { DisclosureHeadingLevel, DisclosureSize } from "./components/Disclosure/Disclosure";
 export { DividerBackground, DividerInset, DividerLength, DividerOrientation } from "./components/Divider/Divider";
 export { DrawerAfterCloseDetail, DrawerBodyInset, DrawerCloseDetail, DrawerSide, DrawerWidth } from "./components/Drawer/Drawer";
+export { FileUploadAction, FileUploadItem, FileUploadSelection } from "./components/FileUpload/file-upload-model";
 export { FilterMenuChangeDetail as FilterMenuChangeDetail1, FilterMenuFilter as FilterMenuFilter1, FilterMenuFooterLayout, FilterMenuMatchModeChangeDetail as FilterMenuMatchModeChangeDetail1, FilterMenuMatchModes as FilterMenuMatchModes1, FilterMenuSize, FilterMenuValues as FilterMenuValues1, FilterMenuWidth } from "./components/FilterMenu/FilterMenu";
 export { AnchoredAlign, AnchoredSide } from "./utils/anchored-position";
 export { IconColor as IconColor1, IconSize } from "./components/Icon/Icon";
@@ -2121,6 +2123,51 @@ export namespace Components {
           * Visible label for the slotted control. Omit when a nearby heading already names the field.
          */
         "label"?: string;
+    }
+    interface DsFileUpload {
+        /**
+          * Comma-separated extensions, MIME types or media wildcards. Include extensions for files without a known MIME type.
+          * @default ''
+         */
+        "accept": string;
+        /**
+          * Disable selection, drops and all item actions.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Replace the array on change. The latest owner snapshot is authoritative.
+          * @default []
+         */
+        "items": FileUploadItem[];
+        /**
+          * Visible group label, also identifies the native file chooser.
+          * @default 'Attachments'
+         */
+        "label": string;
+        /**
+          * Use tiles to emphasize thumbnails.
+          * @default 'list'
+         */
+        "layout": 'list' | 'tiles';
+        /**
+          * Inclusive per-file limit in bytes.
+         */
+        "maxFileSize"?: number;
+        /**
+          * Total file count including queued, failed and cancelled items.
+         */
+        "maxFiles"?: number;
+        /**
+          * Allow more than one file in the list and picker.
+          * @default false
+         */
+        "multiple": boolean;
+        /**
+          * Hide selection and editing actions. Completed files can still offer previews.
+          * @default false
+         */
+        "readOnly": boolean;
     }
     interface DsFilterMenu {
         /**
@@ -5573,6 +5620,10 @@ export interface DsDrawerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLDsDrawerElement;
 }
+export interface DsFileUploadCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLDsFileUploadElement;
+}
 export interface DsFilterMenuCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLDsFilterMenuElement;
@@ -6463,6 +6514,24 @@ declare global {
     var HTMLDsFieldElement: {
         prototype: HTMLDsFieldElement;
         new (): HTMLDsFieldElement;
+    };
+    interface HTMLDsFileUploadElementEventMap {
+        "dsFileSelect": FileUploadSelection;
+        "dsFileAction": FileUploadAction;
+    }
+    interface HTMLDsFileUploadElement extends Components.DsFileUpload, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLDsFileUploadElementEventMap>(type: K, listener: (this: HTMLDsFileUploadElement, ev: DsFileUploadCustomEvent<HTMLDsFileUploadElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLDsFileUploadElementEventMap>(type: K, listener: (this: HTMLDsFileUploadElement, ev: DsFileUploadCustomEvent<HTMLDsFileUploadElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLDsFileUploadElement: {
+        prototype: HTMLDsFileUploadElement;
+        new (): HTMLDsFileUploadElement;
     };
     interface HTMLDsFilterMenuElementEventMap {
         "dsChange": FilterMenuChangeDetail1;
@@ -7445,6 +7514,7 @@ declare global {
         "ds-drawer": HTMLDsDrawerElement;
         "ds-empty-state": HTMLDsEmptyStateElement;
         "ds-field": HTMLDsFieldElement;
+        "ds-file-upload": HTMLDsFileUploadElement;
         "ds-filter-menu": HTMLDsFilterMenuElement;
         "ds-icon": HTMLDsIconElement;
         "ds-image-pan-zoom": HTMLDsImagePanZoomElement;
@@ -9648,6 +9718,59 @@ declare namespace LocalJSX {
           * Visible label for the slotted control. Omit when a nearby heading already names the field.
          */
         "label"?: string;
+    }
+    interface DsFileUpload {
+        /**
+          * Comma-separated extensions, MIME types or media wildcards. Include extensions for files without a known MIME type.
+          * @default ''
+         */
+        "accept"?: string;
+        /**
+          * Disable selection, drops and all item actions.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Replace the array on change. The latest owner snapshot is authoritative.
+          * @default []
+         */
+        "items"?: FileUploadItem[];
+        /**
+          * Visible group label, also identifies the native file chooser.
+          * @default 'Attachments'
+         */
+        "label"?: string;
+        /**
+          * Use tiles to emphasize thumbnails.
+          * @default 'list'
+         */
+        "layout"?: 'list' | 'tiles';
+        /**
+          * Inclusive per-file limit in bytes.
+         */
+        "maxFileSize"?: number;
+        /**
+          * Total file count including queued, failed and cancelled items.
+         */
+        "maxFiles"?: number;
+        /**
+          * Allow more than one file in the list and picker.
+          * @default false
+         */
+        "multiple"?: boolean;
+        /**
+          * Request a file operation by ID. On removal, the owner stops any pending transfer and removes the item.
+         */
+        "onDsFileAction"?: (event: DsFileUploadCustomEvent<FileUploadAction>) => void;
+        /**
+          * Accepted files and rejections in selection order. The owner assigns IDs and updates items.
+         */
+        "onDsFileSelect"?: (event: DsFileUploadCustomEvent<FileUploadSelection>) => void;
+        /**
+          * Hide selection and editing actions. Completed files can still offer previews.
+          * @default false
+         */
+        "readOnly"?: boolean;
     }
     interface DsFilterMenu {
         /**
@@ -13630,6 +13753,16 @@ declare namespace LocalJSX {
         "errorMessage": string | undefined;
         "isLoading": boolean;
     }
+    interface DsFileUploadAttributes {
+        "label": string;
+        "accept": string;
+        "multiple": boolean;
+        "maxFiles": number;
+        "maxFileSize": number;
+        "layout": 'list' | 'tiles';
+        "readOnly": boolean;
+        "disabled": boolean;
+    }
     interface DsFilterMenuAttributes {
         "embedded": boolean;
         "vertical": boolean;
@@ -14445,6 +14578,7 @@ declare namespace LocalJSX {
         "ds-drawer": Omit<DsDrawer, keyof DsDrawerAttributes> & { [K in keyof DsDrawer & keyof DsDrawerAttributes]?: DsDrawer[K] } & { [K in keyof DsDrawer & keyof DsDrawerAttributes as `attr:${K}`]?: DsDrawerAttributes[K] } & { [K in keyof DsDrawer & keyof DsDrawerAttributes as `prop:${K}`]?: DsDrawer[K] } & OneOf<"heading", DsDrawer["heading"], DsDrawerAttributes["heading"]>;
         "ds-empty-state": Omit<DsEmptyState, keyof DsEmptyStateAttributes> & { [K in keyof DsEmptyState & keyof DsEmptyStateAttributes]?: DsEmptyState[K] } & { [K in keyof DsEmptyState & keyof DsEmptyStateAttributes as `attr:${K}`]?: DsEmptyStateAttributes[K] } & { [K in keyof DsEmptyState & keyof DsEmptyStateAttributes as `prop:${K}`]?: DsEmptyState[K] };
         "ds-field": Omit<DsField, keyof DsFieldAttributes> & { [K in keyof DsField & keyof DsFieldAttributes]?: DsField[K] } & { [K in keyof DsField & keyof DsFieldAttributes as `attr:${K}`]?: DsFieldAttributes[K] } & { [K in keyof DsField & keyof DsFieldAttributes as `prop:${K}`]?: DsField[K] };
+        "ds-file-upload": Omit<DsFileUpload, keyof DsFileUploadAttributes> & { [K in keyof DsFileUpload & keyof DsFileUploadAttributes]?: DsFileUpload[K] } & { [K in keyof DsFileUpload & keyof DsFileUploadAttributes as `attr:${K}`]?: DsFileUploadAttributes[K] } & { [K in keyof DsFileUpload & keyof DsFileUploadAttributes as `prop:${K}`]?: DsFileUpload[K] };
         "ds-filter-menu": Omit<DsFilterMenu, keyof DsFilterMenuAttributes> & { [K in keyof DsFilterMenu & keyof DsFilterMenuAttributes]?: DsFilterMenu[K] } & { [K in keyof DsFilterMenu & keyof DsFilterMenuAttributes as `attr:${K}`]?: DsFilterMenuAttributes[K] } & { [K in keyof DsFilterMenu & keyof DsFilterMenuAttributes as `prop:${K}`]?: DsFilterMenu[K] };
         "ds-icon": Omit<DsIcon, keyof DsIconAttributes> & { [K in keyof DsIcon & keyof DsIconAttributes]?: DsIcon[K] } & { [K in keyof DsIcon & keyof DsIconAttributes as `attr:${K}`]?: DsIconAttributes[K] } & { [K in keyof DsIcon & keyof DsIconAttributes as `prop:${K}`]?: DsIcon[K] };
         "ds-image-pan-zoom": Omit<DsImagePanZoom, keyof DsImagePanZoomAttributes> & { [K in keyof DsImagePanZoom & keyof DsImagePanZoomAttributes]?: DsImagePanZoom[K] } & { [K in keyof DsImagePanZoom & keyof DsImagePanZoomAttributes as `attr:${K}`]?: DsImagePanZoomAttributes[K] } & { [K in keyof DsImagePanZoom & keyof DsImagePanZoomAttributes as `prop:${K}`]?: DsImagePanZoom[K] } & OneOf<"src", DsImagePanZoom["src"], DsImagePanZoomAttributes["src"]> & OneOf<"alt", DsImagePanZoom["alt"], DsImagePanZoomAttributes["alt"]>;
@@ -14579,6 +14713,7 @@ declare module "@stencil/core" {
             "ds-drawer": LocalJSX.IntrinsicElements["ds-drawer"] & JSXBase.HTMLAttributes<HTMLDsDrawerElement>;
             "ds-empty-state": LocalJSX.IntrinsicElements["ds-empty-state"] & JSXBase.HTMLAttributes<HTMLDsEmptyStateElement>;
             "ds-field": LocalJSX.IntrinsicElements["ds-field"] & JSXBase.HTMLAttributes<HTMLDsFieldElement>;
+            "ds-file-upload": LocalJSX.IntrinsicElements["ds-file-upload"] & JSXBase.HTMLAttributes<HTMLDsFileUploadElement>;
             "ds-filter-menu": LocalJSX.IntrinsicElements["ds-filter-menu"] & JSXBase.HTMLAttributes<HTMLDsFilterMenuElement>;
             "ds-icon": LocalJSX.IntrinsicElements["ds-icon"] & JSXBase.HTMLAttributes<HTMLDsIconElement>;
             "ds-image-pan-zoom": LocalJSX.IntrinsicElements["ds-image-pan-zoom"] & JSXBase.HTMLAttributes<HTMLDsImagePanZoomElement>;

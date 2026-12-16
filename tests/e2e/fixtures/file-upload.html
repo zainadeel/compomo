@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Controlled upload</title>
+    <link rel="stylesheet" href="/tokens/index.css">
+  </head>
+  <body>
+    <main>
+      <ds-file-upload label="Documents" accept=".pdf,image/*" multiple max-files="3" max-file-size="5"></ds-file-upload>
+      <button type="button">Next</button>
+    </main>
+    <script type="module">
+      import '/dist/components/ds-file-upload.js';
+      const upload = document.querySelector('ds-file-upload');
+      let sequence = 0;
+      upload.addEventListener('dsFileSelect', event => {
+        const {files, rejected} = event.detail;
+        upload.dataset.rejected = rejected.map(entry => entry.reason).join(',');
+        const added = files.map(({name,type,size}) => ({
+          id:String(++sequence), name,type,size, status:'uploading',progress:15,previewable:true
+        }));
+        upload.items = [...upload.items,...added];
+      });
+      upload.addEventListener('dsFileAction', event => {
+        const {id, action} = event.detail;
+        upload.dataset.last = action + '-' + id;
+        if (action === 'remove') upload.items = upload.items.filter(item => item.id !== id);
+        if (action === 'retry') {
+          upload.items = upload.items.map(item => item.id === id ?
+            {...item, status:'uploading'} : item);
+        }
+      });
+    </script>
+  </body>
+</html>
