@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reorder route stops</title>
+    <link rel="stylesheet" href="/tokens/index.css">
+  </head>
+  <body>
+    <main>
+      <ds-reorderable-list label="Route stops">
+        <stop-editor slot="a">
+          <ds-input aria-label="Name" value="Pickup"></ds-input>
+          <input aria-label="Instructions" required>
+          <button type="button" id="edit">Edit stop</button>
+        </stop-editor>
+        <div slot="b">
+          <ds-select aria-label="Dock" value="east"></ds-select>
+          <ds-checkbox label="Inspect trailer"></ds-checkbox>
+          <p>Call ahead to confirm loading instructions.</p>
+        </div>
+        <div slot="c">Deliver goods</div>
+      </ds-reorderable-list>
+      <button type="button" id="after">Next</button>
+    </main>
+    <script type="module">
+      import '/dist/components/ds-reorderable-list.js';
+      import '/dist/components/ds-input.js';
+      import '/dist/components/ds-select.js';
+      import '/dist/components/ds-checkbox.js';
+      customElements.define('stop-editor', class extends HTMLElement {
+        connectedCallback() { this.mounts = (this.mounts || 0) + 1; }
+      });
+      const list = document.querySelector('ds-reorderable-list');
+      document.querySelector('ds-select').options = [
+        {value:'east',label:'East'}, {value:'west',label:'West'}
+      ];
+      list.items = Object.freeze([
+        {id:'a',label:'Pickup'}, {id:'b',label:'Inspect'}, {id:'c',label:'Deliver'}
+      ].map(Object.freeze));
+      list.addEventListener('dsListReorder', ({detail}) => {
+        list.dataset.proposal = JSON.stringify(detail);
+        list.dataset.count = String(Number(list.dataset.count || 0) + 1);
+        if (!list.hasAttribute('data-reject')) list.items = detail.items;
+      });
+      document.querySelector('#edit').onclick = () => list.dataset.edited = 'true';
+    </script>
+  </body>
+</html>

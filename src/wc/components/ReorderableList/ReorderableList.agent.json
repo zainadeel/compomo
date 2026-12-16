@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../../agent/schemas/component-agent.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "component:ds-reorderable-list",
+  "kind": "component",
+  "package": "@ds-mo/ui",
+  "tag": "ds-reorderable-list",
+  "audience": "general",
+  "status": "experimental",
+  "summary": "Arrange editable cards and rows without remounting their contents.",
+  "useWhen": ["People arrange arbitrary cards or editable rows in one vertical sequence."],
+  "avoidWhen": [
+    "The user is choosing menu options, configuring field visibility or moving entries between lists."
+  ],
+  "accessibility": [
+    "Name the list and each movable item. Activate a handle to choose a position with buttons or arrow keys, confirm or cancel. The handle also supports direct keyboard steps.",
+    "Keep embedded editors independently labelled. Movement feedback is announced without changing the owner’s content."
+  ],
+  "states": [
+    "The application supplies ordered descriptors and one stable projected root per ID. Keep those roots mounted in their original source order. Accept a proposal by replacing the descriptors, or leave them unchanged to reject it.",
+    "Replacing the collection, changing movement permissions, replacing slotted roots or disconnecting the list cancels an unfinished move. The application controls editing permissions separately."
+  ],
+  "responsiveBehavior": [
+    "Use shrinkable row content. Leave vertical overflow to the surrounding scroll container. Only the handle takes over touch dragging."
+  ],
+  "styling": {
+    "rationale": "The component owns handles, row surfaces, focus and the insertion marker. Applications size the host and style projected content.",
+    "protected": [],
+    "customProperties": []
+  },
+  "alternatives": [
+    {
+      "when": "The list contains action or choice rows.",
+      "component": "component:ds-menu",
+      "reason": "Menu supports ordering choices within sections."
+    },
+    {
+      "when": "The task is ordering and choosing visible data fields.",
+      "component": "component:ds-data-customize",
+      "reason": "DataCustomize owns field visibility and ordering together."
+    }
+  ]
+}

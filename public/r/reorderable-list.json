@@ -1,0 +1,230 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reorderable-list",
+  "title": "ReorderableList",
+  "description": "Arrange editable cards and rows without remounting their contents.",
+  "type": "registry:ui",
+  "meta": {
+    "library": "@ds-mo/ui",
+    "distribution": "npm",
+    "storybook": "https://zainadeel.github.io/compomo/?path=/story/reorderable-list",
+    "source": "src/wc/components/ReorderableList/ReorderableList.tsx",
+    "intentStatus": "complete",
+    "intent": {
+      "audience": "general",
+      "status": "experimental",
+      "summary": "Arrange editable cards and rows without remounting their contents.",
+      "useWhen": [
+        "People arrange arbitrary cards or editable rows in one vertical sequence."
+      ],
+      "avoidWhen": [
+        "The user is choosing menu options, configuring field visibility or moving entries between lists."
+      ],
+      "accessibility": [
+        "Name the list and each movable item. Activate a handle to choose a position with buttons or arrow keys, confirm or cancel. The handle also supports direct keyboard steps.",
+        "Keep embedded editors independently labelled. Movement feedback is announced without changing the owner’s content."
+      ],
+      "states": [
+        "The application supplies ordered descriptors and one stable projected root per ID. Keep those roots mounted in their original source order. Accept a proposal by replacing the descriptors, or leave them unchanged to reject it.",
+        "Replacing the collection, changing movement permissions, replacing slotted roots or disconnecting the list cancels an unfinished move. The application controls editing permissions separately."
+      ],
+      "responsiveBehavior": [
+        "Use shrinkable row content. Leave vertical overflow to the surrounding scroll container. Only the handle takes over touch dragging."
+      ],
+      "styling": {
+        "rationale": "The component owns handles, row surfaces, focus and the insertion marker. Applications size the host and style projected content.",
+        "protected": [],
+        "customProperties": []
+      },
+      "alternatives": [
+        {
+          "when": "The list contains action or choice rows.",
+          "component": "component:ds-menu",
+          "reason": "Menu supports ordering choices within sections."
+        },
+        {
+          "when": "The task is ordering and choosing visible data fields.",
+          "component": "component:ds-data-customize",
+          "reason": "DataCustomize owns field visibility and ordering together."
+        }
+      ]
+    },
+    "api": {
+      "props": {
+        "disabled": {
+          "type": "boolean",
+          "resolvedType": "boolean",
+          "attribute": "disabled",
+          "default": "false",
+          "required": false,
+          "mutable": false,
+          "description": "Leave handles visible but disable all movement."
+        },
+        "items": {
+          "type": "ReorderableListItem[]",
+          "resolvedType": "ReorderableListItem[]",
+          "default": "[]",
+          "required": false,
+          "mutable": false,
+          "description": "Ordered row descriptors. Replace this array to accept a proposal or supply a new order."
+        },
+        "label": {
+          "type": "string",
+          "resolvedType": "string",
+          "attribute": "label",
+          "default": "'Items'",
+          "required": false,
+          "mutable": false,
+          "description": "Accessible name for the ordered list."
+        },
+        "readOnly": {
+          "type": "boolean",
+          "resolvedType": "boolean",
+          "attribute": "read-only",
+          "default": "false",
+          "required": false,
+          "mutable": false,
+          "description": "Hide the reorder controls. The owner controls the projected content independently."
+        }
+      },
+      "events": [
+        {
+          "name": "dsListReorder",
+          "detail": "ListReorderDetail",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "description": "Proposed order with the moved ID and zero-based indices. The original array stays unchanged."
+        }
+      ],
+      "methods": [],
+      "slots": [
+        {
+          "name": "",
+          "description": "Give each projected content root a slot name matching its item's ID."
+        }
+      ]
+    },
+    "props": {
+      "disabled": {
+        "type": "boolean",
+        "resolvedType": "boolean",
+        "attribute": "disabled",
+        "default": "false",
+        "required": false,
+        "mutable": false,
+        "description": "Leave handles visible but disable all movement."
+      },
+      "items": {
+        "type": "ReorderableListItem[]",
+        "resolvedType": "ReorderableListItem[]",
+        "default": "[]",
+        "required": false,
+        "mutable": false,
+        "description": "Ordered row descriptors. Replace this array to accept a proposal or supply a new order."
+      },
+      "label": {
+        "type": "string",
+        "resolvedType": "string",
+        "attribute": "label",
+        "default": "'Items'",
+        "required": false,
+        "mutable": false,
+        "description": "Accessible name for the ordered list."
+      },
+      "readOnly": {
+        "type": "boolean",
+        "resolvedType": "boolean",
+        "attribute": "read-only",
+        "default": "false",
+        "required": false,
+        "mutable": false,
+        "description": "Hide the reorder controls. The owner controls the projected content independently."
+      }
+    },
+    "events": [
+      {
+        "name": "dsListReorder",
+        "detail": "ListReorderDetail",
+        "bubbles": true,
+        "cancelable": true,
+        "composed": true,
+        "description": "Proposed order with the moved ID and zero-based indices. The original array stays unchanged."
+      }
+    ],
+    "methods": [],
+    "slots": [
+      {
+        "name": "",
+        "description": "Give each projected content root a slot name matching its item's ID."
+      }
+    ],
+    "exports": {
+      "customElement": "ds-reorderable-list",
+      "react": "DsReorderableList",
+      "vue": "DsReorderableList",
+      "angular": "DsReorderableList"
+    },
+    "consumption": {
+      "install": "npm install @ds-mo/ui @ds-mo/tokens @ds-mo/icons",
+      "cssSetup": "import '@ds-mo/tokens';\nimport '@ds-mo/tokens/reset';\nimport '@ds-mo/tokens/globals';",
+      "customElements": {
+        "import": "import '@ds-mo/ui/dist/components/ds-reorderable-list.js';",
+        "example": "<ds-reorderable-list></ds-reorderable-list>"
+      },
+      "react": {
+        "import": "import { DsReorderableList } from '@ds-mo/ui/react';",
+        "example": "<DsReorderableList />"
+      },
+      "vue": {
+        "import": "import { DsReorderableList } from '@ds-mo/ui/vue';",
+        "example": "<DsReorderableList />"
+      },
+      "angular": {
+        "import": "import { DsReorderableList } from '@ds-mo/ui/angular/ds-reorderable-list';",
+        "example": "<ds-reorderable-list></ds-reorderable-list>"
+      },
+      "complexPropertyNote": "Assign these non-primitive values as JavaScript properties: items.",
+      "peerDependencies": {
+        "required": [
+          "@ds-mo/tokens ^10.2.0",
+          "@ds-mo/icons ^8.7.0"
+        ],
+        "frameworks": "Custom Elements; React 18/19 wrappers; Vue 3 wrappers; Angular 19-22 standalone adapters."
+      }
+    }
+  },
+  "dependencies": [
+    "@ds-mo/ui",
+    "@ds-mo/tokens",
+    "@ds-mo/icons"
+  ],
+  "registryDependencies": [
+    "button-filled",
+    "button-unfilled",
+    "icon",
+    "text"
+  ],
+  "files": [
+    {
+      "path": "src/wc/components/ReorderableList/ReorderableList.css",
+      "content": "@import '../../utils/radius.css';\n@import '../../utils/focus-ring.css';\n@import '../../utils/visually-hidden.css';\n@import '../../utils/forced-colors.css';\n\n:host {\n  display: block;\n  min-width: 0;\n  color: var(--color-foreground-primary);\n}\n\nol {\n  display: grid;\n  gap: var(--dimension-space-100);\n  list-style: none;\n  margin: 0;\n  padding: 0;\n}\n\nli {\n  position: relative;\n  min-width: 0;\n  border-radius: var(--ds-radius-card);\n  scroll-margin: var(--dimension-space-100);\n}\n\n.surface {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr);\n  align-items: center;\n  gap: var(--dimension-space-100);\n  padding: var(--dimension-space-150);\n  border: var(--dimension-stroke-width-012) solid var(--color-border-tertiary);\n  border-radius: inherit;\n  background: var(--color-background-primary);\n}\n\n.controls {\n  display: contents;\n}\n\n.content {\n  min-width: 0;\n  grid-column: 2;\n  grid-row: 1;\n  overflow-wrap: anywhere;\n}\n\n.content:only-child {\n  grid-column: 1 / -1;\n}\n\n.actions {\n  grid-column: 1 / -1;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: var(--dimension-space-050);\n  padding-top: var(--dimension-space-100);\n  border-top: var(--dimension-stroke-width-012) solid var(--color-border-tertiary);\n}\n\n.position,\n.confirmation {\n  display: flex;\n  align-items: center;\n  gap: var(--dimension-space-050);\n}\n\n.position {\n  flex: 1 0 auto;\n}\n\n.position > ds-text {\n  margin-inline-end: auto;\n}\n\n.confirmation {\n  margin-inline-start: auto;\n}\n\n.move-button {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-width: var(--dimension-size-400);\n  min-height: var(--dimension-size-400);\n  padding: var(--dimension-space-050);\n  border: none;\n  border-radius: var(--ds-radius-control);\n  color: var(--color-foreground-primary);\n  background: transparent;\n  cursor: pointer;\n}\n\n.move-button.handle {\n  color: var(--color-foreground-secondary);\n  cursor: grab;\n  touch-action: none;\n  -webkit-user-select: none;\n  user-select: none;\n}\n\n.move-button:disabled,\n.move-button[aria-disabled='true'] {\n  cursor: default;\n  color: var(--color-foreground-tertiary);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .move-button:enabled:not([aria-disabled='true']):hover {\n    background: var(--color-interaction-hover);\n  }\n}\n\n.move-button:enabled:not([aria-disabled='true']):focus-visible {\n  background: var(--color-interaction-hover);\n}\n\n.move-button:enabled:not([aria-disabled='true']):active {\n  background: var(--color-interaction-pressed);\n}\n\n.selected .surface {\n  border-color: var(--color-border-bold-brand);\n}\n\n.dragging {\n  background: var(--color-background-faint-brand);\n}\n\n.dragging .surface {\n  position: relative;\n  z-index: 1;\n  box-shadow: var(--effect-elevation-elevated-md);\n}\n\n.dragging .handle {\n  cursor: grabbing;\n}\n\n.before::before,\n.after::after {\n  content: '';\n  position: absolute;\n  inset-inline: 0;\n  z-index: 2;\n  border-top: var(--dimension-stroke-width-025) solid var(--color-border-bold-brand);\n  pointer-events: none;\n}\n\n.before::before {\n  top: 0;\n}\n\n.after::after {\n  bottom: 0;\n}\n\n@media (forced-colors: active) {\n  .surface {\n    border-color: var(--ds-forced-color-content);\n  }\n\n  .move-button {\n    border: var(--dimension-stroke-width-012) solid var(--ds-forced-color-control-boundary);\n  }\n\n  .move-button:disabled,\n  .move-button[aria-disabled='true'] {\n    color: var(--ds-forced-color-disabled);\n    border-color: currentColor;\n  }\n\n  .selected .surface,\n  .before::before,\n  .after::after {\n    border-color: var(--ds-forced-color-selected);\n    outline: var(--dimension-stroke-width-025) solid var(--ds-forced-color-selected);\n  }\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/wc/components/ReorderableList/ReorderableList.tsx",
+      "content": "import {\n  Component,\n  Element,\n  Event,\n  EventEmitter,\n  h,\n  Host,\n  Prop,\n  State,\n  Watch,\n} from '@stencil/core';\nimport { startListDrag } from './list-drag';\nimport { proposeMove, type ReorderableListItem, type ListReorderDetail } from './reorder-model';\n\n/**\n * @slot - Give each projected content root a slot name matching its item's ID.\n */\n// Native named slots let us reorder the presentation without detaching consumer-owned editors.\n@Component({ tag: 'ds-reorderable-list', styleUrl: 'ReorderableList.css', shadow: true })\nexport class ReorderableList {\n  @Element() el!: HTMLElement;\n\n  /** Ordered row descriptors. Replace this array to accept a proposal or supply a new order. */\n  @Prop() items: ReorderableListItem[] = [];\n  /** Accessible name for the ordered list. */\n  @Prop() label = 'Items';\n  /** Hide the reorder controls. The owner controls the projected content independently. */\n  @Prop() readOnly = false;\n  /** Leave handles visible but disable all movement. */\n  @Prop() disabled = false;\n\n  /** Proposed order with the moved ID and zero-based indices. The original array stays unchanged. */\n  @Event() dsListReorder!: EventEmitter<ListReorderDetail>;\n\n  @State() private move?: { from: number; to: number; pointer: boolean };\n  @State() private announcement = '';\n  private list!: HTMLOListElement;\n  private cancelDrag?: () => void;\n  private suppressClick = false;\n  private restore?: HTMLElement;\n\n  @Watch('items')\n  @Watch('readOnly')\n  @Watch('disabled')\n  private interrupt() {\n    this.cancelDrag?.();\n    if (this.move) this.cancel();\n  }\n\n  disconnectedCallback() {\n    this.interrupt();\n    this.restore = undefined;\n    this.announcement = '';\n  }\n\n  componentWillUpdate() {\n    const active =\n      this.el.shadowRoot!.activeElement ??\n      (this.el.getRootNode() as ShadowRoot | Document).activeElement;\n    if (active instanceof HTMLElement && (this.list.contains(active) || this.el.contains(active))) {\n      this.restore = active;\n    }\n  }\n\n  componentDidUpdate() {\n    const target = this.restore;\n    this.restore = undefined;\n    if (!target?.isConnected) return;\n    if (this.el.ownerDocument.activeElement === this.el.ownerDocument.body)\n      target.focus({ preventScroll: true });\n    if (\n      !this.cancelDrag &&\n      this.el.shadowRoot!.activeElement === target &&\n      target.matches('.handle')\n    ) {\n      target.closest('li')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });\n    }\n  }\n\n  private get locked() {\n    return this.readOnly || this.disabled || this.items.length < 2 || !this.el.isConnected;\n  }\n\n  private handleAt(index: number) {\n    return this.list.children[index]?.querySelector<HTMLButtonElement>('.handle');\n  }\n\n  private cancel() {\n    this.move = undefined;\n    this.announcement = 'Move cancelled.';\n  }\n\n  private request(from: number, to: number) {\n    this.move = undefined;\n    if (this.locked) return;\n    const detail = proposeMove(this.items, from, to);\n    if (!detail) {\n      this.announcement = 'Position unchanged.';\n      return;\n    }\n    this.announcement =\n      'Requested ' +\n      this.items[from].label +\n      ' at position ' +\n      (to + 1) +\n      ' of ' +\n      this.items.length +\n      '.';\n    this.dsListReorder.emit(detail);\n  }\n\n  private begin(event: PointerEvent, from: number) {\n    if (this.locked || this.cancelDrag || event.button !== 0 || !event.isPrimary) return;\n    this.suppressClick = false;\n    if (this.move?.from === from) return;\n    if (this.move) this.cancel();\n    this.cancelDrag = startListDrag(\n      event,\n      this.list,\n      from,\n      to => {\n        if (this.move?.to !== to) this.move = { from, to, pointer: true };\n      },\n      (dragged, to) => {\n        this.cancelDrag = undefined;\n        this.suppressClick = dragged || to === undefined;\n        if (to === undefined) this.cancel();\n        else if (dragged) this.request(from, to);\n      }\n    );\n  }\n\n  private toggle(event: MouseEvent, from: number) {\n    if (this.locked || this.cancelDrag || (event.detail && this.suppressClick)) return;\n    this.handleAt(from)?.focus({ preventScroll: true });\n    if (this.move?.from === from) {\n      this.request(from, this.move.to);\n      return;\n    }\n    this.move = { from, to: from, pointer: false };\n    this.announcement =\n      this.items[from].label +\n      ', position ' +\n      (from + 1) +\n      ' of ' +\n      this.items.length +\n      '. Use arrow keys to move, Enter to apply or Escape to cancel.';\n  }\n\n  private choose(index: number) {\n    if (!this.move) return;\n    const { from } = this.move;\n    const to = Math.max(0, Math.min(index, this.items.length - 1));\n    this.move = { from, to, pointer: false };\n    const limit =\n      to === 0 ? 'First position. ' : to === this.items.length - 1 ? 'Last position. ' : '';\n    this.announcement =\n      limit + this.items[from].label + ', position ' + (to + 1) + ' of ' + this.items.length + '.';\n  }\n\n  private key(event: KeyboardEvent, index: number) {\n    if (this.locked || this.cancelDrag || event.ctrlKey || event.metaKey) return;\n    const { key } = event;\n    const delta = key === 'ArrowUp' ? -1 : key === 'ArrowDown' ? 1 : 0;\n    if (!this.move && event.altKey && delta) {\n      event.preventDefault();\n      if (this.items[index + delta]) this.request(index, index + delta);\n      else this.announcement = delta < 0 ? 'Already first.' : 'Already last.';\n      return;\n    }\n    if (this.move?.from !== index) return;\n    if (key === 'Escape') {\n      event.stopPropagation();\n      this.handleAt(index)?.focus();\n      this.cancel();\n    } else if (delta) this.choose(this.move.to + delta);\n    else if (key === 'Home' || key === 'End')\n      this.choose(key === 'Home' ? 0 : this.items.length - 1);\n    else return;\n    event.preventDefault();\n  }\n\n  private controls(item: ReorderableListItem, index: number) {\n    const active = this.move?.from === index && !this.move.pointer;\n    const to = this.move?.to ?? index;\n    return (\n      <div\n        class=\"controls\"\n        // Keep editor focus during drag and preserve tap activation on WebKit.\n        onMouseDown={(event: MouseEvent) => event.preventDefault()}\n        onKeyDown={(event: KeyboardEvent) => this.key(event, index)}\n        onFocusout={(event: FocusEvent) => {\n          if (\n            active &&\n            !(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)\n          )\n            this.cancel();\n        }}\n      >\n        <button\n          type=\"button\"\n          class=\"handle move-button ds-focus-ring\"\n          disabled={this.disabled || this.items.length < 2}\n          aria-label={'Reorder ' + item.label}\n          aria-describedby=\"instructions\"\n          aria-pressed={String(active)}\n          onPointerDown={(event: PointerEvent) => this.begin(event, index)}\n          onClick={(event: MouseEvent) => this.toggle(event, index)}\n        >\n          <ds-icon name=\"DragDots\" size=\"md\" color=\"inherit\" />\n        </button>\n        {active && (\n          <div class=\"actions\">\n            <div class=\"position\">\n              <ds-text as=\"span\" variant=\"text-body-small\" emphasis>\n                Position {to + 1} of {this.items.length}\n              </ds-text>\n              {[-1, 1].map(step => (\n                <button\n                  type=\"button\"\n                  class=\"move-button ds-focus-ring\"\n                  aria-label={'Move ' + item.label + (step < 0 ? ' up' : ' down')}\n                  aria-disabled={String(!this.items[to + step])}\n                  onClick={() => {\n                    if (this.items[to + step]) this.choose(to + step);\n                  }}\n                >\n                  <ds-icon\n                    name={step < 0 ? 'ChevronUp' : 'ChevronDown'}\n                    size=\"md\"\n                    color=\"inherit\"\n                  />\n                </button>\n              ))}\n            </div>\n            <div class=\"confirmation\">\n              <ds-button-unfilled\n                size=\"sm\"\n                label=\"Cancel\"\n                onDsClick={event => {\n                  event.stopPropagation();\n                  this.handleAt(index)?.focus();\n                  this.cancel();\n                }}\n              />\n              <ds-button-filled\n                size=\"sm\"\n                label=\"Done\"\n                onDsClick={event => {\n                  event.stopPropagation();\n                  this.handleAt(index)?.focus();\n                  this.request(index, to);\n                }}\n              />\n            </div>\n          </div>\n        )}\n      </div>\n    );\n  }\n\n  render() {\n    const move = this.move;\n    return (\n      <Host>\n        <span class=\"ds-visually-hidden\" id=\"instructions\">\n          Drag or activate to change position. Alt plus Up or Down moves one place.\n        </span>\n        <ol role=\"list\" aria-label={this.label} ref={el => (this.list = el!)}>\n          {this.items.map((item, index) => (\n            <li\n              key={item.id}\n              class={{\n                before: move?.to === index && move.from > index,\n                after: move?.to === index && move.from < index,\n                dragging: move?.from === index && move.pointer,\n                selected: move?.from === index,\n              }}\n            >\n              <div class=\"surface\">\n                {!this.readOnly && this.controls(item, index)}\n                <div class=\"content\" key=\"content\">\n                  <slot name={item.id} onSlotchange={() => this.interrupt()} />\n                </div>\n              </div>\n            </li>\n          ))}\n        </ol>\n        <div class=\"ds-visually-hidden\" role=\"status\" aria-atomic=\"true\">\n          {this.announcement}\n        </div>\n      </Host>\n    );\n  }\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/wc/components/ReorderableList/list-drag.ts",
+      "content": "import { dropIndex, edgeSpeed } from './reorder-model';\n\nfunction scrollParent(list: HTMLElement) {\n  const doc = list.ownerDocument;\n  let node: Element | null = list;\n  while (node) {\n    if (\n      node.scrollHeight > node.clientHeight &&\n      /^(auto|scroll)$/.test(getComputedStyle(node).overflowY)\n    )\n      return node;\n    node = node.assignedSlot ?? node.parentElement ?? (node.getRootNode() as ShadowRoot).host;\n  }\n  return doc.scrollingElement!;\n}\n\n/** A captured pointer session owns the translation and its frame loop. */\nexport function startListDrag(\n  event: PointerEvent,\n  list: HTMLElement,\n  from: number,\n  preview: (index: number) => void,\n  finish: (dragged: boolean, destination?: number) => void\n) {\n  const handle = event.currentTarget as HTMLButtonElement;\n  const { pointerId, clientY: start } = event;\n  const doc = list.ownerDocument;\n  const view = doc.defaultView!;\n  const rows = Array.from(list.children);\n  const surface = rows[from].firstElementChild as HTMLElement;\n  const offset = start - rows[from].getBoundingClientRect().top;\n  const parent = scrollParent(list);\n  let y = start;\n  let frame = 0;\n  let dragging = false;\n  let previous = 0;\n  let stopped = false;\n\n  function viewportBounds() {\n    if (parent === doc.scrollingElement) return { top: 0, bottom: view.innerHeight };\n    const top = parent.getBoundingClientRect().top + parent.clientTop;\n    return { top: Math.max(0, top), bottom: Math.min(view.innerHeight, top + parent.clientHeight) };\n  }\n\n  function position({ top: startEdge, bottom: endEdge } = viewportBounds()) {\n    const pointer = Math.max(startEdge, Math.min(y, endEdge));\n    const bounds = list.getBoundingClientRect();\n    const rects = rows.map(row => row.getBoundingClientRect());\n    const source = rects[from];\n    const top = Math.max(bounds.top, Math.min(pointer - offset, bounds.bottom - source.height));\n    surface.style.translate = '0 ' + (top - source.top) + 'px';\n    return dropIndex(rects, from, pointer);\n  }\n\n  function tick(now: number) {\n    if (stopped) return;\n    const viewport = viewportBounds();\n    const speed = edgeSpeed(\n      viewport.top,\n      viewport.bottom,\n      y,\n      rows[from].getBoundingClientRect().height\n    );\n    const elapsed = Math.min(32, now - previous);\n    previous = now;\n    if (speed) {\n      parent.scrollBy({ top: speed * elapsed, behavior: 'instant' });\n    }\n    preview(position(viewport));\n    frame = view.requestAnimationFrame(tick);\n  }\n\n  function move(e: PointerEvent) {\n    if (e.pointerId !== pointerId) return;\n    y = e.clientY;\n    if (dragging || Math.abs(y - start) < 4) return;\n    dragging = true;\n    previous = view.performance.now();\n    preview(position());\n    frame = view.requestAnimationFrame(tick);\n  }\n\n  function stop(destination?: number) {\n    if (stopped) return;\n    stopped = true;\n    view.cancelAnimationFrame(frame);\n    handle.removeEventListener('pointermove', move);\n    handle.removeEventListener('pointerup', up);\n    handle.removeEventListener('pointercancel', lost);\n    handle.removeEventListener('lostpointercapture', lost);\n    doc.removeEventListener('keydown', escape, true);\n    view.removeEventListener('blur', cancel);\n    if (handle.hasPointerCapture(pointerId)) handle.releasePointerCapture(pointerId);\n    surface.style.removeProperty('translate');\n    finish(dragging, destination);\n  }\n\n  function up(e: PointerEvent) {\n    if (e.pointerId !== pointerId) return;\n    y = e.clientY;\n    stop(dragging ? position() : from);\n  }\n  function cancel() {\n    stop();\n  }\n  function lost(e: PointerEvent) {\n    if (e.pointerId === pointerId) cancel();\n  }\n  function escape(e: KeyboardEvent) {\n    if (e.key !== 'Escape') return;\n    e.preventDefault();\n    e.stopPropagation();\n    cancel();\n  }\n\n  handle.setPointerCapture(pointerId);\n  handle.addEventListener('pointermove', move);\n  handle.addEventListener('pointerup', up);\n  handle.addEventListener('pointercancel', lost);\n  handle.addEventListener('lostpointercapture', lost);\n  doc.addEventListener('keydown', escape, true);\n  view.addEventListener('blur', cancel);\n  return cancel;\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/wc/components/ReorderableList/reorder-model.ts",
+      "content": "export interface ReorderableListItem {\n  /** Stable, unique, nonempty name of the slot for this row. */\n  id: string;\n  /** Human-readable name used for movement controls and announcements. */\n  label: string;\n}\n\nexport interface ListReorderDetail {\n  id: string;\n  fromIndex: number;\n  toIndex: number;\n  items: ReorderableListItem[];\n}\n\nexport function proposeMove(\n  items: readonly ReorderableListItem[],\n  fromIndex: number,\n  toIndex: number\n): ListReorderDetail | undefined {\n  if (!items[fromIndex] || !items[toIndex] || fromIndex === toIndex) return;\n  const next = [...items];\n  const [item] = next.splice(fromIndex, 1);\n  next.splice(toIndex, 0, item);\n  return { id: item.id, fromIndex, toIndex, items: next };\n}\n\n// Count the other rows whose midpoint has been crossed. The source keeps\n// its space throughout the drag, so measurements never include the preview.\nexport function dropIndex(\n  rows: readonly Pick<DOMRect, 'top' | 'height'>[],\n  from: number,\n  y: number\n) {\n  return rows.reduce(\n    (index, row, i) => index + Number(i !== from && y >= row.top + row.height / 2),\n    0\n  );\n}\n\nexport function edgeSpeed(top: number, bottom: number, y: number, height: number) {\n  const zone = Math.min(height / 2, (bottom - top) / 3);\n  if (zone <= 0) return 0;\n  const depth = Math.max(0, y - bottom + zone) - Math.max(0, top + zone - y);\n  return Math.max(-1, Math.min(depth / zone, 1));\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

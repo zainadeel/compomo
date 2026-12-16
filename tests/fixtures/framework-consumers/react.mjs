@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { createUploadOwner } from './upload.mjs';
 import {
   DsFileUpload,
+  DsReorderableList,
   DsImagePanZoom,
   DsInput,
   DsModal,
@@ -14,6 +15,10 @@ import {
 const inputRef = createRef();
 const state = { events: [], inputRef };
 function Consumer() {
+  const [stops, setStops] = useState([
+    { id: 'a', label: 'Pickup' },
+    { id: 'b', label: 'Deliver' },
+  ]);
   const [files, setFiles] = useState([]);
   const [upload] = useState(() => createUploadOwner(setFiles));
   state.upload = upload;
@@ -58,6 +63,12 @@ function Consumer() {
         onDsFileSelect: upload.select,
         onDsFileAction: upload.action,
       }),
+      h(
+        DsReorderableList,
+        { items: stops, onDsListReorder: event => setStops(event.detail.items) },
+        h('input', { slot: 'a', 'aria-label': 'Stop note' }),
+        h('span', { slot: 'b' }, 'Deliver')
+      ),
       h('output', { id: 'value' }, value)
     )
   );
