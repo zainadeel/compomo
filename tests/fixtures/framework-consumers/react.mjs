@@ -1,7 +1,7 @@
 import '@ds-mo/tokens/css';
 import { createElement as h, createRef, StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { DsInput, DsModal, DsButtonFilled, DsShellApp } from '@ds-mo/ui/react';
+import { DsImagePanZoom, DsInput, DsModal, DsButtonFilled, DsShellApp } from '@ds-mo/ui/react';
 
 const inputRef = createRef();
 const state = { events: [], inputRef };
@@ -33,6 +33,13 @@ function Consumer() {
         { heading: 'Review', open, onDsClose: () => setOpen(false) },
         h('p', null, 'Review the changes.')
       ),
+      h(DsImagePanZoom, {
+        src: '/scan.svg',
+        alt: 'Packing slip',
+        onDsViewChange: event => {
+          state.zoom = event.detail.zoom;
+        },
+      }),
       h('output', { id: 'value' }, value)
     )
   );

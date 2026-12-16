@@ -46,7 +46,10 @@ export async function verifyFrameworkConsumers(consumerDir) {
   );
   const server = createServer((request, response) => {
     const pathname = new URL(request.url, 'http://localhost').pathname;
-    if (assets.has(pathname)) {
+    if (pathname === '/scan.svg') {
+      response.setHeader('Content-Type', 'image/svg+xml');
+      response.end('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600"/>');
+    } else if (assets.has(pathname)) {
       response.setHeader(
         'Content-Type',
         pathname.endsWith('.css') ? 'text/css' : 'text/javascript'
@@ -81,6 +84,10 @@ export async function verifyFrameworkConsumers(consumerDir) {
             if (framework === 'angular') await verifyAngular(page);
             else await verifyReactiveRenderer(page, framework);
             await verifyShellIdentity(page);
+            const viewer = page.locator('ds-image-pan-zoom');
+            await expect(viewer.getByRole('img', { name: 'Packing slip' })).toBeVisible();
+            await viewer.getByRole('button', { name: 'Zoom in' }).click();
+            await expect.poll(() => page.evaluate(() => window.consumer.zoom)).toBe(1.5);
             assert.deepEqual(errors, [], `${framework} browser errors`);
             console.log(`✅ Packed ${framework} consumer (${name})`);
           } catch (error) {

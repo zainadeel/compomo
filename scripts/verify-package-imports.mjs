@@ -248,6 +248,7 @@ try {
     globalThis.customElements = { get() {}, define() {} };
     await import('@angular/compiler');
     const native = await import('@ds-mo/ui/components/ds-button-filled.js');
+    await import('@ds-mo/ui/components/ds-image-pan-zoom.js');
     const angular = await import('@ds-mo/ui/angular');
     const angularComponent = await import('@ds-mo/ui/angular/ds-button-filled');
     const react = await import('@ds-mo/ui/react');

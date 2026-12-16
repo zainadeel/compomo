@@ -1,0 +1,83 @@
+@import '../../utils/focus-ring.css';
+@import '../../utils/forced-colors.css';
+@import '../../utils/visually-hidden.css';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: calc(var(--dimension-size-800) * 6);
+  box-sizing: border-box;
+  color: var(--color-foreground-primary);
+}
+
+.image-view {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: var(--dimension-size-800);
+  overflow: clip;
+  background-color: var(--color-background-secondary);
+  touch-action: auto;
+}
+
+.image-view img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.image-view.pan-x,
+.image-view.pan-y {
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Reserve only the overflowing axes for dragging. Keep browser pinch zoom. */
+.image-view.pan-x {
+  touch-action: pan-y pinch-zoom;
+}
+
+.image-view.pan-y {
+  touch-action: pan-x pinch-zoom;
+}
+
+.image-view.pan-x.pan-y {
+  touch-action: pinch-zoom;
+}
+
+.image-view.dragging {
+  cursor: grabbing;
+}
+
+.controls,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dimension-space-025);
+}
+
+.controls {
+  gap: var(--dimension-space-050) var(--dimension-space-200);
+  padding-block: var(--dimension-space-100);
+}
+
+.level {
+  min-width: var(--dimension-size-600);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: active) {
+  .image-view:not(:focus-visible) {
+    outline: var(--dimension-stroke-width-012) solid var(--ds-forced-color-content);
+  }
+}

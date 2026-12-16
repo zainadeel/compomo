@@ -1,6 +1,13 @@
 import '@ds-mo/tokens/css';
 import { createApp, h, ref } from 'vue';
-import { DsInput, DsSwitch, DsModal, DsButtonFilled, DsShellApp } from '@ds-mo/ui/vue';
+import {
+  DsImagePanZoom,
+  DsInput,
+  DsSwitch,
+  DsModal,
+  DsButtonFilled,
+  DsShellApp,
+} from '@ds-mo/ui/vue';
 
 const value = ref('initial');
 const checked = ref(false);
@@ -56,6 +63,13 @@ createApp({
             },
             () => h('p', null, 'Review the changes.')
           ),
+          h(DsImagePanZoom, {
+            src: '/scan.svg',
+            alt: 'Packing slip',
+            onDsViewChange: event => {
+              state.zoom = event.detail.zoom;
+            },
+          }),
           h('output', { id: 'value' }, value.value),
           h('output', { id: 'checked' }, String(checked.value)),
         ])

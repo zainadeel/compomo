@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <title>Sample freight label for bay C14</title>
+  <rect width="1200" height="800" fill="#fff"/>
+  <g fill="#14263d" font-family="Arial, sans-serif">
+    <path fill="#114f55" d="M0 0h1200v152H0z"/>
+    <g fill="white" font-weight="bold">
+      <text x="60" y="98" font-size="58">Northline Freight</text>
+      <text x="1140" y="90" font-size="30" text-anchor="end" letter-spacing="5">DISPATCH COPY</text>
+    </g>
+    <path d="M60 425h1080M60 625h1080M805 200v385" fill="none" stroke="#bdc8d1" stroke-width="3"/>
+    <g fill="#536575" font-size="26" letter-spacing="3">
+      <text x="60" y="234">DELIVER TO</text>
+      <text x="870" y="234">BAY</text>
+      <text x="60" y="497">SHIPMENT</text>
+      <text x="485" y="497">SEAL</text>
+      <text x="870" y="497">PALLETS</text>
+    </g>
+    <g font-weight="bold">
+      <text x="60" y="312" font-size="60">Riverport Terminal</text>
+      <text x="860" y="366" font-size="133">C14</text>
+    </g>
+    <text x="60" y="372" font-size="36">Receiving · South entrance</text>
+    <g font-family="monospace" font-size="47">
+      <text x="60" y="568">NF-78041</text>
+      <text x="485" y="568">026491</text>
+      <text x="870" y="568">08</text>
+    </g>
+    <text x="60" y="696" font-size="30" font-weight="bold">Check seal before unloading.</text>
+    <text x="60" y="744" font-size="25">Record exceptions on the delivery receipt.</text>
+    <path stroke="#14263d" stroke-width="92" stroke-dasharray="6 4 8 4 3 8 12 4 2 5 7 3 3 7 3 4 12 6 4 4 7 8" d="M750 705h390"/>
+  </g>
+</svg>
