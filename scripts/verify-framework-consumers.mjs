@@ -88,6 +88,7 @@ export async function verifyFrameworkConsumers(consumerDir) {
             await expect(viewer.getByRole('img', { name: 'Packing slip' })).toBeVisible();
             await viewer.getByRole('button', { name: 'Zoom in' }).click();
             await expect.poll(() => page.evaluate(() => window.consumer.zoom)).toBe(1.5);
+            await verifyUpload(page);
             assert.deepEqual(errors, [], `${framework} browser errors`);
             console.log(`✅ Packed ${framework} consumer (${name})`);
           } catch (error) {
@@ -111,6 +112,31 @@ export async function verifyFrameworkConsumers(consumerDir) {
       server.close(error => (error ? reject(error) : resolve()))
     );
   }
+}
+
+async function verifyUpload(page) {
+  const upload = page.locator('ds-file-upload');
+  await upload.locator('input[type=file]').setInputFiles([
+    { name: 'receipt.pdf', mimeType: 'application/pdf', buffer: Buffer.from('receipt') },
+    { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('notes') },
+  ]);
+  await expect(upload).toContainText('notes.txt');
+  await expect(upload.getByRole('progressbar')).toHaveAttribute('value', '35');
+  await page.evaluate(() => window.consumer.upload.update('1', 'failed'));
+  const button = action => upload.getByRole('button', { name: action + ' receipt.pdf' });
+  await button('Retry').click();
+  await button('Cancel').click();
+  await expect(upload.getByText('Cancelled', { exact: true })).toBeVisible();
+  await button('Remove').click();
+  await expect(upload.getByRole('button', { name: /receipt\.pdf/ })).toHaveCount(0);
+  await upload.getByRole('group').evaluate(el => {
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(new File(['scan'], 'scan.pdf'));
+    el.dispatchEvent(new DragEvent('drop', { dataTransfer, bubbles: true, cancelable: true }));
+  });
+  await expect(upload.getByRole('progressbar', { name: 'Uploading scan.pdf' })).toBeVisible();
+  await page.evaluate(() => window.consumer.upload.update('2', 'complete'));
+  await expect(upload.getByText('Uploaded', { exact: true })).toBeVisible();
 }
 
 async function verifyShellIdentity(page) {

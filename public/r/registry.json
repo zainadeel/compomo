@@ -7759,6 +7759,121 @@
       ]
     },
     {
+      "name": "file-upload",
+      "title": "FileUpload",
+      "description": "Select files, validate a batch and manage application-controlled transfers.",
+      "type": "registry:ui",
+      "meta": {
+        "library": "@ds-mo/ui",
+        "distribution": "npm",
+        "storybook": "https://zainadeel.github.io/compomo/?path=/story/file-upload",
+        "source": "src/wc/components/FileUpload/FileUpload.tsx",
+        "intentStatus": "complete",
+        "intent": {
+          "audience": "general",
+          "status": "experimental",
+          "summary": "Select files, validate a batch and manage application-controlled transfers.",
+          "useWhen": [
+            "People need to choose or drop attachments and track or correct individual transfers."
+          ],
+          "avoidWhen": [
+            "The task only needs links to existing attachments.",
+            "A native form submission without an application-managed transfer queue is sufficient."
+          ],
+          "alternatives": [
+            {
+              "when": "A conversation displays existing attachments.",
+              "component": "component:ds-attachment-list",
+              "reason": "A static list of metadata and links avoids presenting upload controls."
+            }
+          ],
+          "accessibility": [
+            "Give each group a meaningful label. The native file chooser is the keyboard and touch alternative to dropping files.",
+            "Validation and transfer state changes are announced separately from progress. Each action identifies its file."
+          ],
+          "states": [
+            "The application owns stable IDs, transfer state, progress, retries, cancellation, previews, removal and thumbnail URL lifetimes. It must ignore stale transfer callbacks and validate files again on the server.",
+            "Read-only review permits enabled previews. Disabling the group suppresses all actions."
+          ],
+          "responsiveBehavior": [
+            "Use a list for filenames and transfer details or tiles for visual review. Controls wrap as space narrows."
+          ],
+          "styling": {
+            "rationale": "The application sizes the host. The component owns picker, row, thumbnail, feedback and progress styling.",
+            "protected": [],
+            "customProperties": []
+          }
+        },
+        "props": {
+          "accept": {
+            "type": "string",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean",
+            "required": false
+          },
+          "items": {
+            "type": "FileUploadItem[]",
+            "required": false
+          },
+          "label": {
+            "type": "string",
+            "required": false
+          },
+          "layout": {
+            "type": "'list' | 'tiles'",
+            "required": false
+          },
+          "maxFileSize": {
+            "type": "number",
+            "required": false
+          },
+          "maxFiles": {
+            "type": "number",
+            "required": false
+          },
+          "multiple": {
+            "type": "boolean",
+            "required": false
+          },
+          "readOnly": {
+            "type": "boolean",
+            "required": false
+          }
+        },
+        "events": [
+          {
+            "name": "dsFileAction",
+            "detail": "FileUploadAction"
+          },
+          {
+            "name": "dsFileSelect",
+            "detail": "FileUploadSelection"
+          }
+        ],
+        "slots": [],
+        "exports": {
+          "customElement": "ds-file-upload",
+          "react": "DsFileUpload",
+          "vue": "DsFileUpload",
+          "angular": "DsFileUpload"
+        }
+      },
+      "dependencies": [
+        "@ds-mo/ui",
+        "@ds-mo/tokens",
+        "@ds-mo/icons"
+      ],
+      "registryDependencies": [
+        "button-unfilled",
+        "icon",
+        "loader",
+        "text",
+        "tooltip"
+      ]
+    },
+    {
       "name": "filter-menu",
       "title": "FilterMenu",
       "description": "Controlled two-pane filter select with menu-recipe category navigation, local option search for non-date categories, single- and multiple-choice, boolean, semantic relative-date and fixed-range filters, selected counts, and a clear action.",

@@ -3,6 +3,8 @@ import '@angular/compiler';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { createUploadOwner } from './upload.mjs';
+import { DsFileUpload } from '@ds-mo/ui/angular/ds-file-upload';
 import { DsImagePanZoom } from '@ds-mo/ui/angular/ds-image-pan-zoom';
 import { DsInput } from '@ds-mo/ui/angular/ds-input';
 import { DsSelect } from '@ds-mo/ui/angular/ds-select';
@@ -11,6 +13,8 @@ import { DsSlider } from '@ds-mo/ui/angular/ds-slider';
 import { NumericValueAccessor, SelectValueAccessor, TextValueAccessor } from '@ds-mo/ui/angular';
 
 class Consumer {
+  files = signal([]);
+  upload = createUploadOwner(items => this.files.set(items));
   zoom = 1;
   mounted = signal(true);
   options = signal([{ value: 'one', label: 'First option' }]);
@@ -46,6 +50,7 @@ Component({
   imports: [
     DsShellApp,
     ReactiveFormsModule,
+    DsFileUpload,
     DsImagePanZoom,
     DsInput,
     DsSelect,
@@ -70,6 +75,7 @@ Component({
     <ds-input id="external" name="external" form="owner" value="external value" />
     <button id="after">After</button>
     <ds-image-pan-zoom src="/scan.svg" alt="Packing slip" (dsViewChange)="zoom = $event.detail.zoom" />
+    <ds-file-upload [multiple]="true" accept=".pdf" [items]="files()" (dsFileSelect)="upload.select($event)" (dsFileAction)="upload.action($event)" />
     </ds-shell-app>`,
 })(Consumer);
 await bootstrapApplication(Consumer);
