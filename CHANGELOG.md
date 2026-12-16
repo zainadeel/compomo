@@ -1,5 +1,23 @@
 # Changelog
 
+## [17.2.0](https://github.com/zainadeel/compomo/compare/v17.1.4...v17.2.0) (2026-12-16)
+
+
+### Added
+
+* add a document viewer for PDFs and scanned images ([#757](https://github.com/zainadeel/compomo/issues/757)) ([932ef19](https://github.com/zainadeel/compomo/commit/932ef19ac630a5f7e88e6fde51cf41f2d6bb4334))
+* add a fullscreen image gallery with controlled actions ([#758](https://github.com/zainadeel/compomo/issues/758)) ([991b055](https://github.com/zainadeel/compomo/commit/991b055535a174d3f858ed5fd4bf76c0fcd7f151))
+* add a month picker for reporting periods and inclusive ranges ([#760](https://github.com/zainadeel/compomo/issues/760)) ([93f54e6](https://github.com/zainadeel/compomo/commit/93f54e6b33bef603d18bc82bbdac64a66c2eff04))
+* add a reorderable list for editable cards and rows ([#756](https://github.com/zainadeel/compomo/issues/756)) ([5fdd637](https://github.com/zainadeel/compomo/commit/5fdd6370a340a75b06703aee3ea7f0912383b7a0))
+* add a responsive carousel for cards and media ([#759](https://github.com/zainadeel/compomo/issues/759)) ([d20b01e](https://github.com/zainadeel/compomo/commit/d20b01eac798c7aeeebcb71995ad1d698608fb5a))
+* add an image viewer with bounded pan, zoom and rotation ([#753](https://github.com/zainadeel/compomo/issues/753)) ([b417392](https://github.com/zainadeel/compomo/commit/b4173922517814cf3f0e89e6abce1fcefcbe928e))
+* add file selection, validation and controlled upload progress ([#755](https://github.com/zainadeel/compomo/issues/755)) ([ca6bf62](https://github.com/zainadeel/compomo/commit/ca6bf628b3438c95111994419cb1eee1f0441871))
+
+
+### Fixed
+
+* restore carousel focus and complete upload preview workflows ([#761](https://github.com/zainadeel/compomo/issues/761)) ([f6e8d46](https://github.com/zainadeel/compomo/commit/f6e8d465c3ad961ef210280f04f938d16a6f4f71))
+
 ## [17.1.4](https://github.com/zainadeel/compomo/compare/v17.1.3...v17.1.4) (2026-12-16)
 
 
