@@ -98,7 +98,19 @@ test('announcements follow IDs and state changes only, including removal and act
   assert.equal(describeChanges([stored], [stored, pending]), 'Existing.pdf removed');
   const failed: FileUploadItem = { ...pending, status: 'failed', error: 'Try again.' };
   assert.match(describeChanges([failed], [pending]), /Try again/);
-  assert.deepEqual(fileActions(failed, false), ['retry', 'remove']);
-  assert.deepEqual(fileActions({ ...pending, previewable: true }, true), ['preview']);
-  assert.deepEqual(fileActions(pending, false), ['cancel', 'remove']);
+});
+
+test('editable files always offer removal, with retry or preview only when applicable', () => {
+  for (const status of ['queued', 'uploading', 'failed', 'cancelled'] as const) {
+    const item = { ...stored, status, previewable: true };
+    const actions =
+      status === 'queued' || status === 'uploading' ? ['remove'] : ['retry', 'remove'];
+    assert.deepEqual(fileActions(item, false), actions);
+    assert.deepEqual(fileActions(item, true), []);
+  }
+  assert.deepEqual(fileActions(stored, false), ['remove']);
+  assert.deepEqual(fileActions(stored, true), []);
+  const complete = { ...stored, previewable: true };
+  assert.deepEqual(fileActions(complete, false), ['preview', 'remove']);
+  assert.deepEqual(fileActions(complete, true), ['preview']);
 });

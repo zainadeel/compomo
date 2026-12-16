@@ -27,9 +27,9 @@
         const {id, action} = event.detail;
         upload.dataset.last = action + '-' + id;
         if (action === 'remove') upload.items = upload.items.filter(item => item.id !== id);
-        if (action === 'cancel' || action === 'retry') {
+        if (action === 'retry') {
           upload.items = upload.items.map(item => item.id === id ?
-            {...item, status:action === 'cancel' ? 'cancelled' : 'uploading'} : item);
+            {...item, status:'uploading'} : item);
         }
       });
     </script>

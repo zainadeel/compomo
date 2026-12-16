@@ -24,7 +24,6 @@ export function createUploadOwner(render) {
     action({ detail: { id, action } }) {
       if (action === 'remove') commit(items.filter(item => item.id !== id));
       if (action === 'retry') update(id, 'uploading');
-      if (action === 'cancel') update(id, 'cancelled');
     },
     update,
   };

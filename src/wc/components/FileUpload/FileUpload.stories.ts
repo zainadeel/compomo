@@ -14,7 +14,7 @@ export default {
     docs: {
       description: {
         component:
-          'The application assigns unique IDs and replaces the items array after each change. It owns transfers, previews, blob URLs and server validation. Ignore stale callbacks for removed files or earlier attempts. Files with the same case-sensitive name and byte size as an existing or earlier accepted file are duplicates. Only accepted files consume slots. Remove a listed file to free its slot. Include extensions alongside MIME types for files with unknown types.',
+          'The application assigns unique IDs and replaces the items array after each change. It owns transfers, previews, blob URLs and server validation. Ignore stale callbacks for removed files or earlier attempts. Files with the same case-sensitive name and byte size as an existing or earlier accepted file are duplicates. Only accepted files consume slots. When handling Remove, stop any queued or active transfer and remove the item to free its slot. Include extensions alongside MIME types for files with unknown types.',
       },
     },
   },
@@ -77,7 +77,7 @@ function demo(initial: FileUploadItem[], layout: 'list' | 'tiles', readOnly = fa
       item.id === id
         ? {
             ...item,
-            status: action === 'retry' ? 'queued' : 'cancelled',
+            status: 'queued',
             progress: undefined,
             error: undefined,
           }

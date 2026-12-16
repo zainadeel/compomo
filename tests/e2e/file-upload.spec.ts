@@ -69,19 +69,39 @@ test.describe('FileUpload @cross-browser', () => {
     expect(requests).toEqual([]);
   });
 
+  test('queued and uploading files each offer only the remove cross', async ({ page }) => {
+    const upload = page.locator('ds-file-upload');
+    await setItems(upload, [
+      { ...scan, id: 'q', name: 'queued.pdf', status: 'queued' },
+      { ...scan, id: 'u', name: 'active.pdf', status: 'uploading' },
+    ]);
+    const rows = upload.getByRole('listitem');
+    await expect(rows.getByRole('button')).toHaveCount(2);
+    for (const name of ['queued.pdf', 'active.pdf']) {
+      const row = rows.filter({ hasText: name });
+      await expect(row.getByRole('button')).toHaveAccessibleName('Remove ' + name);
+      await expect(row.locator('ds-button-unfilled')).toHaveJSProperty('icon', 'Cross');
+    }
+    await rows.getByRole('button', { name: 'Remove queued.pdf' }).press('Space');
+    await expect(upload).toHaveAttribute('data-last', 'remove-q');
+    await expect(rows.getByRole('button', { name: 'Remove active.pdf' })).toBeFocused();
+  });
+
   test('keyboard actions use stable IDs and preserve focus when rows disappear', async ({
     page,
   }) => {
     const upload = page.locator('ds-file-upload');
     const picker = upload.locator('input');
-    await picker.setInputFiles([pdf('one.pdf'), pdf('two.pdf')]);
+    await setItems(upload, [
+      { ...scan, id: '1', name: 'one.pdf' },
+      { ...scan, id: '2', name: 'two.pdf', status: 'failed' },
+    ]);
     const action = (name: string) => upload.getByRole('button', { name });
     await action('Preview one.pdf').press('Enter');
     await expect(upload).toHaveAttribute('data-last', 'preview-1');
-    await action('Cancel one.pdf').press('Space');
-    await expect(upload).toHaveAttribute('data-last', 'cancel-1');
-    await action('Retry one.pdf').press('Enter');
-    await expect(upload).toHaveAttribute('data-last', 'retry-1');
+    await action('Retry two.pdf').press('Space');
+    await expect(upload).toHaveAttribute('data-last', 'retry-2');
+    await expect(action('Remove two.pdf')).toBeFocused();
     await action('Remove one.pdf').press('Enter');
     await expect(action('Remove two.pdf')).toBeFocused();
     await action('Remove two.pdf').press('Enter');
@@ -181,20 +201,20 @@ test.describe('FileUpload @cross-browser', () => {
     }) => {
       const upload = page.locator('ds-file-upload');
       const name = 'delivery-'.repeat(12) + 'photo.png';
-      await setItems(upload, [{ ...scan, name, status: 'uploading' }]);
       for (const layout of ['list', 'tiles'] as const) {
         await upload.evaluate((el, layout) => {
           document.documentElement.dataset.theme = layout === 'tiles' ? 'dark' : 'light';
           (el as HTMLDsFileUploadElement).layout = layout;
         }, layout);
-        const preview = upload.getByRole('button', { name: 'Preview ' + name });
-        await preview.tap();
-        await expect(upload).toHaveAttribute('data-last', 'preview-scan');
+        await setItems(upload, [{ ...scan, name, status: 'uploading' }]);
+        const button = upload.getByRole('listitem').getByRole('button');
+        await expect(button).toHaveAccessibleName('Remove ' + name);
         await expect(upload.locator('ds-loader')).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+        await button.tap();
+        await expect(upload).toHaveAttribute('data-last', 'remove-scan');
+        await expect(upload.getByRole('listitem')).toHaveCount(0);
       }
-      await upload.getByRole('button', { name: 'Remove ' + name }).tap();
-      await expect(upload.getByRole('listitem')).toHaveCount(0);
     });
   });
 

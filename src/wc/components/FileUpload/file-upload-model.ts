@@ -11,13 +11,13 @@ export interface FileUploadItem {
   error?: string;
   /** The caller owns this URL, including revocation of any blob URL. */
   thumbnailUrl?: string;
-  /** The owner can open a preview for this item. */
+  /** Offer preview once this item is complete. */
   previewable?: boolean;
 }
 
 export interface FileUploadAction {
   id: string;
-  action: 'preview' | 'cancel' | 'retry' | 'remove';
+  action: 'preview' | 'retry' | 'remove';
 }
 
 export interface FileUploadSelection {
@@ -158,10 +158,9 @@ export function selectFiles(files: readonly File[], rules: SelectionRules): File
 
 export function fileActions(item: FileUploadItem, readOnly: boolean) {
   const actions: FileUploadAction['action'][] = [];
-  if (item.previewable) actions.push('preview');
+  if (item.status === 'complete' && item.previewable) actions.push('preview');
   if (!readOnly) {
     if (item.status === 'failed' || item.status === 'cancelled') actions.push('retry');
-    if (item.status === 'queued' || item.status === 'uploading') actions.push('cancel');
     actions.push('remove');
   }
   return actions;

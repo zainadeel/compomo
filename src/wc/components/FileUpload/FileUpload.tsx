@@ -24,7 +24,7 @@ import {
 } from './file-upload-model';
 
 let nextId = 0;
-const icons = { preview: 'Eye', cancel: 'Cross', retry: 'Refresh', remove: 'Trash' };
+const icons = { preview: 'Eye', retry: 'Refresh', remove: 'Cross' };
 
 @Component({ tag: 'ds-file-upload', styleUrl: 'FileUpload.css', scoped: true })
 export class FileUpload {
@@ -44,14 +44,14 @@ export class FileUpload {
   @Prop() maxFileSize?: number;
   /** Use tiles to emphasize thumbnails. */
   @Prop() layout: 'list' | 'tiles' = 'list';
-  /** Hide selection and editing actions. Explicitly enabled previews remain available. */
+  /** Hide selection and editing actions. Completed files can still offer previews. */
   @Prop() readOnly = false;
   /** Disable selection, drops and all item actions. */
   @Prop() disabled = false;
 
   /** Accepted files and rejections in selection order. The owner assigns IDs and updates items. */
   @Event() dsFileSelect!: EventEmitter<FileUploadSelection>;
-  /** Request a file operation by ID. The component never starts a transfer or deletes a file. */
+  /** Request a file operation by ID. On removal, the owner stops any pending transfer and removes the item. */
   @Event() dsFileAction!: EventEmitter<FileUploadAction>;
 
   @State() private dragging = false;

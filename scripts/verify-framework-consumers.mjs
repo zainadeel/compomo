@@ -125,9 +125,11 @@ async function verifyUpload(page) {
   await page.evaluate(() => window.consumer.upload.update('1', 'failed'));
   const button = action => upload.getByRole('button', { name: action + ' receipt.pdf' });
   await button('Retry').click();
-  await button('Cancel').click();
-  await expect(upload.getByText('Cancelled', { exact: true })).toBeVisible();
+  await expect(upload.getByRole('progressbar')).toHaveAttribute('value', '35');
+  await expect(upload.getByRole('button', { name: /receipt\.pdf/ })).toHaveCount(1);
   await button('Remove').click();
+  await expect(upload.getByRole('progressbar')).toHaveCount(0);
+  await page.evaluate(() => window.consumer.upload.update('1', 'complete'));
   await expect(upload.getByRole('button', { name: /receipt\.pdf/ })).toHaveCount(0);
   await upload.getByRole('group').evaluate(el => {
     const dataTransfer = new DataTransfer();

@@ -7792,8 +7792,8 @@
             "Validation and transfer state changes are announced separately from progress. Each action identifies its file."
           ],
           "states": [
-            "The application owns stable IDs, transfer state, progress, retries, cancellation, previews, removal and thumbnail URL lifetimes. It must ignore stale transfer callbacks and validate files again on the server.",
-            "Read-only review permits enabled previews. Disabling the group suppresses all actions."
+            "The application owns stable IDs, transfer state, progress, retries, previews and thumbnail URL lifetimes. On removal, stop any queued or active transfer and remove the item. Ignore stale transfer callbacks and validate files again on the server.",
+            "Only completed files with preview enabled offer Preview, including in read-only mode. Disabling the group suppresses all actions."
           ],
           "responsiveBehavior": [
             "Use a list for filenames and transfer details or tiles for visual review. Controls wrap as space narrows."

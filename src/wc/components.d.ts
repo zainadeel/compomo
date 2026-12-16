@@ -2164,7 +2164,7 @@ export namespace Components {
          */
         "multiple": boolean;
         /**
-          * Hide selection and editing actions. Explicitly enabled previews remain available.
+          * Hide selection and editing actions. Completed files can still offer previews.
           * @default false
          */
         "readOnly": boolean;
@@ -9759,7 +9759,7 @@ declare namespace LocalJSX {
          */
         "multiple"?: boolean;
         /**
-          * Request a file operation by ID. The component never starts a transfer or deletes a file.
+          * Request a file operation by ID. On removal, the owner stops any pending transfer and removes the item.
          */
         "onDsFileAction"?: (event: DsFileUploadCustomEvent<FileUploadAction>) => void;
         /**
@@ -9767,7 +9767,7 @@ declare namespace LocalJSX {
          */
         "onDsFileSelect"?: (event: DsFileUploadCustomEvent<FileUploadSelection>) => void;
         /**
-          * Hide selection and editing actions. Explicitly enabled previews remain available.
+          * Hide selection and editing actions. Completed files can still offer previews.
           * @default false
          */
         "readOnly"?: boolean;
