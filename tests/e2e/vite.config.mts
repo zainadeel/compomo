@@ -13,6 +13,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
+      '/review-files': path.join(repoRoot, '.storybook/static'),
       '/dist': path.join(repoRoot, 'dist'),
       '/tokens': path.join(repoRoot, 'node_modules/@ds-mo/tokens/dist'),
       '/review-font.woff2': path.join(

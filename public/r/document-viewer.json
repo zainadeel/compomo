@@ -1,0 +1,283 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "document-viewer",
+  "title": "DocumentViewer",
+  "description": "Read PDFs and inspect images in a controlled file collection.",
+  "type": "registry:ui",
+  "meta": {
+    "library": "@ds-mo/ui",
+    "distribution": "npm",
+    "storybook": "https://zainadeel.github.io/compomo/?path=/story/document-viewer",
+    "source": "src/wc/components/DocumentViewer/DocumentViewer.tsx",
+    "intentStatus": "complete",
+    "intent": {
+      "audience": "general",
+      "status": "experimental",
+      "summary": "Read PDFs and inspect images in a controlled file collection.",
+      "useWhen": [
+        "People inspect scanned images or read individual pages of a PDF without leaving a workflow."
+      ],
+      "avoidWhen": [
+        "Files only need links, selection for upload, or standalone image inspection."
+      ],
+      "accessibility": [
+        "Give documents distinct filenames and describe meaningful image content. PDF text follows the embedded text runs. Supply accessible alternatives for scans and complex documents.",
+        "Page and view changes are announced. The page viewport supports keyboard scrolling when magnified."
+      ],
+      "states": [
+        "The application owns the collection, selection, access, downloads and blob URL lifetime. Closing or changing the active source releases the PDF session. Zoom and rotation are local to the view.",
+        "Applications supply matching lazy PDF.js and dedicated worker factories for PDF support. Images need no PDF dependency."
+      ],
+      "responsiveBehavior": [
+        "Place the viewer in a shrinkable container. Controls wrap and each PDF page fits the viewport until magnified."
+      ],
+      "styling": {
+        "rationale": "The component owns its document surface, controls and text alignment. Applications control available width.",
+        "protected": [],
+        "customProperties": []
+      },
+      "alternatives": [
+        {
+          "when": "Only a single image needs inspection.",
+          "component": "component:ds-image-pan-zoom",
+          "reason": "Use the image surface directly when document selection and PDF paging are unnecessary."
+        },
+        {
+          "when": "People need to choose files and track uploads.",
+          "component": "component:ds-file-upload",
+          "reason": "File selection and transfer actions have separate ownership from viewing."
+        }
+      ]
+    },
+    "api": {
+      "props": {
+        "allowDownload": {
+          "type": "boolean",
+          "resolvedType": "boolean",
+          "attribute": "allow-download",
+          "default": "false",
+          "required": false,
+          "mutable": false,
+          "description": "Show a download request button. The application handles permission and download."
+        },
+        "files": {
+          "type": "DocumentViewerFile[]",
+          "resolvedType": "DocumentViewerFile[]",
+          "default": "[]",
+          "required": false,
+          "mutable": false,
+          "description": "Replace the array to provide the latest application-owned documents."
+        },
+        "label": {
+          "type": "string",
+          "resolvedType": "string",
+          "attribute": "label",
+          "default": "'Documents'",
+          "required": false,
+          "mutable": false,
+          "description": "Accessible name for the collection."
+        },
+        "open": {
+          "type": "boolean",
+          "resolvedType": "boolean",
+          "attribute": "open",
+          "default": "true",
+          "required": false,
+          "mutable": false,
+          "description": "Set false to stop work and release resources when hiding a mounted viewer."
+        },
+        "pdf": {
+          "type": "DocumentPdfOptions",
+          "resolvedType": "DocumentPdfOptions | undefined",
+          "required": false,
+          "mutable": false,
+          "description": "PDF.js module and worker factories. Omit for image-only use."
+        },
+        "selectedId": {
+          "type": "string",
+          "resolvedType": "string | undefined",
+          "attribute": "selected-id",
+          "required": false,
+          "mutable": false,
+          "description": "Controlled selection. Omit to show the first file. A missing ID requires a new selection."
+        }
+      },
+      "events": [
+        {
+          "name": "dsDocumentDownload",
+          "detail": "string",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "description": "Request the original file by ID, independent of view transforms."
+        },
+        {
+          "name": "dsDocumentSelect",
+          "detail": "string",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "description": "Requested file ID. Set selectedId to accept."
+        },
+        {
+          "name": "dsDocumentView",
+          "detail": "DocumentView",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "description": "Loading, page, zoom and rotation metadata for the active document."
+        }
+      ],
+      "methods": [],
+      "slots": []
+    },
+    "props": {
+      "allowDownload": {
+        "type": "boolean",
+        "resolvedType": "boolean",
+        "attribute": "allow-download",
+        "default": "false",
+        "required": false,
+        "mutable": false,
+        "description": "Show a download request button. The application handles permission and download."
+      },
+      "files": {
+        "type": "DocumentViewerFile[]",
+        "resolvedType": "DocumentViewerFile[]",
+        "default": "[]",
+        "required": false,
+        "mutable": false,
+        "description": "Replace the array to provide the latest application-owned documents."
+      },
+      "label": {
+        "type": "string",
+        "resolvedType": "string",
+        "attribute": "label",
+        "default": "'Documents'",
+        "required": false,
+        "mutable": false,
+        "description": "Accessible name for the collection."
+      },
+      "open": {
+        "type": "boolean",
+        "resolvedType": "boolean",
+        "attribute": "open",
+        "default": "true",
+        "required": false,
+        "mutable": false,
+        "description": "Set false to stop work and release resources when hiding a mounted viewer."
+      },
+      "pdf": {
+        "type": "DocumentPdfOptions",
+        "resolvedType": "DocumentPdfOptions | undefined",
+        "required": false,
+        "mutable": false,
+        "description": "PDF.js module and worker factories. Omit for image-only use."
+      },
+      "selectedId": {
+        "type": "string",
+        "resolvedType": "string | undefined",
+        "attribute": "selected-id",
+        "required": false,
+        "mutable": false,
+        "description": "Controlled selection. Omit to show the first file. A missing ID requires a new selection."
+      }
+    },
+    "events": [
+      {
+        "name": "dsDocumentDownload",
+        "detail": "string",
+        "bubbles": true,
+        "cancelable": true,
+        "composed": true,
+        "description": "Request the original file by ID, independent of view transforms."
+      },
+      {
+        "name": "dsDocumentSelect",
+        "detail": "string",
+        "bubbles": true,
+        "cancelable": true,
+        "composed": true,
+        "description": "Requested file ID. Set selectedId to accept."
+      },
+      {
+        "name": "dsDocumentView",
+        "detail": "DocumentView",
+        "bubbles": true,
+        "cancelable": true,
+        "composed": true,
+        "description": "Loading, page, zoom and rotation metadata for the active document."
+      }
+    ],
+    "methods": [],
+    "slots": [],
+    "exports": {
+      "customElement": "ds-document-viewer",
+      "react": "DsDocumentViewer",
+      "vue": "DsDocumentViewer",
+      "angular": "DsDocumentViewer"
+    },
+    "consumption": {
+      "install": "npm install @ds-mo/ui @ds-mo/tokens @ds-mo/icons",
+      "cssSetup": "import '@ds-mo/tokens';\nimport '@ds-mo/tokens/reset';\nimport '@ds-mo/tokens/globals';",
+      "customElements": {
+        "import": "import '@ds-mo/ui/dist/components/ds-document-viewer.js';",
+        "example": "<ds-document-viewer></ds-document-viewer>"
+      },
+      "react": {
+        "import": "import { DsDocumentViewer } from '@ds-mo/ui/react';",
+        "example": "<DsDocumentViewer />"
+      },
+      "vue": {
+        "import": "import { DsDocumentViewer } from '@ds-mo/ui/vue';",
+        "example": "<DsDocumentViewer />"
+      },
+      "angular": {
+        "import": "import { DsDocumentViewer } from '@ds-mo/ui/angular/ds-document-viewer';",
+        "example": "<ds-document-viewer></ds-document-viewer>"
+      },
+      "complexPropertyNote": "Assign these non-primitive values as JavaScript properties: files, pdf.",
+      "peerDependencies": {
+        "required": [
+          "@ds-mo/tokens ^10.2.0",
+          "@ds-mo/icons ^8.7.0"
+        ],
+        "frameworks": "Custom Elements; React 18/19 wrappers; Vue 3 wrappers; Angular 19-22 standalone adapters."
+      }
+    }
+  },
+  "dependencies": [
+    "@ds-mo/ui",
+    "@ds-mo/tokens"
+  ],
+  "registryDependencies": [
+    "button-unfilled",
+    "image-pan-zoom",
+    "loader",
+    "select",
+    "text",
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "src/wc/components/DocumentViewer/DocumentViewer.css",
+      "content": "@import '../../utils/radius.css';\n@import '../../utils/focus-ring.css';\n@import '../../utils/visually-hidden.css';\n@import '../../utils/forced-colors.css';\n\n:host {\n  display: block;\n  min-width: 0;\n  color: var(--color-foreground-primary);\n}\n\n:host([hidden]) {\n  display: none;\n}\n\nsection {\n  border: var(--dimension-stroke-width-012) solid var(--color-border-tertiary);\n  border-radius: var(--ds-radius-card);\n  background: var(--color-background-primary);\n  min-width: 0;\n}\n\n.header,\n.tools,\n.group,\n.notice,\n.busy {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: var(--dimension-space-100);\n  flex-wrap: wrap;\n}\n\n.header,\n.tools {\n  padding: var(--dimension-space-100);\n}\n.header {\n  flex-wrap: nowrap;\n}\n\n.header ds-select {\n  flex: 1 1 0;\n  min-width: 0;\n}\n.header > ds-text {\n  flex: none;\n  white-space: nowrap;\n}\n.tools {\n  justify-content: space-between;\n}\n.group {\n  gap: var(--dimension-space-025);\n}\n.stage,\n.notice {\n  position: relative;\n  background: var(--color-background-secondary);\n  height: calc(var(--dimension-size-800) * 7);\n}\n.notice {\n  flex-direction: column;\n  padding: var(--dimension-space-150);\n  overflow-wrap: anywhere;\n}\nds-image-pan-zoom {\n  height: calc(var(--dimension-size-800) * 8);\n}\n.viewport,\n.busy {\n  position: absolute;\n  inset: var(--dimension-space-150);\n}\n.busy {\n  pointer-events: none;\n}\n.viewport {\n  display: flex;\n  overflow: auto;\n  overscroll-behavior: contain;\n}\n.sheet {\n  flex: none;\n  margin: auto;\n  position: relative;\n  box-shadow: var(--effect-elevation-elevated-md);\n}\ncanvas {\n  display: block;\n  width: 100%;\n  height: 100%;\n}\n\n/* PDF.js sets per-glyph metrics in document units. Only its selectable\n   overlay follows the printed page's coordinates and rotation. */\n.page-text {\n  position: absolute;\n  top: 0;\n  left: 0;\n  overflow: clip;\n  line-height: 1;\n  transform-origin: top left;\n  text-size-adjust: none;\n}\n.page-text[data-main-rotation='90'] {\n  transform: rotate(90deg) translateY(-100%);\n}\n.page-text[data-main-rotation='180'] {\n  transform: rotate(180deg) translate(-100%, -100%);\n}\n.page-text[data-main-rotation='270'] {\n  transform: rotate(270deg) translateX(-100%);\n}\n.page-text :is(span, br) {\n  position: absolute;\n  transform-origin: top left;\n  white-space: pre;\n  color: transparent;\n  cursor: text;\n  user-select: text;\n  -webkit-user-select: text;\n  font-size: calc(var(--font-height) * var(--total-scale-factor) * var(--min-font-size, 1));\n  transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1))\n    scale(calc(1 / var(--min-font-size, 1)));\n}\n.page-text ::selection {\n  background: var(--color-background-faint-brand);\n  color: var(--color-foreground-primary);\n}\n\n@media (forced-colors: active) {\n  section {\n    border-color: var(--ds-forced-color-content);\n  }\n  .sheet {\n    outline: var(--dimension-stroke-width-012) solid var(--ds-forced-color-content);\n    outline-offset: calc(-1 * var(--dimension-stroke-width-012));\n  }\n  /* This overlay must stay transparent. A second set of visible glyphs\n     obscures the page printed on the canvas underneath it. */\n  .page-text {\n    forced-color-adjust: none;\n  }\n  .page-text ::selection {\n    background: var(--ds-forced-color-selected);\n    color: var(--ds-forced-color-on-selected);\n  }\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/wc/components/DocumentViewer/DocumentViewer.tsx",
+      "content": "import {\n  Component,\n  Element,\n  Event,\n  EventEmitter,\n  h,\n  Host,\n  Prop,\n  State,\n  Watch,\n} from '@stencil/core';\nimport { resolveSafeUrl } from '../../utils';\nimport {\n  documentKind,\n  documentTypeLabel,\n  type DocumentViewerFile,\n  type DocumentPdfOptions,\n  type DocumentView,\n} from './document-model';\nimport { PdfSession } from './pdf-session';\n\n// The native text layer needs isolated typography and positioning for renderer-created spans.\n@Component({ tag: 'ds-document-viewer', styleUrl: 'DocumentViewer.css', shadow: true })\nexport class DocumentViewer {\n  @Element() el!: HTMLElement;\n  /** Replace the array to provide the latest application-owned documents. */\n  @Prop() files: DocumentViewerFile[] = [];\n  /** Controlled selection. Omit to show the first file. A missing ID requires a new selection. */\n  @Prop() selectedId?: string;\n  /** PDF.js module and worker factories. Omit for image-only use. */\n  @Prop() pdf?: DocumentPdfOptions;\n  /** Set false to stop work and release resources when hiding a mounted viewer. */\n  @Prop() open = true;\n  /** Show a download request button. The application handles permission and download. */\n  @Prop() allowDownload = false;\n  /** Accessible name for the collection. */\n  @Prop() label = 'Documents';\n\n  /** Requested file ID. Set selectedId to accept. */\n  @Event() dsDocumentSelect!: EventEmitter<string>;\n  /** Request the original file by ID, independent of view transforms. */\n  @Event() dsDocumentDownload!: EventEmitter<string>;\n  /** Loading, page, zoom and rotation metadata for the active document. */\n  @Event() dsDocumentView!: EventEmitter<DocumentView>;\n\n  @State() private view?: DocumentView;\n  private session?: PdfSession;\n  private viewport?: HTMLDivElement;\n  private source?: string;\n  private kind?: ReturnType<typeof documentKind>;\n  private generation = 0;\n  private reported?: DocumentView;\n  private loaded = false;\n\n  private get file() {\n    return this.selectedId === undefined\n      ? this.files[0]\n      : this.files.find(f => f.id === this.selectedId);\n  }\n\n  componentWillLoad() {\n    this.loaded = true;\n    this.reset();\n  }\n\n  connectedCallback() {\n    if (this.loaded) this.reset();\n  }\n\n  disconnectedCallback() {\n    this.release();\n  }\n\n  private release() {\n    this.generation++;\n    this.session?.dispose();\n    this.session = undefined;\n  }\n\n  @Watch('open')\n  @Watch('pdf')\n  private reset() {\n    this.release();\n    const file = this.open && this.el.isConnected ? this.file : undefined;\n    this.source = resolveSafeUrl(file?.src, { protocols: ['https:', 'http:', 'blob:'] });\n    this.kind = file && documentKind(file.type);\n    this.view = file\n      ? {\n          id: file.id,\n          page: 1,\n          pageCount: 0,\n          zoom: 1,\n          rotation: 0,\n          status:\n            this.kind === 'unsupported' || (this.kind === 'pdf' && !this.pdf)\n              ? 'unsupported'\n              : this.source\n                ? 'loading'\n                : 'error',\n        }\n      : undefined;\n  }\n\n  @Watch('files')\n  @Watch('selectedId')\n  private reconcile() {\n    const file = this.file;\n    if (\n      file?.id !== this.view?.id ||\n      (file &&\n        (documentKind(file.type) !== this.kind ||\n          resolveSafeUrl(file.src, { protocols: ['https:', 'http:', 'blob:'] }) !== this.source))\n    )\n      this.reset();\n  }\n\n  componentDidRender() {\n    const view = this.view;\n    if (!this.el.isConnected || !this.open || !view) return;\n    if (\n      this.kind === 'pdf' &&\n      view.status === 'loading' &&\n      !this.session &&\n      this.viewport &&\n      this.pdf &&\n      this.source\n    ) {\n      const generation = this.generation;\n      this.session = new PdfSession(\n        this.viewport,\n        count => {\n          if (generation === this.generation && this.view && this.view.status !== 'ready')\n            this.view = { ...this.view, pageCount: count, status: 'ready' };\n        },\n        () => {\n          if (generation === this.generation && this.view)\n            this.view = { ...this.view, status: 'error' };\n        }\n      );\n      void this.session.open(this.source, this.pdf);\n    }\n    if (this.reported !== view) {\n      this.reported = view;\n      this.dsDocumentView.emit({ ...view });\n    }\n  }\n\n  private change(update: Partial<Pick<DocumentView, 'page' | 'zoom' | 'rotation'>>) {\n    const view = this.view;\n    if (!this.session || !view?.pageCount) return;\n    const next = { ...view, ...update, status: 'loading' as const };\n    if (next.page < 1 || next.page > view.pageCount || next.zoom < 0.5 || next.zoom > 4) return;\n    this.view = next;\n    this.session.show(next);\n    // Preserve keyboard focus when the activated control becomes disabled.\n    if (\n      (update.page !== undefined && (next.page === 1 || next.page === view.pageCount)) ||\n      (update.zoom !== undefined && (next.zoom === 0.5 || next.zoom === 4)) ||\n      (update.rotation === 0 && update.zoom === 1)\n    )\n      this.viewport?.focus({ preventScroll: true });\n  }\n\n  private button(label: string, icon: string, run: () => void, inactive = false) {\n    return (\n      <ds-tooltip label={label} size=\"sm\" describedBy={false}>\n        <ds-button-unfilled\n          size=\"md\"\n          variant=\"icon\"\n          icon={icon}\n          aria-label={label}\n          hasBorder={false}\n          isInactive={inactive}\n          onDsClick={event => {\n            event.stopPropagation();\n            if (!inactive && this.open && this.el.isConnected) run();\n          }}\n        />\n      </ds-tooltip>\n    );\n  }\n\n  private controls({ page, pageCount, zoom, rotation }: DocumentView) {\n    return (\n      <div class=\"tools\">\n        <div class=\"group\" role=\"group\" aria-label=\"PDF pages\">\n          {this.button(\n            'Previous page',\n            'ChevronLeft',\n            () => this.change({ page: page - 1 }),\n            page <= 1\n          )}\n          <ds-text as=\"span\" variant=\"text-body-small\" emphasis>\n            Page {page} of {pageCount}\n          </ds-text>\n          {this.button(\n            'Next page',\n            'ChevronRight',\n            () => this.change({ page: page + 1 }),\n            page >= pageCount\n          )}\n        </div>\n        <div class=\"group\" role=\"group\" aria-label=\"PDF view\">\n          {this.button('Zoom out', 'Minus', () => this.change({ zoom: zoom - 0.5 }), zoom <= 0.5)}\n          <ds-text as=\"span\" variant=\"text-body-small\" emphasis>\n            {Math.round(zoom * 100)}%\n          </ds-text>\n          {this.button('Zoom in', 'Plus', () => this.change({ zoom: zoom + 0.5 }), zoom >= 4)}\n          {this.button('Rotate counterclockwise', 'Rotate', () =>\n            this.change({ rotation: (rotation + 270) % 360 })\n          )}\n          {this.button(\n            'Reset view',\n            'FitToScreen',\n            () => this.change({ rotation: 0, zoom: 1 }),\n            rotation === 0 && zoom === 1\n          )}\n        </div>\n      </div>\n    );\n  }\n\n  private message(text: string, retry = false) {\n    return (\n      <div class=\"notice\">\n        <ds-text variant=\"text-body-medium\" align=\"center\" role=\"status\">\n          {text}\n        </ds-text>\n        {retry && (\n          <ds-button-unfilled\n            label=\"Retry\"\n            size=\"sm\"\n            onDsClick={e => {\n              e.stopPropagation();\n              void this.el.shadowRoot?.querySelector('ds-select')?.setFocus();\n              this.reset();\n            }}\n          />\n        )}\n      </div>\n    );\n  }\n\n  private content(file: DocumentViewerFile, view: DocumentView) {\n    if (view.status === 'unsupported')\n      return this.message(\n        this.kind === 'pdf'\n          ? 'PDF viewing is not configured.'\n          : 'Preview unavailable for this file type.'\n      );\n    if (view.status === 'error') return this.message('Could not open ' + file.name + '.', true);\n    const generation = this.generation;\n    if (this.kind === 'image')\n      return (\n        <ds-image-pan-zoom\n          key={generation}\n          src={this.source!}\n          alt={file.alt || file.name}\n          onDsViewChange={event => {\n            event.stopPropagation();\n            if (generation !== this.generation || !this.el.isConnected) return;\n            const { status, zoom, rotation } = event.detail;\n            if (\n              this.view?.status !== status ||\n              this.view.zoom !== zoom ||\n              this.view.rotation !== rotation\n            )\n              this.view = {\n                ...view,\n                status,\n                zoom,\n                rotation,\n                pageCount: status === 'ready' ? 1 : 0,\n              };\n          }}\n        />\n      );\n    const loading = view.status === 'loading';\n    return (\n      <div class=\"pdf\" key={generation}>\n        <div class=\"stage\">\n          <div\n            class=\"viewport ds-focus-ring\"\n            tabIndex={0}\n            role=\"region\"\n            aria-label={file.name + ', page ' + view.page}\n            aria-busy={String(loading)}\n            ref={el => {\n              this.viewport = el;\n            }}\n          />\n          {loading && (\n            <div class=\"busy\">\n              <ds-loader />\n            </div>\n          )}\n        </div>\n        <span class=\"ds-visually-hidden\" role=\"status\" aria-atomic=\"true\">\n          {loading\n            ? 'Loading page ' + view.page\n            : 'Page ' +\n              view.page +\n              ' of ' +\n              view.pageCount +\n              ', zoom ' +\n              Math.round(view.zoom * 100) +\n              '%, rotation ' +\n              view.rotation +\n              ' degrees.'}\n        </span>\n        {view.pageCount > 0 && this.controls(view)}\n      </div>\n    );\n  }\n\n  render() {\n    const file = this.file;\n    const view = this.view;\n    return (\n      <Host hidden={!this.open}>\n        {this.open && (\n          <section aria-label={this.label}>\n            {this.files.length > 0 && (\n              <div class=\"header\">\n                <ds-select\n                  aria-label=\"Document\"\n                  width=\"fill\"\n                  allowClear={false}\n                  placeholder=\"Choose a file\"\n                  value={file?.id ?? ''}\n                  options={this.files.map(f => ({ label: f.name, value: f.id }))}\n                  onDsChange={event => {\n                    event.stopPropagation();\n                    (event.target as HTMLDsSelectElement).value = this.file?.id ?? '';\n                    const id = event.detail;\n                    if (this.open && typeof id === 'string' && this.files.some(f => f.id === id))\n                      this.dsDocumentSelect.emit(id);\n                  }}\n                />\n                {file && (\n                  <ds-text variant=\"text-body-small\" color=\"secondary\" as=\"span\">\n                    {documentTypeLabel(file.type)}\n                  </ds-text>\n                )}\n                {file &&\n                  this.allowDownload &&\n                  this.button('Download original', 'Download', () => {\n                    if (this.allowDownload && file.id === this.file?.id)\n                      this.dsDocumentDownload.emit(file.id);\n                  })}\n              </div>\n            )}\n            {!this.files.length\n              ? this.message('No documents to review.')\n              : !file || !view\n                ? this.message('Choose a document to view.')\n                : this.content(file, view)}\n          </section>\n        )}\n      </Host>\n    );\n  }\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/wc/components/DocumentViewer/document-model.ts",
+      "content": "export interface DocumentViewerFile {\n  /** Unique, stable application ID. */\n  id: string;\n  name: string;\n  /** MIME type, for example application/pdf or image/jpeg. */\n  type: string;\n  /** Relative, HTTP(S) or application-owned blob URL. */\n  src: string;\n  /** Describe the evidence in an image. Defaults to the filename. */\n  alt?: string;\n}\n\n/** Supplied by the application so image-only consumers need no PDF dependency. */\nexport interface DocumentPdfOptions {\n  /** Dynamically import the PDF.js 6 module. */\n  load: () => Promise<unknown>;\n  /** Return a new dedicated module worker from the same PDF.js build. The viewer terminates it. */\n  createWorker: () => Worker;\n  /** Base URL for the matching cmaps, standard_fonts, iccs and wasm directories. */\n  assetsUrl?: string;\n}\n\nexport interface DocumentView {\n  id: string;\n  status: 'loading' | 'ready' | 'unsupported' | 'error';\n  /** One-based PDF page. Images have one page. */\n  page: number;\n  /** Zero until the file metadata is available. */\n  pageCount: number;\n  /** Multiple of fitted size. */\n  zoom: number;\n  /** Clockwise degrees relative to the original orientation. */\n  rotation: number;\n}\n\nexport function documentKind(type: string) {\n  const mime = type.split(';')[0].trim().toLowerCase();\n  if (mime === 'application/pdf') return 'pdf';\n  if (/^image\\/(avif|bmp|gif|jpeg|png|svg\\+xml|webp)$/.test(mime)) return 'image';\n  return 'unsupported';\n}\n\nexport function documentTypeLabel(type: string) {\n  switch (documentKind(type)) {\n    case 'pdf':\n      return 'PDF';\n    case 'image':\n      return type.split('/')[1].split(/[+;]/)[0].trim().toUpperCase();\n    default:\n      return 'Other';\n  }\n}\n\n// Bound both backing-store area and individual dimensions on high-density screens.\nexport function rasterSize(width: number, height: number, density: number) {\n  if (![width, height, density].every(n => Number.isFinite(n) && n > 0))\n    throw new Error('Invalid page size');\n  const ratio = Math.min(\n    density,\n    8192 / Math.max(width, height),\n    Math.sqrt(12_000_000 / (width * height))\n  );\n  return {\n    width: Math.max(1, Math.floor(width * ratio)),\n    height: Math.max(1, Math.floor(height * ratio)),\n  };\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/wc/components/DocumentViewer/pdf-session.ts",
+      "content": "import type {\n  PDFDocumentLoadingTask,\n  PDFDocumentProxy,\n  PDFPageProxy,\n  PDFWorker,\n  TextLayer,\n  RenderTask,\n} from 'pdfjs-dist';\nimport { rasterSize, type DocumentPdfOptions } from './document-model';\n\ntype Library = typeof import('pdfjs-dist');\ntype Position = { page: number; rotation: number; zoom: number };\n\n/** Owns the worker, loading task and one visible page for a single file. */\nexport class PdfSession {\n  private library?: Library;\n  private port?: Worker;\n  private worker?: PDFWorker;\n  private loading?: PDFDocumentLoadingTask;\n  private pdf?: PDFDocumentProxy;\n  private page?: PDFPageProxy;\n  private render?: RenderTask;\n  private text?: TextLayer;\n  private position: Position = { page: 1, rotation: 0, zoom: 1 };\n  private readonly observer: ResizeObserver;\n  private revision = 0;\n  private closed = false;\n  private width = 0;\n  private height = 0;\n\n  constructor(\n    private readonly viewport: HTMLElement,\n    private readonly ready: (count: number) => void,\n    private readonly failed: () => void\n  ) {\n    this.observer = new ResizeObserver(() => {\n      if (\n        this.closed ||\n        (this.width === viewport.clientWidth && this.height === viewport.clientHeight)\n      )\n        return;\n      this.width = viewport.clientWidth;\n      this.height = viewport.clientHeight;\n      this.show(this.position);\n    });\n    this.observer.observe(viewport);\n  }\n\n  async open(src: string, options: DocumentPdfOptions) {\n    try {\n      const library = (await options.load()) as Library;\n      if (this.closed) return;\n      this.library = library;\n      this.port = options.createWorker();\n      this.port.addEventListener('error', this.fail);\n      this.worker = library.PDFWorker.create({ port: this.port });\n      const base = options.assetsUrl\n        ? new URL(options.assetsUrl.replace(/\\/?$/, '/'), this.viewport.ownerDocument.baseURI)\n        : undefined;\n      this.loading = library.getDocument({\n        url: src,\n        worker: this.worker,\n        disableAutoFetch: true,\n        disableStream: true,\n        useWasm: !!base,\n        ...(base && {\n          cMapUrl: new URL('cmaps/', base).href,\n          standardFontDataUrl: new URL('standard_fonts/', base).href,\n          iccUrl: new URL('iccs/', base).href,\n          wasmUrl: new URL('wasm/', base).href,\n        }),\n      });\n      const pdf = await this.loading.promise;\n      if (this.closed) return;\n      this.pdf = pdf;\n      this.show(this.position);\n    } catch {\n      this.fail();\n    }\n  }\n\n  private fail = () => {\n    if (this.closed) return;\n    this.dispose();\n    this.failed();\n  };\n\n  private clear() {\n    this.revision++;\n    this.render?.cancel();\n    this.render = undefined;\n    this.text?.cancel();\n    this.text = undefined;\n    this.page?.cleanup();\n    this.page = undefined;\n    this.viewport.replaceChildren();\n  }\n\n  dispose() {\n    if (this.closed) return;\n    this.closed = true;\n    this.observer.disconnect();\n    this.clear();\n    const { port, worker, loading } = this;\n    this.pdf = undefined;\n    if (!port) return;\n    port.removeEventListener('error', this.fail);\n    // A worker that failed to initialize cannot acknowledge PDF.js teardown.\n    let released = false;\n    const release = () => {\n      if (released) return;\n      released = true;\n      worker?.destroy();\n      port.terminate();\n    };\n    if (!loading) {\n      release();\n      return;\n    }\n    const timeout = setTimeout(release, 1000);\n    void loading\n      .destroy()\n      .catch(() => {})\n      .finally(() => {\n        clearTimeout(timeout);\n        release();\n      });\n  }\n\n  show(position: Position) {\n    if (this.closed) return;\n    this.position = position;\n    this.clear();\n    const revision = this.revision;\n    if (!this.pdf || !this.width || !this.height) return;\n    this.viewport.scrollTo(0, 0);\n    void this.paint(this.pdf, revision).catch(() => {\n      if (revision === this.revision) this.fail();\n    });\n  }\n\n  private async paint(pdf: PDFDocumentProxy, revision: number) {\n    const { page: number, rotation, zoom } = this.position;\n    const page = await pdf.getPage(number);\n    if (revision !== this.revision) return;\n    this.page = page;\n    const angle = (page.rotate + rotation) % 360;\n    const natural = page.getViewport({ scale: 1, rotation: angle });\n    const scale = Math.min(this.width / natural.width, this.height / natural.height) * zoom;\n    const viewport = page.getViewport({ scale, rotation: angle });\n    const { width, height } = viewport;\n    const doc = this.viewport.ownerDocument;\n    const bitmap = rasterSize(width, height, doc.defaultView?.devicePixelRatio || 1);\n    const sheet = doc.createElement('div');\n    sheet.className = 'sheet';\n    sheet.style.width = width + 'px';\n    sheet.style.height = height + 'px';\n    const canvas = doc.createElement('canvas');\n    canvas.setAttribute('aria-hidden', 'true');\n    canvas.width = bitmap.width;\n    canvas.height = bitmap.height;\n    const text = doc.createElement('div');\n    text.className = 'page-text';\n    sheet.append(canvas, text);\n    const layer = new this.library!.TextLayer({\n      container: text,\n      textContentSource: page.streamTextContent(),\n      viewport,\n    });\n    this.text = layer;\n    text.style.setProperty('--total-scale-factor', String(scale * viewport.userUnit));\n    text.style.width = (angle % 180 ? height : width) + 'px';\n    text.style.height = (angle % 180 ? width : height) + 'px';\n    const render = page.render({\n      canvas,\n      viewport,\n      transform: [bitmap.width / width, 0, 0, bitmap.height / height, 0, 0],\n    });\n    this.render = render;\n    await Promise.all([render.promise, layer.render()]);\n    if (revision !== this.revision) return;\n    this.render = undefined;\n    this.text = undefined;\n    this.viewport.replaceChildren(sheet);\n    this.ready(pdf.numPages);\n  }\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

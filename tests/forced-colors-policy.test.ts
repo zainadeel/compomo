@@ -31,6 +31,10 @@ test('authored colors survive forced colors only for approved information marks'
   for (const { file, css } of stylesheets)
     css.walkDecls('forced-color-adjust', declaration => {
       if (declaration.value !== 'none') return;
+      if (file === 'components/DocumentViewer/DocumentViewer.css') {
+        const rule = declaration.parent;
+        assert.ok(rule?.type === 'rule' && rule.selector === '.page-text');
+      }
       owners.add(file);
       let guarded = false;
       for (
@@ -49,6 +53,7 @@ test('authored colors survive forced colors only for approved information marks'
   assert.deepEqual([...owners].sort(), [
     'components/Chart/Chart.css',
     'components/ChartLegend/ChartLegend.css',
+    'components/DocumentViewer/DocumentViewer.css',
     'components/SwatchPicker/SwatchPicker.css',
   ]);
 });

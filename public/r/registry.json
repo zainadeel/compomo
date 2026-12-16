@@ -7247,6 +7247,117 @@
       "registryDependencies": []
     },
     {
+      "name": "document-viewer",
+      "title": "DocumentViewer",
+      "description": "Read PDFs and inspect images in a controlled file collection.",
+      "type": "registry:ui",
+      "meta": {
+        "library": "@ds-mo/ui",
+        "distribution": "npm",
+        "storybook": "https://zainadeel.github.io/compomo/?path=/story/document-viewer",
+        "source": "src/wc/components/DocumentViewer/DocumentViewer.tsx",
+        "intentStatus": "complete",
+        "intent": {
+          "audience": "general",
+          "status": "experimental",
+          "summary": "Read PDFs and inspect images in a controlled file collection.",
+          "useWhen": [
+            "People inspect scanned images or read individual pages of a PDF without leaving a workflow."
+          ],
+          "avoidWhen": [
+            "Files only need links, selection for upload, or standalone image inspection."
+          ],
+          "accessibility": [
+            "Give documents distinct filenames and describe meaningful image content. PDF text follows the embedded text runs. Supply accessible alternatives for scans and complex documents.",
+            "Page and view changes are announced. The page viewport supports keyboard scrolling when magnified."
+          ],
+          "states": [
+            "The application owns the collection, selection, access, downloads and blob URL lifetime. Closing or changing the active source releases the PDF session. Zoom and rotation are local to the view.",
+            "Applications supply matching lazy PDF.js and dedicated worker factories for PDF support. Images need no PDF dependency."
+          ],
+          "responsiveBehavior": [
+            "Place the viewer in a shrinkable container. Controls wrap and each PDF page fits the viewport until magnified."
+          ],
+          "styling": {
+            "rationale": "The component owns its document surface, controls and text alignment. Applications control available width.",
+            "protected": [],
+            "customProperties": []
+          },
+          "alternatives": [
+            {
+              "when": "Only a single image needs inspection.",
+              "component": "component:ds-image-pan-zoom",
+              "reason": "Use the image surface directly when document selection and PDF paging are unnecessary."
+            },
+            {
+              "when": "People need to choose files and track uploads.",
+              "component": "component:ds-file-upload",
+              "reason": "File selection and transfer actions have separate ownership from viewing."
+            }
+          ]
+        },
+        "props": {
+          "allowDownload": {
+            "type": "boolean",
+            "required": false
+          },
+          "files": {
+            "type": "DocumentViewerFile[]",
+            "required": false
+          },
+          "label": {
+            "type": "string",
+            "required": false
+          },
+          "open": {
+            "type": "boolean",
+            "required": false
+          },
+          "pdf": {
+            "type": "DocumentPdfOptions",
+            "required": false
+          },
+          "selectedId": {
+            "type": "string",
+            "required": false
+          }
+        },
+        "events": [
+          {
+            "name": "dsDocumentDownload",
+            "detail": "string"
+          },
+          {
+            "name": "dsDocumentSelect",
+            "detail": "string"
+          },
+          {
+            "name": "dsDocumentView",
+            "detail": "DocumentView"
+          }
+        ],
+        "slots": [],
+        "exports": {
+          "customElement": "ds-document-viewer",
+          "react": "DsDocumentViewer",
+          "vue": "DsDocumentViewer",
+          "angular": "DsDocumentViewer"
+        }
+      },
+      "dependencies": [
+        "@ds-mo/ui",
+        "@ds-mo/tokens"
+      ],
+      "registryDependencies": [
+        "button-unfilled",
+        "image-pan-zoom",
+        "loader",
+        "select",
+        "text",
+        "tooltip"
+      ]
+    },
+    {
       "name": "drawer",
       "title": "Drawer",
       "description": "Edge-attached details panel beside the current page with a generic header, a composable content slot, and a footer for record actions and previous/next paging; non-modal by default with an optional modal presentation and a Back action for multi-depth content.",

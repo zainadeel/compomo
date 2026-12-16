@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shipment documents</title>
+    <link rel="stylesheet" href="/tokens/index.css" />
+  </head>
+  <body>
+    <main>
+      <ds-document-viewer label="Shipment documents" allow-download></ds-document-viewer>
+    </main>
+    <script type="module">
+      import '/dist/components/ds-document-viewer.js';
+      import label from '/review-files/dispatch-label.svg?url&no-inline';
+      import manifest from '/review-files/manifest.pdf?url';
+      import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
+      const viewer = document.querySelector('ds-document-viewer');
+      viewer.dataset.loads = viewer.dataset.started = viewer.dataset.stopped = '0';
+      viewer.pdf = {
+        load: () => {
+          viewer.dataset.loads++;
+          return import('pdfjs-dist/legacy/build/pdf.mjs');
+        },
+        createWorker: () => {
+          const worker = new Worker(workerUrl, { type: 'module' });
+          viewer.dataset.started++;
+          const terminate = worker.terminate.bind(worker);
+          worker.terminate = () => {
+            viewer.dataset.stopped++;
+            terminate();
+          };
+          return worker;
+        },
+      };
+      viewer.files = [
+        {
+          id: 'label',
+          name: 'Dispatch label.svg',
+          type: 'image/svg+xml',
+          src: label,
+          alt: 'Label for bay C14',
+        },
+        { id: 'manifest', name: 'Freight manifest.pdf', type: 'application/pdf', src: manifest },
+        { id: 'notes', name: 'Notes.txt', type: 'text/plain', src: '/notes.txt' },
+      ];
+      viewer.selectedId = 'label';
+      viewer.addEventListener('dsDocumentSelect', ({ detail }) => {
+        viewer.dataset.selection = detail;
+        if (!viewer.hasAttribute('data-reject')) viewer.selectedId = detail;
+      });
+      viewer.addEventListener(
+        'dsDocumentDownload',
+        ({ detail }) => (viewer.dataset.download = detail)
+      );
+      viewer.addEventListener(
+        'dsDocumentView',
+        ({ detail }) => (viewer.dataset.view = JSON.stringify(detail))
+      );
+    </script>
+  </body>
+</html>

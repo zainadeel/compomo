@@ -44,6 +44,14 @@ export async function verifyFrameworkConsumers(consumerDir) {
       )
     )
   );
+  for (const file of ['pdf', 'pdf.worker']) {
+    const url = new URL(import.meta.resolve('pdfjs-dist/legacy/build/' + file + '.min.mjs'));
+    assets.set('/' + file + '.mjs', await readFile(url));
+  }
+  assets.set(
+    '/manifest.pdf',
+    await readFile(new URL('../.storybook/static/manifest.pdf', import.meta.url))
+  );
   const server = createServer((request, response) => {
     const pathname = new URL(request.url, 'http://localhost').pathname;
     if (pathname === '/scan.svg') {
@@ -52,7 +60,11 @@ export async function verifyFrameworkConsumers(consumerDir) {
     } else if (assets.has(pathname)) {
       response.setHeader(
         'Content-Type',
-        pathname.endsWith('.css') ? 'text/css' : 'text/javascript'
+        pathname.endsWith('.pdf')
+          ? 'application/pdf'
+          : pathname.endsWith('.css')
+            ? 'text/css'
+            : 'text/javascript'
       );
       response.end(assets.get(pathname));
     } else if (frameworks.includes(pathname.slice(1))) {
@@ -84,12 +96,15 @@ export async function verifyFrameworkConsumers(consumerDir) {
             if (framework === 'angular') await verifyAngular(page);
             else await verifyReactiveRenderer(page, framework);
             await verifyShellIdentity(page);
-            const viewer = page.locator('ds-image-pan-zoom');
+            const viewer = page
+              .locator('ds-image-pan-zoom')
+              .filter({ has: page.getByRole('img', { name: 'Packing slip' }) });
             await expect(viewer.getByRole('img', { name: 'Packing slip' })).toBeVisible();
             await viewer.getByRole('button', { name: 'Zoom in' }).click();
             await expect.poll(() => page.evaluate(() => window.consumer.zoom)).toBe(1.5);
             await verifyUpload(page);
             await verifyReorder(page);
+            await verifyDocuments(page);
             assert.deepEqual(errors, [], `${framework} browser errors`);
             console.log(`✅ Packed ${framework} consumer (${name})`);
           } catch (error) {
@@ -113,6 +128,24 @@ export async function verifyFrameworkConsumers(consumerDir) {
       server.close(error => (error ? reject(error) : resolve()))
     );
   }
+}
+
+async function verifyDocuments(page) {
+  const viewer = page.locator('ds-document-viewer');
+  const image = viewer.getByRole('img', { name: 'Dispatch receipt' });
+  await expect(image).toBeVisible();
+  await viewer.getByRole('combobox').click();
+  await page.getByRole('option', { name: 'Manifest.pdf' }).click();
+  await expect(viewer.getByText('Freight manifest', { exact: true })).toBeVisible({
+    timeout: 15000,
+  });
+  await expect(viewer.locator('canvas')).toBeVisible();
+  await viewer.getByRole('button', { name: 'Next page' }).click();
+  await expect(viewer.getByText('Delivery instructions', { exact: true })).toBeVisible();
+  await viewer.getByRole('combobox').click();
+  await page.getByRole('option', { name: 'Scan.svg' }).click();
+  await expect(image).toBeVisible();
+  await expect(viewer.locator('canvas')).toHaveCount(0);
 }
 
 async function verifyReorder(page) {

@@ -1,9 +1,11 @@
 import '@ds-mo/tokens/css';
 import { createElement as h, createRef, StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { documents, pdf } from './documents.mjs';
 import { createUploadOwner } from './upload.mjs';
 import {
   DsFileUpload,
+  DsDocumentViewer,
   DsReorderableList,
   DsImagePanZoom,
   DsInput,
@@ -19,6 +21,7 @@ function Consumer() {
     { id: 'a', label: 'Pickup' },
     { id: 'b', label: 'Deliver' },
   ]);
+  const [selected, setSelected] = useState('scan');
   const [files, setFiles] = useState([]);
   const [upload] = useState(() => createUploadOwner(setFiles));
   state.upload = upload;
@@ -69,6 +72,12 @@ function Consumer() {
         h('input', { slot: 'a', 'aria-label': 'Stop note' }),
         h('span', { slot: 'b' }, 'Deliver')
       ),
+      h(DsDocumentViewer, {
+        files: documents,
+        pdf,
+        selectedId: selected,
+        onDsDocumentSelect: event => setSelected(event.detail),
+      }),
       h('output', { id: 'value' }, value)
     )
   );
