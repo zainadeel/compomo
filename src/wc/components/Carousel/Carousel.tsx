@@ -293,13 +293,17 @@ export class Carousel {
                   type="button"
                   aria-label={'Expand ' + item.label}
                   class="expand ds-focus-ring-inset"
-                  onClick={() => {
+                  onClick={event => {
                     if (
                       this.el.isConnected &&
                       this.expandable &&
                       this.items.some(it => it.id === item.id)
-                    )
+                    ) {
+                      // WebKit can leave pointer focus on the track. Give the opener
+                      // focus before the owner opens a dialog and captures its return target.
+                      (event.currentTarget as HTMLButtonElement).focus({ preventScroll: true });
                       this.dsCarouselExpand.emit(item.id);
+                    }
                   }}
                 >
                   <span class="badge">

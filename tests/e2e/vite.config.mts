@@ -7,6 +7,7 @@ const repoRoot = path.resolve(dir, '../..');
 
 export default defineConfig({
   root: path.join(dir, 'fixtures'),
+  publicDir: path.join(repoRoot, '.storybook/static'),
   server: {
     port: 5199,
     fs: { allow: [repoRoot] },

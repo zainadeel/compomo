@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Media review stories</title>
+    <link rel="stylesheet" href="/tokens/index.css" />
+  </head>
+  <body>
+    <main></main>
+    <script type="module">
+      import { render } from 'lit';
+      import { ShipmentEvidence } from '../../../src/wc/components/Carousel/Carousel.stories.ts';
+      import { SelectAndUpload } from '../../../src/wc/components/FileUpload/FileUpload.stories.ts';
+
+      const story = location.search === '?carousel' ? ShipmentEvidence : SelectAndUpload;
+      const controller = new AbortController();
+      const root = document.querySelector('main');
+      render(story.render({}, { abortSignal: controller.signal }), root);
+      window.unmount = () => {
+        controller.abort();
+        root.replaceChildren();
+      };
+    </script>
+  </body>
+</html>

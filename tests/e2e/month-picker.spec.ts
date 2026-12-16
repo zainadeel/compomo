@@ -197,21 +197,35 @@ test.describe('MonthPicker @cross-browser', () => {
     expect(await data(page)).toBeNull();
   });
 
-  test('anchored picker focuses the selection and handles escape, completion and outside dismissal', async ({
+  test('anchored picker remembers focus across Escape without committing the highlighted month', async ({
     page,
   }) => {
     const trigger = page.getByRole('button', { name: 'Report month' });
     const dialog = page.getByRole('dialog', { name: 'Choose report month' });
     await trigger.press('Enter');
-    await expect(dialog.getByRole('gridcell', { name: 'May 2026' })).toBeFocused();
+    const may = dialog.getByRole('gridcell', { name: 'May 2026' });
+    const june = dialog.getByRole('gridcell', { name: 'June 2026' });
+    await expect(may).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    await expect(june).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(trigger).toBeFocused();
     await expect(dialog).toBeHidden();
     await trigger.click();
-    await dialog.getByRole('gridcell', { name: 'July 2026' }).click();
-    await expect(page.getByRole('button', { name: '2026-07' })).toBeFocused();
+    await expect(june).toBeFocused();
+    await expect(may).toHaveAttribute('aria-selected', 'true');
+    await expect(june).toHaveAttribute('aria-selected', 'false');
+    await page.keyboard.press('Enter');
+    const committed = page.getByRole('button', { name: '2026-06' });
+    await expect(committed).toBeFocused();
     await expect(dialog).toBeHidden();
-    await page.getByRole('button', { name: '2026-07' }).click();
+    await committed.click();
+    await expect(june).toBeFocused();
+    await expect(june).toHaveAttribute('aria-selected', 'true');
+    await dialog.getByRole('gridcell', { name: 'July 2026' }).click();
+    const july = page.getByRole('button', { name: '2026-07' });
+    await expect(july).toBeFocused();
+    await july.click();
     await expect(dialog.getByRole('gridcell', { name: 'July 2026' })).toBeFocused();
     await page.getByRole('button', { name: 'Reset' }).click();
     await expect(dialog).toBeHidden();
