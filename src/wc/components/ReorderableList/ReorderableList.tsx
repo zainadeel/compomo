@@ -158,8 +158,11 @@ export class ReorderableList {
       limit + this.items[from].label + ', position ' + (to + 1) + ' of ' + this.items.length + '.';
   }
 
-  private key(event: KeyboardEvent, index: number) {
+  private key(event: KeyboardEvent, id: string) {
     if (this.locked || this.cancelDrag || event.ctrlKey || event.metaKey) return;
+    // An owner can accept several keyboard steps before the keyed rows repaint.
+    const index = this.items.findIndex(item => item.id === id);
+    if (index < 0) return;
     const { key } = event;
     const delta = key === 'ArrowUp' ? -1 : key === 'ArrowDown' ? 1 : 0;
     if (!this.move && event.altKey && delta) {
@@ -181,17 +184,23 @@ export class ReorderableList {
   }
 
   private controls(item: ReorderableListItem, index: number) {
-    const active = this.move?.from === index && !this.move.pointer;
-    const to = this.move?.to ?? index;
+    // Pointer geometry and staged controls belong to this rendered order only.
+    const items = this.items;
+    const pending = () =>
+      items === this.items && this.move?.from === index && !this.move.pointer
+        ? this.move
+        : undefined;
+    const active = pending();
+    const to = active?.to ?? index;
     return (
       <div
         class="controls"
         // Keep editor focus during drag and preserve tap activation on WebKit.
         onMouseDown={(event: MouseEvent) => event.preventDefault()}
-        onKeyDown={(event: KeyboardEvent) => this.key(event, index)}
+        onKeyDown={(event: KeyboardEvent) => this.key(event, item.id)}
         onFocusout={(event: FocusEvent) => {
           if (
-            active &&
+            pending() &&
             !(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)
           )
             this.cancel();
@@ -203,9 +212,14 @@ export class ReorderableList {
           disabled={this.disabled || this.items.length < 2}
           aria-label={'Reorder ' + item.label}
           aria-describedby="instructions"
-          aria-pressed={String(active)}
-          onPointerDown={(event: PointerEvent) => this.begin(event, index)}
-          onClick={(event: MouseEvent) => this.toggle(event, index)}
+          aria-pressed={String(!!active)}
+          onPointerDown={(event: PointerEvent) => {
+            if (items === this.items) this.begin(event, index);
+            else this.suppressClick = true;
+          }}
+          onClick={(event: MouseEvent) => {
+            if (items === this.items) this.toggle(event, index);
+          }}
         >
           <ds-icon name="DragDots" size="md" color="inherit" />
         </button>
@@ -222,7 +236,8 @@ export class ReorderableList {
                   aria-label={'Move ' + item.label + (step < 0 ? ' up' : ' down')}
                   aria-disabled={String(!this.items[to + step])}
                   onClick={() => {
-                    if (this.items[to + step]) this.choose(to + step);
+                    const move = pending();
+                    if (move && items[move.to + step]) this.choose(move.to + step);
                   }}
                 >
                   <ds-icon
@@ -239,6 +254,7 @@ export class ReorderableList {
                 label="Cancel"
                 onDsClick={event => {
                   event.stopPropagation();
+                  if (!pending()) return;
                   this.handleAt(index)?.focus();
                   this.cancel();
                 }}
@@ -248,8 +264,10 @@ export class ReorderableList {
                 label="Done"
                 onDsClick={event => {
                   event.stopPropagation();
+                  const move = pending();
+                  if (!move) return;
                   this.handleAt(index)?.focus();
-                  this.request(index, to);
+                  this.request(index, move.to);
                 }}
               />
             </div>

@@ -119,6 +119,75 @@ test.describe('ReorderableList @cross-browser', () => {
     await retained(page);
   });
 
+  test('two keyboard steps before repaint follow the same ID', async ({ page }) => {
+    const button = handle(page);
+    await button.focus();
+    await button.evaluate(el => {
+      // An accepting owner can replace items before Stencil patches the keyed rows.
+      for (let i = 0; i < 2; i++)
+        el.dispatchEvent(
+          new KeyboardEvent('keydown', {
+            key: 'ArrowDown',
+            altKey: true,
+            bubbles: true,
+            cancelable: true,
+          })
+        );
+    });
+    await expect(list(page)).toHaveAttribute('data-count', '2');
+    const proposal = JSON.parse((await list(page).getAttribute('data-proposal'))!);
+    expect(proposal).toMatchObject({
+      id: 'a',
+      fromIndex: 1,
+      toIndex: 2,
+      items: [{ id: 'b' }, { id: 'c' }, { id: 'a' }],
+    });
+    await expect(rows(page).last().locator('.handle')).toHaveAccessibleName('Reorder Pickup');
+    await expect(button).toBeFocused();
+  });
+
+  test('an owner replacement during confirmation invalidates the pending move', async ({
+    page,
+  }) => {
+    await handle(page).press('Space');
+    await handle(page).press('End');
+    await expect(list(page).getByRole('status')).toContainText('Last position');
+    await list(page).evaluate((host: HTMLDsReorderableListElement) => {
+      host.addEventListener(
+        'click',
+        () => {
+          host.items = [...host.items].reverse();
+        },
+        { capture: true, once: true }
+      );
+    });
+    await page.getByRole('button', { name: 'Done' }).click();
+    await expect(list(page)).not.toHaveAttribute('data-count', /.*/);
+    await expect(list(page).getByRole('status')).toHaveText('Move cancelled.');
+    await expect(rows(page).first().locator('.handle')).toHaveAccessibleName('Reorder Deliver');
+  });
+
+  test('an owner replacement at pointer down invalidates the old handle', async ({ page }) => {
+    const start = await centre(handle(page));
+    const end = await centre(handle(page, 'Deliver'));
+    await list(page).evaluate((host: HTMLDsReorderableListElement) => {
+      host.addEventListener(
+        'pointerdown',
+        () => {
+          host.items = [...host.items].reverse();
+        },
+        { capture: true, once: true }
+      );
+    });
+    await page.mouse.move(start.x, start.y);
+    await page.mouse.down();
+    await expect(rows(page).first().locator('.handle')).toHaveAccessibleName('Reorder Deliver');
+    await page.mouse.move(end.x, end.y + 10, { steps: 5 });
+    await page.mouse.up();
+    await expect(list(page)).not.toHaveAttribute('data-count', /.*/);
+    await expect(list(page).locator('.actions,.dragging')).toHaveCount(0);
+  });
+
   test('changing permissions, empty and single lists leave content under owner control', async ({
     page,
   }) => {
