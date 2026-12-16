@@ -107,6 +107,7 @@ export async function verifyFrameworkConsumers(consumerDir) {
             await verifyDocuments(page);
             await verifyGallery(page);
             await verifyCarousel(page);
+            await verifyMonthPicker(page);
             assert.deepEqual(errors, [], `${framework} browser errors`);
             console.log(`✅ Packed ${framework} consumer (${name})`);
           } catch (error) {
@@ -130,6 +131,18 @@ export async function verifyFrameworkConsumers(consumerDir) {
       server.close(error => (error ? reject(error) : resolve()))
     );
   }
+}
+
+async function verifyMonthPicker(page) {
+  const picker = page.locator('ds-month-picker');
+  await expect(picker.getByRole('gridcell', { name: 'January 2026' })).toHaveAttribute(
+    'aria-selected',
+    'true'
+  );
+  await picker.getByRole('gridcell', { name: 'May 2026' }).click();
+  await expect(page.locator('#period')).toHaveText('2026-05');
+  await picker.getByRole('button', { name: 'Clear' }).click();
+  await expect(page.locator('#period')).toHaveText('');
 }
 
 async function verifyCarousel(page) {

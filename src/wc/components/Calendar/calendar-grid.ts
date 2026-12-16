@@ -1,4 +1,4 @@
-import { isIsoCalendarDate } from '../../utils';
+import { isIsoCalendarDate } from '../../utils/date-filter-value';
 
 export interface CalendarDateRange {
   start: string;

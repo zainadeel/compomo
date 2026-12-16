@@ -146,6 +146,7 @@ test('scales the vertical position dots and slot with control density', async ({
       toggle.size = size;
       toggle.value = 'table';
     }, density.size);
+    await expect(host).toHaveClass(new RegExp(`\\bds-control--${density.size}\\b`));
     await expect(host.locator('.trigger__dot').first()).toHaveClass(/trigger__dot--active/);
     await expectDefiniteBounds(button, {
       label: `${density.size} select toggle button`,

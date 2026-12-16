@@ -31,10 +31,13 @@ test.describe('Gallery @cross-browser', () => {
     await expect(dialog).toHaveAccessibleDescription(/left and right arrows/);
     await expect(button(page, 'Close gallery')).toBeFocused();
     await expect(g).toContainText('2 of 3');
+    // During the opening scale animation, height can round to its final size before width.
     await expect
-      .poll(async () => Math.round((await dialog.boundingBox())?.height ?? 0))
-      .toBe(page.viewportSize()!.height);
-    expect(Math.round((await dialog.boundingBox())!.width)).toBe(page.viewportSize()!.width);
+      .poll(async () => {
+        const box = await dialog.boundingBox();
+        return box && { width: Math.round(box.width), height: Math.round(box.height) };
+      })
+      .toEqual(page.viewportSize());
     await page.keyboard.press('Shift+Tab');
     await expect(button(page, 'Remove image')).toBeFocused();
     await page.keyboard.press('Tab');

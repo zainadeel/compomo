@@ -251,6 +251,7 @@ try {
     await import('@ds-mo/ui/components/ds-image-pan-zoom.js');
     await import('@ds-mo/ui/components/ds-file-upload.js');
     await import('@ds-mo/ui/components/ds-document-viewer.js');
+    await import('@ds-mo/ui/components/ds-month-picker.js');
     await import('@ds-mo/ui/components/ds-carousel.js');
     await import('@ds-mo/ui/components/ds-gallery.js');
     await import('@ds-mo/ui/components/ds-reorderable-list.js');

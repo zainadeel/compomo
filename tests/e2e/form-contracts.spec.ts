@@ -65,6 +65,14 @@ const cases: FormCase[] = [
     updatedEntries: ['2026-09-20'],
   },
   {
+    id: 'month',
+    tag: 'month-picker',
+    initial: { value: '2026-08' },
+    updated: { value: '2027-03' },
+    initialEntries: ['2026-08'],
+    updatedEntries: ['2027-03'],
+  },
+  {
     id: 'time',
     tag: 'input-time',
     initial: { value: '09:00' },

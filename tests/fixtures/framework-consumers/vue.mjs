@@ -10,6 +10,7 @@ import {
   DsGallery,
   DsReorderableList,
   DsImagePanZoom,
+  DsMonthPicker,
   DsInput,
   DsSwitch,
   DsModal,
@@ -17,6 +18,7 @@ import {
   DsShellApp,
 } from '@ds-mo/ui/vue';
 
+const period = ref('2026-01');
 const value = ref('initial');
 const checked = ref(false);
 const mounted = ref(true);
@@ -142,6 +144,14 @@ createApp({
               h('input', { slot: 'seal', 'aria-label': 'Seal note' }),
             ]
           ),
+          h(DsMonthPicker, {
+            ariaLabel: 'Reporting period',
+            modelValue: period.value,
+            'onUpdate:modelValue': next => {
+              period.value = next;
+            },
+          }),
+          h('output', { id: 'period' }, period.value),
           h(DsGallery, {
             items: images,
             open: viewing.value,

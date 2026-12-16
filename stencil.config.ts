@@ -53,6 +53,7 @@ export const config: Config = {
           elementSelectors: [
             'ds-input:not([type=number]):not([tokenized])',
             'ds-input-date',
+            'ds-month-picker',
             'ds-input-time',
             'ds-textarea',
           ],
@@ -100,7 +101,13 @@ export const config: Config = {
       esModules: true,
       componentModels: [
         {
-          elements: ['ds-input', 'ds-input-date', 'ds-input-time', 'ds-textarea'],
+          elements: [
+            'ds-input',
+            'ds-input-date',
+            'ds-month-picker',
+            'ds-input-time',
+            'ds-textarea',
+          ],
           event: 'dsChange',
           targetAttr: 'value',
           eventAttr: 'detail',

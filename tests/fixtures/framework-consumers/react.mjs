@@ -11,6 +11,7 @@ import {
   DsGallery,
   DsReorderableList,
   DsImagePanZoom,
+  DsMonthPicker,
   DsInput,
   DsModal,
   DsButtonFilled,
@@ -30,6 +31,7 @@ function Consumer() {
   const [files, setFiles] = useState([]);
   const [upload] = useState(() => createUploadOwner(setFiles));
   state.upload = upload;
+  const [period, setPeriod] = useState('2026-01');
   const [value, setValue] = useState('initial');
   const [mounted, setMounted] = useState(true);
   const [open, setOpen] = useState(false);
@@ -97,6 +99,12 @@ function Consumer() {
         h('input', { slot: 'dock', 'aria-label': 'Dock note' }),
         h('input', { slot: 'seal', 'aria-label': 'Seal note' })
       ),
+      h(DsMonthPicker, {
+        ariaLabel: 'Reporting period',
+        value: period,
+        onDsChange: event => setPeriod(event.detail),
+      }),
+      h('output', { id: 'period' }, period),
       h(DsGallery, {
         items: images,
         open: viewing,

@@ -12,6 +12,7 @@ import { DsGallery } from '@ds-mo/ui/angular/ds-gallery';
 import { DsDocumentViewer } from '@ds-mo/ui/angular/ds-document-viewer';
 import { DsFileUpload } from '@ds-mo/ui/angular/ds-file-upload';
 import { DsImagePanZoom } from '@ds-mo/ui/angular/ds-image-pan-zoom';
+import { DsMonthPicker } from '@ds-mo/ui/angular/ds-month-picker';
 import { DsInput } from '@ds-mo/ui/angular/ds-input';
 import { DsSelect } from '@ds-mo/ui/angular/ds-select';
 import { DsShellApp } from '@ds-mo/ui/angular/ds-shell-app';
@@ -23,6 +24,7 @@ class Consumer {
     { id: 'a', label: 'Pickup' },
     { id: 'b', label: 'Deliver' },
   ]);
+  period = new FormControl('2026-01');
   images = images;
   slides = slides;
   viewing = signal(false);
@@ -73,6 +75,7 @@ Component({
     DsGallery,
     DsReorderableList,
     DsImagePanZoom,
+    DsMonthPicker,
     DsInput,
     DsSelect,
     DsSlider,
@@ -107,6 +110,8 @@ Component({
       <input slot="dock" aria-label="Dock note" />
       <input slot="seal" aria-label="Seal note" />
     </ds-carousel>
+    <ds-month-picker [formControl]="period" ariaLabel="Reporting period" />
+    <output id="period">{{period.value}}</output>
     <ds-gallery [items]="images" [open]="viewing()" [selectedId]="image()" (dsGallerySelect)="image.set($event.detail)" (dsGalleryClose)="viewing.set(false)" />
     </ds-shell-app>`,
 })(Consumer);
