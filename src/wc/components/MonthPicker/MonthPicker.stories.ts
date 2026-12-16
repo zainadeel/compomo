@@ -151,7 +151,7 @@ export const Anchored: Story = {
     docs: {
       description: {
         story:
-          'Popover owns positioning and dismissal. Set auto-focus on the picker to enter the selected month when opening. Return focus to the trigger after committing.',
+          'Popover owns positioning and dismissal. With auto-focus, the picker initially focuses the selected month. If you move with the arrow keys and press Escape, the selection stays unchanged. Reopening focuses the last month visited. Return focus to the trigger after committing.',
       },
     },
   },

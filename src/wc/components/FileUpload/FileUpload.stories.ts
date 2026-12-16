@@ -5,6 +5,9 @@ import '../../../../dist/components/ds-file-upload.js';
 import '../../../../dist/components/ds-button-unfilled.js';
 import '../../../../dist/components/ds-text.js';
 import '../../../../dist/components/ds-modal.js';
+import '../../../../dist/components/ds-gallery.js';
+import '../../../../dist/components/ds-document-viewer.js';
+import { pdf } from '../../../../.storybook/pdf';
 import type { FileUploadItem, FileUploadAction, FileUploadSelection } from './file-upload-model';
 
 export default {
@@ -21,7 +24,7 @@ export default {
 } satisfies Meta;
 type Story = StoryObj;
 
-const label: FileUploadItem = {
+const label = {
   id: 'label',
   name: 'Dispatch label.svg',
   size: 1621,
@@ -29,7 +32,7 @@ const label: FileUploadItem = {
   status: 'complete',
   previewable: true,
   thumbnailUrl: './dispatch-label.svg',
-};
+} satisfies FileUploadItem;
 const manifest: FileUploadItem = {
   id: 'manifest',
   name: 'Delivery manifest.pdf',
@@ -47,33 +50,83 @@ const receipt: FileUploadItem = {
   error: 'Connection lost. Retry when online.',
 };
 
-function demo(initial: FileUploadItem[], layout: 'list' | 'tiles', readOnly = false) {
-  let viewer: HTMLDsFileUploadElement;
+function demo(
+  signal: AbortSignal,
+  initial: FileUploadItem[],
+  layout: 'list' | 'tiles',
+  readOnly = false
+) {
+  let upload: HTMLDsFileUploadElement;
+  let gallery: HTMLDsGalleryElement;
   let modal: HTMLDsModalElement;
+  let documents: HTMLDsDocumentViewerElement;
   let sequence = 0;
+  const urls = new Map<string, string>();
+  const release = () => {
+    for (const url of urls.values()) URL.revokeObjectURL(url);
+    urls.clear();
+  };
+  signal.addEventListener('abort', release, { once: true });
+
   const select = (event: CustomEvent<FileUploadSelection>) => {
-    const added = event.detail.files.map(
-      ({ name, size, type }): FileUploadItem => ({
-        id: 'local-' + ++sequence,
+    const added = event.detail.files.map((file): FileUploadItem => {
+      const id = 'local-' + ++sequence;
+      const { name, size, type } = file;
+      const src = URL.createObjectURL(file);
+      urls.set(id, src);
+      return {
+        id,
         name,
         size,
         type,
         status: 'queued',
-      })
-    );
-    viewer.items = [...viewer.items, ...added];
+        thumbnailUrl: type.startsWith('image/') ? src : undefined,
+      };
+    });
+    upload.items = [...upload.items, ...added];
+  };
+  const preview = (id: string) => {
+    const ready = upload.items.flatMap(({ id, name, type, status }) => {
+      const src = id === label.id ? label.thumbnailUrl : urls.get(id);
+      return status === 'complete' && src && type ? [{ id, name, type, src }] : [];
+    });
+    const selected = ready.find(file => file.id === id);
+    if (!selected) return;
+    if (selected.type === 'application/pdf') {
+      documents.files = ready.filter(file => file.type === 'application/pdf');
+      documents.selectedId = id;
+      documents.open = true;
+      modal.open = true;
+      return;
+    }
+    gallery.items = ready
+      .filter(file => file.type.startsWith('image/'))
+      .map(file => ({
+        id: file.id,
+        src: file.src,
+        title: file.name,
+        alt:
+          file.id === label.id
+            ? 'Northline shipment NF-78041 for Riverport Terminal, bay C14'
+            : file.name,
+      }));
+    gallery.selectedId = id;
+    gallery.open = true;
   };
   const act = (event: CustomEvent<FileUploadAction>) => {
     const { action, id } = event.detail;
     if (action === 'preview') {
-      modal.open = true;
+      preview(id);
       return;
     }
     if (action === 'remove') {
-      viewer.items = viewer.items.filter(item => item.id !== id);
+      upload.items = upload.items.filter(item => item.id !== id);
+      const url = urls.get(id);
+      if (url) URL.revokeObjectURL(url);
+      urls.delete(id);
       return;
     }
-    viewer.items = viewer.items.map(item =>
+    upload.items = upload.items.map(item =>
       item.id === id
         ? {
             ...item,
@@ -85,9 +138,10 @@ function demo(initial: FileUploadItem[], layout: 'list' | 'tiles', readOnly = fa
     );
   };
   const advance = () => {
-    viewer.items = viewer.items.map(item => {
+    upload.items = upload.items.map(item => {
       if (item.status === 'queued') return { ...item, status: 'uploading', progress: 35 };
-      if (item.status === 'uploading') return { ...item, status: 'complete', progress: 100 };
+      if (item.status === 'uploading')
+        return { ...item, status: 'complete', progress: 100, previewable: urls.has(item.id) };
       return item;
     });
   };
@@ -97,14 +151,15 @@ function demo(initial: FileUploadItem[], layout: 'list' | 'tiles', readOnly = fa
     <ds-file-upload
       label="Delivery documents"
       multiple
-      accept=".pdf, image/*"
+      accept="application/pdf,image/jpeg,image/png"
       max-files="6"
       max-file-size="5242880"
       layout=${layout}
       .readOnly=${readOnly}
       .items=${initial}
       ${ref(el => {
-        viewer = el as HTMLDsFileUploadElement;
+        if (el) upload = el as HTMLDsFileUploadElement;
+        else release();
       })}
       @dsFileSelect=${select}
       @dsFileAction=${act}
@@ -113,30 +168,61 @@ function demo(initial: FileUploadItem[], layout: 'list' | 'tiles', readOnly = fa
       ? null
       : html`
           <ds-text variant="text-body-small" color="secondary"
-            >This demo keeps files local. Advance once to start queued files and again to finish
-            them.</ds-text
+            >Select a file and advance twice to simulate an upload. Choose Preview on the uploaded
+            file to inspect an image or read a PDF. Files stay on this device.</ds-text
           >
           <ds-button-unfilled label="Advance transfers" @dsClick=${advance}></ds-button-unfilled>
         `}
-    <ds-modal
-      heading="Dispatch label"
+    <ds-gallery
       ${ref(el => {
-        modal = el as HTMLDsModalElement;
+        if (el) gallery = el as HTMLDsGalleryElement;
       })}
+      @dsGallerySelect=${(event: CustomEvent<string>) => {
+        gallery.selectedId = event.detail;
+      }}
+      @dsGalleryClose=${() => {
+        gallery.open = false;
+      }}
+    ></ds-gallery>
+    <ds-modal
+      heading="Document preview"
+      modal-width="lg"
+      ${ref(el => {
+        if (el) modal = el as HTMLDsModalElement;
+      })}
+      @dsAfterClose=${() => {
+        documents.open = false;
+        documents.files = [];
+      }}
     >
-      <img
-        style="width:100%"
-        src="./dispatch-label.svg"
-        alt="Northline shipment NF-78041 for Riverport Terminal, bay C14"
-      />
+      <ds-document-viewer
+        ${ref(el => {
+          if (el) documents = el as HTMLDsDocumentViewerElement;
+        })}
+        .open=${false}
+        .pdf=${pdf}
+        @dsDocumentSelect=${(event: CustomEvent<string>) => {
+          documents.selectedId = event.detail;
+        }}
+      ></ds-document-viewer>
+      <ds-button-unfilled
+        slot="footer"
+        label="Done"
+        @dsClick=${() => {
+          modal.open = false;
+        }}
+      ></ds-button-unfilled>
     </ds-modal>
   </div>`;
 }
 
-export const SelectAndUpload: Story = { render: () => demo([], 'list') };
+export const SelectAndUpload: Story = {
+  render: (_, { abortSignal }) => demo(abortSignal, [], 'list'),
+};
 export const TransferStates: Story = {
-  render: () =>
+  render: (_, { abortSignal }) =>
     demo(
+      abortSignal,
       [
         label,
         manifest,
@@ -147,8 +233,12 @@ export const TransferStates: Story = {
       'list'
     ),
 };
-export const Tiles: Story = { render: () => demo([label, manifest, receipt], 'tiles') };
-export const ReadOnly: Story = { render: () => demo([label], 'list', true) };
+export const Tiles: Story = {
+  render: (_, { abortSignal }) => demo(abortSignal, [label, manifest, receipt], 'tiles'),
+};
+export const ReadOnly: Story = {
+  render: (_, { abortSignal }) => demo(abortSignal, [label], 'list', true),
+};
 export const Disabled: Story = {
   render: () =>
     html`<ds-file-upload label="Supporting documents" disabled .items=${[label]}></ds-file-upload>`,

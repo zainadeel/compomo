@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/web-components';
 import { html } from 'lit';
 import { ref } from 'lit/directives/ref.js';
-import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
+import { pdf } from '../../../../.storybook/pdf';
 import '../../../../dist/components/ds-document-viewer.js';
 import '../../../../dist/components/ds-file-upload.js';
 import '../../../../dist/components/ds-text.js';
-import type { DocumentViewerFile, DocumentPdfOptions } from './document-model';
+import type { DocumentViewerFile } from './document-model';
 import type { FileUploadSelection, FileUploadAction } from '../FileUpload/file-upload-model';
 
 export default {
@@ -22,10 +22,6 @@ export default {
 } satisfies Meta;
 type Story = StoryObj;
 
-const pdf: DocumentPdfOptions = {
-  load: () => import('pdfjs-dist/legacy/build/pdf.mjs'),
-  createWorker: () => new Worker(workerUrl, { type: 'module' }),
-};
 const manifest = {
   id: 'manifest',
   name: 'Freight manifest.pdf',
