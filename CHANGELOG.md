@@ -1,5 +1,12 @@
 # Changelog
 
+## [17.1.4](https://github.com/zainadeel/compomo/compare/v17.1.3...v17.1.4) (2026-12-16)
+
+
+### Fixed
+
+* preserve focus moved during modal opening ([#749](https://github.com/zainadeel/compomo/issues/749)) ([e6e05aa](https://github.com/zainadeel/compomo/commit/e6e05aa89f916e66f29390ee8b7b7b267351da73))
+
 ## [17.1.3](https://github.com/zainadeel/compomo/compare/v17.1.2...v17.1.3) (2026-12-15)
 
 
