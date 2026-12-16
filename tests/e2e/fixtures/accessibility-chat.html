@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dispatch conversation</title>
+    <link rel="stylesheet" href="/tokens/index.css" />
+    <style>
+      body { margin: 0; background: var(--color-background-primary); }
+      main {
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) auto auto;
+        gap: var(--dimension-space-200);
+        height: 100dvh;
+        max-width: var(--dimension-panel-width-2xl);
+        margin: auto;
+        padding: var(--dimension-space-200);
+        box-sizing: border-box;
+      }
+    </style>
+  </head>
+  <body>
+    <main aria-label="Dispatch">
+      <ds-message-scroller messages-label="Dispatch conversation">
+        <ds-message message-id="initial" author="Dispatch" direction="incoming">
+          <ds-message-bubble>Ask me for the arrival time of truck 42.</ds-message-bubble>
+        </ds-message>
+      </ds-message-scroller>
+      <div role="status" aria-live="polite" aria-atomic="true"><ds-text></ds-text></div>
+      <ds-message-composer label="Message dispatch"></ds-message-composer>
+    </main>
+    <script type="module" src="/accessibility-chat-setup.mjs"></script>
+  </body>
+</html>

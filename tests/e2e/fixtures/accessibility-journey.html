@@ -28,7 +28,7 @@
           <ds-button-unfilled id="reset" type="reset" label="Reset"></ds-button-unfilled>
         </div>
       </form>
-      <p id="status" role="status"></p>
+      <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
       <ds-modal id="review-dialog" heading="Review notification settings" description="Check your choices before saving.">
         <ds-text id="summary"></ds-text>
         <ds-button-filled slot="footer" id="save" label="Save changes"></ds-button-filled>
