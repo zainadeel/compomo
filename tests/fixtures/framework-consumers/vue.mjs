@@ -1,8 +1,10 @@
 import '@ds-mo/tokens/css';
 import { createApp, h, ref } from 'vue';
+import { documents, pdf } from './documents.mjs';
 import { createUploadOwner } from './upload.mjs';
 import {
   DsFileUpload,
+  DsDocumentViewer,
   DsReorderableList,
   DsImagePanZoom,
   DsInput,
@@ -20,6 +22,7 @@ const stops = ref([
   { id: 'a', label: 'Pickup' },
   { id: 'b', label: 'Deliver' },
 ]);
+const selected = ref('scan');
 const files = ref([]);
 const upload = createUploadOwner(items => {
   files.value = items;
@@ -102,6 +105,14 @@ createApp({
               h('span', { slot: 'b' }, 'Deliver'),
             ]
           ),
+          h(DsDocumentViewer, {
+            files: documents,
+            pdf,
+            selectedId: selected.value,
+            onDsDocumentSelect: event => {
+              selected.value = event.detail;
+            },
+          }),
           h('output', { id: 'value' }, value.value),
           h('output', { id: 'checked' }, String(checked.value)),
         ])

@@ -51,6 +51,60 @@ and Vue wrappers therefore share one CSS contract without duplicate downloads. S
 [`docs/font-ownership.md`](font-ownership.md) for the self-hosted setup,
 ligature override, CSP, caching, preload, license, and fallback requirements.
 
+## DocumentViewer and optional PDF support
+
+Images work with `ds-document-viewer` alone. For PDFs, install
+[PDF.js](https://mozilla.github.io/pdf.js/examples/) in the application. CompoMo
+tests with `pdfjs-dist@6.5.438` as a development dependency. The published
+component loads the renderer only through the supplied factories. This Vite
+example assumes a mounted `<ds-document-viewer>` and uses the compatibility
+build of PDF.js 6 for both modules.
+
+```js
+import '@ds-mo/ui/components/ds-document-viewer.js';
+import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
+
+const viewer = document.querySelector('ds-document-viewer');
+viewer.pdf = {
+  load: () => import('pdfjs-dist/legacy/build/pdf.mjs'),
+  createWorker: () => new Worker(workerUrl, { type: 'module' }),
+};
+viewer.files = [
+  { id: 'bill', name: 'Manifest.pdf', type: 'application/pdf', src: '/files/manifest.pdf' },
+  { id: 'scan', name: 'Label.png', type: 'image/png', src: '/files/label.png', alt: 'Bay C14' },
+];
+viewer.addEventListener('dsDocumentSelect', event => {
+  viewer.selectedId = event.detail;
+});
+```
+
+Pass `files` and `pdf` as properties. Keep the options object stable across
+renders and return a fresh worker for each PDF. The viewer terminates that
+worker on replacement, failure, disconnect or close. Set `open` to false when
+hiding a mounted viewer. The application owns access checks and blob URL
+revocation. Enable `allowDownload` only when handling `dsDocumentDownload`
+with the original file ID. Rotation and zoom affect the preview only.
+
+- Serve the worker as a same-origin JavaScript module from the
+  [same PDF.js version](https://github.com/mozilla/pdf.js/wiki/Frequently-Asked-Questions)
+  as the dynamic import. Check the deployed CSP for `worker-src`, `script-src`,
+  `connect-src` for PDFs and support files, and `img-src` for images. Include
+  blob sources where used. Test embedded PDF fonts against `font-src` and
+  text positioning under your style policy.
+- For additional character maps, fallback fonts, color profiles and decoders,
+  serve the matching `cmaps/`, `standard_fonts/`, `iccs/` and `wasm/` directories
+  with their license notices. Set `pdf.assetsUrl` to their common parent URL.
+  Check WebAssembly support under the worker's policy when enabling these
+  assets. The default configuration disables WebAssembly.
+- Configure CORS for cross-origin files. Servers supporting byte ranges can
+  reduce transfer for large PDFs. The viewer retains one displayed page and
+  caps its canvas resolution. Servers may still send an entire document.
+
+`dsDocumentView` reports the file ID, status, one-based page, page count
+(zero while unknown), zoom relative to fit, and clockwise rotation in degrees.
+PDF text selection follows embedded text runs. Provide accessible alternatives
+for scans and documents with complex reading order.
+
 ## Elevated control wrappers
 
 Import the stylesheet once, then apply the base class plus one `sm`, `md`, or `floating` level to an application-owned wrapper:

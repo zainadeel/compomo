@@ -5,6 +5,8 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { createUploadOwner } from './upload.mjs';
 import { DsReorderableList } from '@ds-mo/ui/angular/ds-reorderable-list';
+import { documents, pdf } from './documents.mjs';
+import { DsDocumentViewer } from '@ds-mo/ui/angular/ds-document-viewer';
 import { DsFileUpload } from '@ds-mo/ui/angular/ds-file-upload';
 import { DsImagePanZoom } from '@ds-mo/ui/angular/ds-image-pan-zoom';
 import { DsInput } from '@ds-mo/ui/angular/ds-input';
@@ -18,6 +20,9 @@ class Consumer {
     { id: 'a', label: 'Pickup' },
     { id: 'b', label: 'Deliver' },
   ]);
+  documents = documents;
+  pdf = pdf;
+  selected = signal('scan');
   files = signal([]);
   upload = createUploadOwner(items => this.files.set(items));
   zoom = 1;
@@ -56,6 +61,7 @@ Component({
     DsShellApp,
     ReactiveFormsModule,
     DsFileUpload,
+    DsDocumentViewer,
     DsReorderableList,
     DsImagePanZoom,
     DsInput,
@@ -86,6 +92,7 @@ Component({
       <input slot="a" aria-label="Stop note" />
       <span slot="b">Deliver</span>
     </ds-reorderable-list>
+    <ds-document-viewer [files]="documents" [pdf]="pdf" [selectedId]="selected()" (dsDocumentSelect)="selected.set($event.detail)" />
     </ds-shell-app>`,
 })(Consumer);
 await bootstrapApplication(Consumer);

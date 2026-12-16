@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../../agent/schemas/component-agent.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "component:ds-document-viewer",
+  "kind": "component",
+  "package": "@ds-mo/ui",
+  "tag": "ds-document-viewer",
+  "audience": "general",
+  "status": "experimental",
+  "summary": "Read PDFs and inspect images in a controlled file collection.",
+  "useWhen": [
+    "People inspect scanned images or read individual pages of a PDF without leaving a workflow."
+  ],
+  "avoidWhen": ["Files only need links, selection for upload, or standalone image inspection."],
+  "accessibility": [
+    "Give documents distinct filenames and describe meaningful image content. PDF text follows the embedded text runs. Supply accessible alternatives for scans and complex documents.",
+    "Page and view changes are announced. The page viewport supports keyboard scrolling when magnified."
+  ],
+  "states": [
+    "The application owns the collection, selection, access, downloads and blob URL lifetime. Closing or changing the active source releases the PDF session. Zoom and rotation are local to the view.",
+    "Applications supply matching lazy PDF.js and dedicated worker factories for PDF support. Images need no PDF dependency."
+  ],
+  "responsiveBehavior": [
+    "Place the viewer in a shrinkable container. Controls wrap and each PDF page fits the viewport until magnified."
+  ],
+  "styling": {
+    "rationale": "The component owns its document surface, controls and text alignment. Applications control available width.",
+    "protected": [],
+    "customProperties": []
+  },
+  "alternatives": [
+    {
+      "when": "Only a single image needs inspection.",
+      "component": "component:ds-image-pan-zoom",
+      "reason": "Use the image surface directly when document selection and PDF paging are unnecessary."
+    },
+    {
+      "when": "People need to choose files and track uploads.",
+      "component": "component:ds-file-upload",
+      "reason": "File selection and transfer actions have separate ownership from viewing."
+    }
+  ]
+}

@@ -47,6 +47,7 @@ import { DataSavedView, DataSavedViewChangeDetail, DataSavedViewCreateDetail, Da
 import { DataSearchFieldsChangeDetail } from "./components/DataSearch/data-search-types";
 import { DisclosureHeadingLevel, DisclosureSize } from "./components/Disclosure/Disclosure";
 import { DividerBackground, DividerInset, DividerLength, DividerOrientation } from "./components/Divider/Divider";
+import { DocumentPdfOptions, DocumentView, DocumentViewerFile } from "./components/DocumentViewer/document-model";
 import { DrawerAfterCloseDetail, DrawerBodyInset, DrawerCloseDetail, DrawerSide, DrawerWidth } from "./components/Drawer/Drawer";
 import { FileUploadAction, FileUploadItem, FileUploadSelection } from "./components/FileUpload/file-upload-model";
 import { FilterMenuChangeDetail as FilterMenuChangeDetail1, FilterMenuFilter as FilterMenuFilter1, FilterMenuFooterLayout, FilterMenuMatchModeChangeDetail as FilterMenuMatchModeChangeDetail1, FilterMenuMatchModes as FilterMenuMatchModes1, FilterMenuSize, FilterMenuValues as FilterMenuValues1, FilterMenuWidth } from "./components/FilterMenu/FilterMenu";
@@ -143,6 +144,7 @@ export { DataSavedView, DataSavedViewChangeDetail, DataSavedViewCreateDetail, Da
 export { DataSearchFieldsChangeDetail } from "./components/DataSearch/data-search-types";
 export { DisclosureHeadingLevel, DisclosureSize } from "./components/Disclosure/Disclosure";
 export { DividerBackground, DividerInset, DividerLength, DividerOrientation } from "./components/Divider/Divider";
+export { DocumentPdfOptions, DocumentView, DocumentViewerFile } from "./components/DocumentViewer/document-model";
 export { DrawerAfterCloseDetail, DrawerBodyInset, DrawerCloseDetail, DrawerSide, DrawerWidth } from "./components/Drawer/Drawer";
 export { FileUploadAction, FileUploadItem, FileUploadSelection } from "./components/FileUpload/file-upload-model";
 export { FilterMenuChangeDetail as FilterMenuChangeDetail1, FilterMenuFilter as FilterMenuFilter1, FilterMenuFooterLayout, FilterMenuMatchModeChangeDetail as FilterMenuMatchModeChangeDetail1, FilterMenuMatchModes as FilterMenuMatchModes1, FilterMenuSize, FilterMenuValues as FilterMenuValues1, FilterMenuWidth } from "./components/FilterMenu/FilterMenu";
@@ -2010,6 +2012,36 @@ export namespace Components {
           * @default false
          */
         "semantic": boolean;
+    }
+    interface DsDocumentViewer {
+        /**
+          * Show a download request button. The application handles permission and download.
+          * @default false
+         */
+        "allowDownload": boolean;
+        /**
+          * Replace the array to provide the latest application-owned documents.
+          * @default []
+         */
+        "files": DocumentViewerFile[];
+        /**
+          * Accessible name for the collection.
+          * @default 'Documents'
+         */
+        "label": string;
+        /**
+          * Set false to stop work and release resources when hiding a mounted viewer.
+          * @default true
+         */
+        "open": boolean;
+        /**
+          * PDF.js module and worker factories. Omit for image-only use.
+         */
+        "pdf"?: DocumentPdfOptions;
+        /**
+          * Controlled selection. Omit to show the first file. A missing ID requires a new selection.
+         */
+        "selectedId"?: string;
     }
     interface DsDrawer {
         /**
@@ -5640,6 +5672,10 @@ export interface DsDisclosureCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLDsDisclosureElement;
 }
+export interface DsDocumentViewerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLDsDocumentViewerElement;
+}
 export interface DsDrawerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLDsDrawerElement;
@@ -6509,6 +6545,25 @@ declare global {
     var HTMLDsDividerElement: {
         prototype: HTMLDsDividerElement;
         new (): HTMLDsDividerElement;
+    };
+    interface HTMLDsDocumentViewerElementEventMap {
+        "dsDocumentSelect": string;
+        "dsDocumentDownload": string;
+        "dsDocumentView": DocumentView;
+    }
+    interface HTMLDsDocumentViewerElement extends Components.DsDocumentViewer, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLDsDocumentViewerElementEventMap>(type: K, listener: (this: HTMLDsDocumentViewerElement, ev: DsDocumentViewerCustomEvent<HTMLDsDocumentViewerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLDsDocumentViewerElementEventMap>(type: K, listener: (this: HTMLDsDocumentViewerElement, ev: DsDocumentViewerCustomEvent<HTMLDsDocumentViewerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLDsDocumentViewerElement: {
+        prototype: HTMLDsDocumentViewerElement;
+        new (): HTMLDsDocumentViewerElement;
     };
     interface HTMLDsDrawerElementEventMap {
         "dsClose": DrawerCloseDetail;
@@ -7556,6 +7611,7 @@ declare global {
         "ds-data-toolbar": HTMLDsDataToolbarElement;
         "ds-disclosure": HTMLDsDisclosureElement;
         "ds-divider": HTMLDsDividerElement;
+        "ds-document-viewer": HTMLDsDocumentViewerElement;
         "ds-drawer": HTMLDsDrawerElement;
         "ds-empty-state": HTMLDsEmptyStateElement;
         "ds-field": HTMLDsFieldElement;
@@ -9629,6 +9685,48 @@ declare namespace LocalJSX {
           * @default false
          */
         "semantic"?: boolean;
+    }
+    interface DsDocumentViewer {
+        /**
+          * Show a download request button. The application handles permission and download.
+          * @default false
+         */
+        "allowDownload"?: boolean;
+        /**
+          * Replace the array to provide the latest application-owned documents.
+          * @default []
+         */
+        "files"?: DocumentViewerFile[];
+        /**
+          * Accessible name for the collection.
+          * @default 'Documents'
+         */
+        "label"?: string;
+        /**
+          * Request the original file by ID, independent of view transforms.
+         */
+        "onDsDocumentDownload"?: (event: DsDocumentViewerCustomEvent<string>) => void;
+        /**
+          * Requested file ID. Set selectedId to accept.
+         */
+        "onDsDocumentSelect"?: (event: DsDocumentViewerCustomEvent<string>) => void;
+        /**
+          * Loading, page, zoom and rotation metadata for the active document.
+         */
+        "onDsDocumentView"?: (event: DsDocumentViewerCustomEvent<DocumentView>) => void;
+        /**
+          * Set false to stop work and release resources when hiding a mounted viewer.
+          * @default true
+         */
+        "open"?: boolean;
+        /**
+          * PDF.js module and worker factories. Omit for image-only use.
+         */
+        "pdf"?: DocumentPdfOptions;
+        /**
+          * Controlled selection. Omit to show the first file. A missing ID requires a new selection.
+         */
+        "selectedId"?: string;
     }
     interface DsDrawer {
         /**
@@ -13794,6 +13892,12 @@ declare namespace LocalJSX {
         "length": DividerLength;
         "semantic": boolean;
     }
+    interface DsDocumentViewerAttributes {
+        "selectedId": string;
+        "open": boolean;
+        "allowDownload": boolean;
+        "label": string;
+    }
     interface DsDrawerAttributes {
         "open": boolean;
         "heading": string;
@@ -14652,6 +14756,7 @@ declare namespace LocalJSX {
         "ds-data-toolbar": Omit<DsDataToolbar, keyof DsDataToolbarAttributes> & { [K in keyof DsDataToolbar & keyof DsDataToolbarAttributes]?: DsDataToolbar[K] } & { [K in keyof DsDataToolbar & keyof DsDataToolbarAttributes as `attr:${K}`]?: DsDataToolbarAttributes[K] } & { [K in keyof DsDataToolbar & keyof DsDataToolbarAttributes as `prop:${K}`]?: DsDataToolbar[K] };
         "ds-disclosure": Omit<DsDisclosure, keyof DsDisclosureAttributes> & { [K in keyof DsDisclosure & keyof DsDisclosureAttributes]?: DsDisclosure[K] } & { [K in keyof DsDisclosure & keyof DsDisclosureAttributes as `attr:${K}`]?: DsDisclosureAttributes[K] } & { [K in keyof DsDisclosure & keyof DsDisclosureAttributes as `prop:${K}`]?: DsDisclosure[K] } & OneOf<"label", DsDisclosure["label"], DsDisclosureAttributes["label"]>;
         "ds-divider": Omit<DsDivider, keyof DsDividerAttributes> & { [K in keyof DsDivider & keyof DsDividerAttributes]?: DsDivider[K] } & { [K in keyof DsDivider & keyof DsDividerAttributes as `attr:${K}`]?: DsDividerAttributes[K] } & { [K in keyof DsDivider & keyof DsDividerAttributes as `prop:${K}`]?: DsDivider[K] };
+        "ds-document-viewer": Omit<DsDocumentViewer, keyof DsDocumentViewerAttributes> & { [K in keyof DsDocumentViewer & keyof DsDocumentViewerAttributes]?: DsDocumentViewer[K] } & { [K in keyof DsDocumentViewer & keyof DsDocumentViewerAttributes as `attr:${K}`]?: DsDocumentViewerAttributes[K] } & { [K in keyof DsDocumentViewer & keyof DsDocumentViewerAttributes as `prop:${K}`]?: DsDocumentViewer[K] };
         "ds-drawer": Omit<DsDrawer, keyof DsDrawerAttributes> & { [K in keyof DsDrawer & keyof DsDrawerAttributes]?: DsDrawer[K] } & { [K in keyof DsDrawer & keyof DsDrawerAttributes as `attr:${K}`]?: DsDrawerAttributes[K] } & { [K in keyof DsDrawer & keyof DsDrawerAttributes as `prop:${K}`]?: DsDrawer[K] } & OneOf<"heading", DsDrawer["heading"], DsDrawerAttributes["heading"]>;
         "ds-empty-state": Omit<DsEmptyState, keyof DsEmptyStateAttributes> & { [K in keyof DsEmptyState & keyof DsEmptyStateAttributes]?: DsEmptyState[K] } & { [K in keyof DsEmptyState & keyof DsEmptyStateAttributes as `attr:${K}`]?: DsEmptyStateAttributes[K] } & { [K in keyof DsEmptyState & keyof DsEmptyStateAttributes as `prop:${K}`]?: DsEmptyState[K] };
         "ds-field": Omit<DsField, keyof DsFieldAttributes> & { [K in keyof DsField & keyof DsFieldAttributes]?: DsField[K] } & { [K in keyof DsField & keyof DsFieldAttributes as `attr:${K}`]?: DsFieldAttributes[K] } & { [K in keyof DsField & keyof DsFieldAttributes as `prop:${K}`]?: DsField[K] };
@@ -14788,6 +14893,7 @@ declare module "@stencil/core" {
             "ds-data-toolbar": LocalJSX.IntrinsicElements["ds-data-toolbar"] & JSXBase.HTMLAttributes<HTMLDsDataToolbarElement>;
             "ds-disclosure": LocalJSX.IntrinsicElements["ds-disclosure"] & JSXBase.HTMLAttributes<HTMLDsDisclosureElement>;
             "ds-divider": LocalJSX.IntrinsicElements["ds-divider"] & JSXBase.HTMLAttributes<HTMLDsDividerElement>;
+            "ds-document-viewer": LocalJSX.IntrinsicElements["ds-document-viewer"] & JSXBase.HTMLAttributes<HTMLDsDocumentViewerElement>;
             "ds-drawer": LocalJSX.IntrinsicElements["ds-drawer"] & JSXBase.HTMLAttributes<HTMLDsDrawerElement>;
             "ds-empty-state": LocalJSX.IntrinsicElements["ds-empty-state"] & JSXBase.HTMLAttributes<HTMLDsEmptyStateElement>;
             "ds-field": LocalJSX.IntrinsicElements["ds-field"] & JSXBase.HTMLAttributes<HTMLDsFieldElement>;
