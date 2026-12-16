@@ -106,6 +106,7 @@ export async function verifyFrameworkConsumers(consumerDir) {
             await verifyReorder(page);
             await verifyDocuments(page);
             await verifyGallery(page);
+            await verifyCarousel(page);
             assert.deepEqual(errors, [], `${framework} browser errors`);
             console.log(`✅ Packed ${framework} consumer (${name})`);
           } catch (error) {
@@ -129,6 +130,18 @@ export async function verifyFrameworkConsumers(consumerDir) {
       server.close(error => (error ? reject(error) : resolve()))
     );
   }
+}
+
+async function verifyCarousel(page) {
+  const carousel = page.locator('ds-carousel');
+  const note = carousel.getByRole('textbox', { name: 'Dock note' });
+  await note.fill('Retained');
+  await carousel.getByRole('button', { name: 'Next item' }).click();
+  await expect.poll(() => page.evaluate(() => window.consumer.currentSlide)).toBe('seal');
+  await carousel.getByRole('textbox', { name: 'Seal note' }).fill('Confirmed');
+  await carousel.getByRole('button', { name: 'Previous item' }).click();
+  await expect.poll(() => page.evaluate(() => window.consumer.currentSlide)).toBe('dock');
+  await expect(note).toHaveValue('Retained');
 }
 
 async function verifyGallery(page) {

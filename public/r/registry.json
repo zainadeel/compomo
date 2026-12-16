@@ -4324,6 +4324,114 @@
       ]
     },
     {
+      "name": "carousel",
+      "title": "Carousel",
+      "description": "Browse a bounded sequence of cards or media inline.",
+      "type": "registry:ui",
+      "meta": {
+        "library": "@ds-mo/ui",
+        "distribution": "npm",
+        "storybook": "https://zainadeel.github.io/compomo/?path=/story/carousel",
+        "source": "src/wc/components/Carousel/Carousel.tsx",
+        "intentStatus": "complete",
+        "intent": {
+          "audience": "general",
+          "status": "experimental",
+          "summary": "Browse a bounded sequence of cards or media inline.",
+          "useWhen": [
+            "People need to browse related thumbnails or cards without losing edits in the other items."
+          ],
+          "avoidWhen": [
+            "The task selects a different application view, fetches another page of records or opens fullscreen media."
+          ],
+          "accessibility": [
+            "Give the collection and every slide a meaningful name. Use expansion only with passive media. Keep editors and links independently labelled in ordinary slides.",
+            "The track supports left and right arrows while focused. Embedded controls keep their own keyboard behavior. Offscreen slides leave the tab order until revealed."
+          ],
+          "states": [
+            "The application provides stable item IDs and matching named slots. Keep the content mounted and replace the descriptors to reorder it.",
+            "The carousel owns finite scrolling. An external ID requests a reveal. The owner handles expansion and controls any separate viewer."
+          ],
+          "responsiveBehavior": [
+            "Supply a shrinkable content root per item. Strips use the projected widths and single-item mode fills the available width. Controls appear only when content overflows."
+          ],
+          "styling": {
+            "rationale": "The carousel owns the scroll track, snapping, range and controls. The application styles the content of each slide.",
+            "protected": [],
+            "customProperties": []
+          },
+          "alternatives": [
+            {
+              "when": "Open an image collection fullscreen.",
+              "component": "component:ds-gallery",
+              "reason": "Gallery supplies the dialog and image inspection controls."
+            },
+            {
+              "when": "Select another page of records.",
+              "component": "component:ds-pagination",
+              "reason": "Pagination requests windows of application data."
+            }
+          ]
+        },
+        "props": {
+          "activeId": {
+            "type": "string",
+            "required": false
+          },
+          "expandable": {
+            "type": "boolean",
+            "required": false
+          },
+          "items": {
+            "type": "CarouselItem[]",
+            "required": false
+          },
+          "label": {
+            "type": "string",
+            "required": false
+          },
+          "presentation": {
+            "type": "'strip' | 'single'",
+            "required": false
+          },
+          "showPosition": {
+            "type": "boolean",
+            "required": false
+          }
+        },
+        "events": [
+          {
+            "name": "dsCarouselChange",
+            "detail": "CarouselChange"
+          },
+          {
+            "name": "dsCarouselExpand",
+            "detail": "string"
+          }
+        ],
+        "slots": [
+          ""
+        ],
+        "exports": {
+          "customElement": "ds-carousel",
+          "react": "DsCarousel",
+          "vue": "DsCarousel",
+          "angular": "DsCarousel"
+        }
+      },
+      "dependencies": [
+        "@ds-mo/ui",
+        "@ds-mo/tokens",
+        "@ds-mo/icons"
+      ],
+      "registryDependencies": [
+        "button-unfilled",
+        "icon",
+        "text",
+        "tooltip"
+      ]
+    },
+    {
       "name": "chart",
       "title": "Chart",
       "description": "Responsive chart grammar for Cartesian, polar, heatmap, and distribution compositions with one keyed scene and centralized focus.",

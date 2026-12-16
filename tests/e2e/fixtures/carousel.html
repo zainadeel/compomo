@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Delivery stops</title>
+    <link rel="stylesheet" href="/tokens/index.css" />
+    <style>
+      main {
+        width: 22.5rem;
+        max-width: 100%;
+      }
+      [slot] {
+        width: 10rem;
+        min-height: 5rem;
+      }
+      [slot='b'] {
+        width: 9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main></main>
+    <script type="module">
+      import '/dist/components/ds-carousel.js';
+      const params = new URLSearchParams(location.search);
+      const host = document.createElement('ds-carousel');
+      host.label = 'Deliveries';
+      host.expandable = params.has('media');
+      host.showPosition = !params.has('compact');
+      if (params.has('single')) host.presentation = 'single';
+      if (params.has('active')) host.activeId = params.get('active');
+      host.items = Array.from(params.get('items') ?? 'abcde', id => {
+        const card = document.createElement(host.expandable ? 'div' : 'input');
+        card.slot = id;
+        if (host.expandable) card.textContent = id;
+        else card.setAttribute('aria-label', 'Note ' + id);
+        host.append(card);
+        return { id, label: 'Stop ' + id };
+      });
+      host.addEventListener('dsCarouselChange', ({ detail }) => {
+        host.dataset.position = JSON.stringify(detail);
+      });
+      host.addEventListener('dsCarouselExpand', ({ detail }) => {
+        host.dataset.expand = detail;
+      });
+      document.querySelector('main').append(host);
+    </script>
+  </body>
+</html>

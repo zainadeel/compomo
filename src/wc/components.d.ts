@@ -27,6 +27,7 @@ import { CardNavigationDetail, CardNavigationVariant, CardNavigationWidth } from
 import { CardOverviewLayout, CardOverviewVariant, OverviewMetric, OverviewScore } from "./components/CardOverview/card-overview-types";
 import { CardSettingActionDetail, CardSettingVariant, CardSettingWidth } from "./components/CardSetting/CardSetting";
 import { SettingsScopeRequest } from "./components/CardSettingsScope/CardSettingsScope";
+import { CarouselChange, CarouselItem } from "./components/Carousel/carousel-model";
 import { ChartDefinition } from "./utils/chart-grammar";
 import { ChartFocusChangeDetail } from "./components/Chart/Chart";
 import { ChartLegendItem } from "./utils/chart-types";
@@ -126,6 +127,7 @@ export { CardNavigationDetail, CardNavigationVariant, CardNavigationWidth } from
 export { CardOverviewLayout, CardOverviewVariant, OverviewMetric, OverviewScore } from "./components/CardOverview/card-overview-types";
 export { CardSettingActionDetail, CardSettingVariant, CardSettingWidth } from "./components/CardSetting/CardSetting";
 export { SettingsScopeRequest } from "./components/CardSettingsScope/CardSettingsScope";
+export { CarouselChange, CarouselItem } from "./components/Carousel/carousel-model";
 export { ChartDefinition } from "./utils/chart-grammar";
 export { ChartFocusChangeDetail } from "./components/Chart/Chart";
 export { ChartLegendItem } from "./utils/chart-types";
@@ -1305,6 +1307,37 @@ export namespace Components {
           * @default ''
          */
         "settingsLabel": string;
+    }
+    interface DsCarousel {
+        /**
+          * Reveal this ID initially and whenever it changes. Users can still scroll independently.
+         */
+        "activeId"?: string;
+        /**
+          * Make each passive media item an expansion button. Leave off for interactive content.
+          * @default false
+         */
+        "expandable": boolean;
+        /**
+          * Ordered descriptors. Replace the array when adding, removing or reordering items.
+          * @default []
+         */
+        "items": CarouselItem[];
+        /**
+          * Accessible name of the collection.
+          * @default 'Items'
+         */
+        "label": string;
+        /**
+          * Show a strip sized by its content or one full-width item.
+          * @default 'strip'
+         */
+        "presentation": 'strip' | 'single';
+        /**
+          * Show the range of fully visible items between the navigation controls.
+          * @default true
+         */
+        "showPosition": boolean;
     }
     interface DsChart {
         /**
@@ -5649,6 +5682,10 @@ export interface DsCardSettingsScopeCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLDsCardSettingsScopeElement;
 }
+export interface DsCarouselCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLDsCarouselElement;
+}
 export interface DsChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLDsChartElement;
@@ -6276,6 +6313,24 @@ declare global {
     var HTMLDsCardSettingsScopeElement: {
         prototype: HTMLDsCardSettingsScopeElement;
         new (): HTMLDsCardSettingsScopeElement;
+    };
+    interface HTMLDsCarouselElementEventMap {
+        "dsCarouselChange": CarouselChange;
+        "dsCarouselExpand": string;
+    }
+    interface HTMLDsCarouselElement extends Components.DsCarousel, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLDsCarouselElementEventMap>(type: K, listener: (this: HTMLDsCarouselElement, ev: DsCarouselCustomEvent<HTMLDsCarouselElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLDsCarouselElementEventMap>(type: K, listener: (this: HTMLDsCarouselElement, ev: DsCarouselCustomEvent<HTMLDsCarouselElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLDsCarouselElement: {
+        prototype: HTMLDsCarouselElement;
+        new (): HTMLDsCarouselElement;
     };
     interface HTMLDsChartElementEventMap {
         "dsChartFocusChange": ChartFocusChangeDetail;
@@ -7644,6 +7699,7 @@ declare global {
         "ds-card-overview": HTMLDsCardOverviewElement;
         "ds-card-setting": HTMLDsCardSettingElement;
         "ds-card-settings-scope": HTMLDsCardSettingsScopeElement;
+        "ds-carousel": HTMLDsCarouselElement;
         "ds-chart": HTMLDsChartElement;
         "ds-chart-legend": HTMLDsChartLegendElement;
         "ds-checkbox": HTMLDsCheckboxElement;
@@ -8925,6 +8981,45 @@ declare namespace LocalJSX {
           * @default ''
          */
         "settingsLabel"?: string;
+    }
+    interface DsCarousel {
+        /**
+          * Reveal this ID initially and whenever it changes. Users can still scroll independently.
+         */
+        "activeId"?: string;
+        /**
+          * Make each passive media item an expansion button. Leave off for interactive content.
+          * @default false
+         */
+        "expandable"?: boolean;
+        /**
+          * Ordered descriptors. Replace the array when adding, removing or reordering items.
+          * @default []
+         */
+        "items"?: CarouselItem[];
+        /**
+          * Accessible name of the collection.
+          * @default 'Items'
+         */
+        "label"?: string;
+        /**
+          * Measured position after layout, external requests, controls or settled native scrolling.
+         */
+        "onDsCarouselChange"?: (event: DsCarouselCustomEvent<CarouselChange>) => void;
+        /**
+          * Requested media ID. The application owns any viewer.
+         */
+        "onDsCarouselExpand"?: (event: DsCarouselCustomEvent<string>) => void;
+        /**
+          * Show a strip sized by its content or one full-width item.
+          * @default 'strip'
+         */
+        "presentation"?: 'strip' | 'single';
+        /**
+          * Show the range of fully visible items between the navigation controls.
+          * @default true
+         */
+        "showPosition"?: boolean;
     }
     interface DsChart {
         /**
@@ -13826,6 +13921,13 @@ declare namespace LocalJSX {
         "profilePopup": 'menu' | 'dialog';
         "isLoading": boolean;
     }
+    interface DsCarouselAttributes {
+        "label": string;
+        "presentation": 'strip' | 'single';
+        "activeId": string;
+        "showPosition": boolean;
+        "expandable": boolean;
+    }
     interface DsChartAttributes {
         "label": string;
         "description": string;
@@ -14828,6 +14930,7 @@ declare namespace LocalJSX {
         "ds-card-overview": Omit<DsCardOverview, keyof DsCardOverviewAttributes> & { [K in keyof DsCardOverview & keyof DsCardOverviewAttributes]?: DsCardOverview[K] } & { [K in keyof DsCardOverview & keyof DsCardOverviewAttributes as `attr:${K}`]?: DsCardOverviewAttributes[K] } & { [K in keyof DsCardOverview & keyof DsCardOverviewAttributes as `prop:${K}`]?: DsCardOverview[K] };
         "ds-card-setting": Omit<DsCardSetting, keyof DsCardSettingAttributes> & { [K in keyof DsCardSetting & keyof DsCardSettingAttributes]?: DsCardSetting[K] } & { [K in keyof DsCardSetting & keyof DsCardSettingAttributes as `attr:${K}`]?: DsCardSettingAttributes[K] } & { [K in keyof DsCardSetting & keyof DsCardSettingAttributes as `prop:${K}`]?: DsCardSetting[K] } & OneOf<"heading", DsCardSetting["heading"], DsCardSettingAttributes["heading"]>;
         "ds-card-settings-scope": Omit<DsCardSettingsScope, keyof DsCardSettingsScopeAttributes> & { [K in keyof DsCardSettingsScope & keyof DsCardSettingsScopeAttributes]?: DsCardSettingsScope[K] } & { [K in keyof DsCardSettingsScope & keyof DsCardSettingsScopeAttributes as `attr:${K}`]?: DsCardSettingsScopeAttributes[K] } & { [K in keyof DsCardSettingsScope & keyof DsCardSettingsScopeAttributes as `prop:${K}`]?: DsCardSettingsScope[K] };
+        "ds-carousel": Omit<DsCarousel, keyof DsCarouselAttributes> & { [K in keyof DsCarousel & keyof DsCarouselAttributes]?: DsCarousel[K] } & { [K in keyof DsCarousel & keyof DsCarouselAttributes as `attr:${K}`]?: DsCarouselAttributes[K] } & { [K in keyof DsCarousel & keyof DsCarouselAttributes as `prop:${K}`]?: DsCarousel[K] };
         "ds-chart": Omit<DsChart, keyof DsChartAttributes> & { [K in keyof DsChart & keyof DsChartAttributes]?: DsChart[K] } & { [K in keyof DsChart & keyof DsChartAttributes as `attr:${K}`]?: DsChartAttributes[K] } & { [K in keyof DsChart & keyof DsChartAttributes as `prop:${K}`]?: DsChart[K] } & OneOf<"label", DsChart["label"], DsChartAttributes["label"]>;
         "ds-chart-legend": Omit<DsChartLegend, keyof DsChartLegendAttributes> & { [K in keyof DsChartLegend & keyof DsChartLegendAttributes]?: DsChartLegend[K] } & { [K in keyof DsChartLegend & keyof DsChartLegendAttributes as `attr:${K}`]?: DsChartLegendAttributes[K] } & { [K in keyof DsChartLegend & keyof DsChartLegendAttributes as `prop:${K}`]?: DsChartLegend[K] };
         "ds-checkbox": Omit<DsCheckbox, keyof DsCheckboxAttributes> & { [K in keyof DsCheckbox & keyof DsCheckboxAttributes]?: DsCheckbox[K] } & { [K in keyof DsCheckbox & keyof DsCheckboxAttributes as `attr:${K}`]?: DsCheckboxAttributes[K] } & { [K in keyof DsCheckbox & keyof DsCheckboxAttributes as `prop:${K}`]?: DsCheckbox[K] } & OneOf<"label", DsCheckbox["label"], DsCheckboxAttributes["label"]>;
@@ -14947,6 +15050,7 @@ declare module "@stencil/core" {
             "ds-card-overview": LocalJSX.IntrinsicElements["ds-card-overview"] & JSXBase.HTMLAttributes<HTMLDsCardOverviewElement>;
             "ds-card-setting": LocalJSX.IntrinsicElements["ds-card-setting"] & JSXBase.HTMLAttributes<HTMLDsCardSettingElement>;
             "ds-card-settings-scope": LocalJSX.IntrinsicElements["ds-card-settings-scope"] & JSXBase.HTMLAttributes<HTMLDsCardSettingsScopeElement>;
+            "ds-carousel": LocalJSX.IntrinsicElements["ds-carousel"] & JSXBase.HTMLAttributes<HTMLDsCarouselElement>;
             "ds-chart": LocalJSX.IntrinsicElements["ds-chart"] & JSXBase.HTMLAttributes<HTMLDsChartElement>;
             /**
              * Base legend for `ds-chart-*` components. Webapp's Overview widgets each style

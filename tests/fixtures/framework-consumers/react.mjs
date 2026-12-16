@@ -1,12 +1,13 @@
 import '@ds-mo/tokens/css';
 import { createElement as h, createRef, StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { images } from './gallery.mjs';
+import { images, slides } from './gallery.mjs';
 import { documents, pdf } from './documents.mjs';
 import { createUploadOwner } from './upload.mjs';
 import {
   DsFileUpload,
   DsDocumentViewer,
+  DsCarousel,
   DsGallery,
   DsReorderableList,
   DsImagePanZoom,
@@ -83,6 +84,19 @@ function Consumer() {
         onDsDocumentSelect: event => setSelected(event.detail),
       }),
       h('button', { onClick: () => setViewing(true) }, 'Inspect delivery'),
+      h(
+        DsCarousel,
+        {
+          items: slides,
+          label: 'Checklist',
+          presentation: 'single',
+          onDsCarouselChange: event => {
+            state.currentSlide = event.detail.activeId;
+          },
+        },
+        h('input', { slot: 'dock', 'aria-label': 'Dock note' }),
+        h('input', { slot: 'seal', 'aria-label': 'Seal note' })
+      ),
       h(DsGallery, {
         items: images,
         open: viewing,

@@ -1,11 +1,12 @@
 import '@ds-mo/tokens/css';
 import { createApp, h, ref } from 'vue';
-import { images } from './gallery.mjs';
+import { images, slides } from './gallery.mjs';
 import { documents, pdf } from './documents.mjs';
 import { createUploadOwner } from './upload.mjs';
 import {
   DsFileUpload,
   DsDocumentViewer,
+  DsCarousel,
   DsGallery,
   DsReorderableList,
   DsImagePanZoom,
@@ -125,6 +126,21 @@ createApp({
               },
             },
             'Inspect delivery'
+          ),
+          h(
+            DsCarousel,
+            {
+              items: slides,
+              label: 'Checklist',
+              presentation: 'single',
+              onDsCarouselChange: event => {
+                state.currentSlide = event.detail.activeId;
+              },
+            },
+            () => [
+              h('input', { slot: 'dock', 'aria-label': 'Dock note' }),
+              h('input', { slot: 'seal', 'aria-label': 'Seal note' }),
+            ]
           ),
           h(DsGallery, {
             items: images,

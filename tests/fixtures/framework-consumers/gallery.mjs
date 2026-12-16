@@ -8,3 +8,5 @@ export const images = [
     actions: ['download'],
   },
 ];
+
+export const slides = images.map(({ id, title }) => ({ id, label: title }));

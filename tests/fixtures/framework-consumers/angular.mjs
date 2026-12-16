@@ -5,8 +5,9 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { createUploadOwner } from './upload.mjs';
 import { DsReorderableList } from '@ds-mo/ui/angular/ds-reorderable-list';
-import { images } from './gallery.mjs';
+import { images, slides } from './gallery.mjs';
 import { documents, pdf } from './documents.mjs';
+import { DsCarousel } from '@ds-mo/ui/angular/ds-carousel';
 import { DsGallery } from '@ds-mo/ui/angular/ds-gallery';
 import { DsDocumentViewer } from '@ds-mo/ui/angular/ds-document-viewer';
 import { DsFileUpload } from '@ds-mo/ui/angular/ds-file-upload';
@@ -23,6 +24,7 @@ class Consumer {
     { id: 'b', label: 'Deliver' },
   ]);
   images = images;
+  slides = slides;
   viewing = signal(false);
   image = signal('dock');
   documents = documents;
@@ -67,6 +69,7 @@ Component({
     ReactiveFormsModule,
     DsFileUpload,
     DsDocumentViewer,
+    DsCarousel,
     DsGallery,
     DsReorderableList,
     DsImagePanZoom,
@@ -100,6 +103,10 @@ Component({
     </ds-reorderable-list>
     <ds-document-viewer [files]="documents" [pdf]="pdf" [selectedId]="selected()" (dsDocumentSelect)="selected.set($event.detail)" />
     <button (click)="viewing.set(true)">Inspect delivery</button>
+    <ds-carousel [items]="slides" label="Checklist" presentation="single" (dsCarouselChange)="currentSlide = $event.detail.activeId">
+      <input slot="dock" aria-label="Dock note" />
+      <input slot="seal" aria-label="Seal note" />
+    </ds-carousel>
     <ds-gallery [items]="images" [open]="viewing()" [selectedId]="image()" (dsGallerySelect)="image.set($event.detail)" (dsGalleryClose)="viewing.set(false)" />
     </ds-shell-app>`,
 })(Consumer);
