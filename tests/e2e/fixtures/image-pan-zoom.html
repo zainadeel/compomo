@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Image inspection</title>
+    <link rel="stylesheet" href="/tokens/index.css">
+    <style>
+      body { min-height: 200vh; }
+      #viewer { width: min(100%, 480px); height: 360px; }
+    </style>
+    <script type="module">
+      import '/dist/components/ds-image-pan-zoom.js';
+      import '/dist/components/ds-modal.js';
+    </script>
+  </head>
+  <body>
+    <main>
+      <ds-image-pan-zoom id="viewer" src="/landscape.svg" alt="Loading bay"></ds-image-pan-zoom>
+      <ds-modal heading="Inspect label">
+        <ds-image-pan-zoom src="/portrait.svg" alt="Label"></ds-image-pan-zoom>
+      </ds-modal>
+    </main>
+  </body>
+</html>

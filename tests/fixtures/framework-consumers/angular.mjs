@@ -3,6 +3,7 @@ import '@angular/compiler';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { DsImagePanZoom } from '@ds-mo/ui/angular/ds-image-pan-zoom';
 import { DsInput } from '@ds-mo/ui/angular/ds-input';
 import { DsSelect } from '@ds-mo/ui/angular/ds-select';
 import { DsShellApp } from '@ds-mo/ui/angular/ds-shell-app';
@@ -10,6 +11,7 @@ import { DsSlider } from '@ds-mo/ui/angular/ds-slider';
 import { NumericValueAccessor, SelectValueAccessor, TextValueAccessor } from '@ds-mo/ui/angular';
 
 class Consumer {
+  zoom = 1;
   mounted = signal(true);
   options = signal([{ value: 'one', label: 'First option' }]);
   form = new FormGroup({
@@ -44,6 +46,7 @@ Component({
   imports: [
     DsShellApp,
     ReactiveFormsModule,
+    DsImagePanZoom,
     DsInput,
     DsSelect,
     DsSlider,
@@ -66,6 +69,7 @@ Component({
     </form>
     <ds-input id="external" name="external" form="owner" value="external value" />
     <button id="after">After</button>
+    <ds-image-pan-zoom src="/scan.svg" alt="Packing slip" (dsViewChange)="zoom = $event.detail.zoom" />
     </ds-shell-app>`,
 })(Consumer);
 await bootstrapApplication(Consumer);

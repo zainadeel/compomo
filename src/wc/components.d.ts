@@ -51,6 +51,7 @@ import { DrawerAfterCloseDetail, DrawerBodyInset, DrawerCloseDetail, DrawerSide,
 import { FilterMenuChangeDetail as FilterMenuChangeDetail1, FilterMenuFilter as FilterMenuFilter1, FilterMenuFooterLayout, FilterMenuMatchModeChangeDetail as FilterMenuMatchModeChangeDetail1, FilterMenuMatchModes as FilterMenuMatchModes1, FilterMenuSize, FilterMenuValues as FilterMenuValues1, FilterMenuWidth } from "./components/FilterMenu/FilterMenu";
 import { AnchoredAlign, AnchoredSide } from "./utils/anchored-position";
 import { IconColor as IconColor1, IconSize } from "./components/Icon/Icon";
+import { ImageView, ImageViewAction } from "./components/ImagePanZoom/image-view";
 import { InputSize, InputTextAlign, InputType, InputWidth } from "./components/Input/Input";
 import { InputDateSize, InputDateWidth } from "./components/InputDate/InputDate";
 import { InputTimeSize, InputTimeWidth } from "./components/InputTime/InputTime";
@@ -144,6 +145,7 @@ export { DrawerAfterCloseDetail, DrawerBodyInset, DrawerCloseDetail, DrawerSide,
 export { FilterMenuChangeDetail as FilterMenuChangeDetail1, FilterMenuFilter as FilterMenuFilter1, FilterMenuFooterLayout, FilterMenuMatchModeChangeDetail as FilterMenuMatchModeChangeDetail1, FilterMenuMatchModes as FilterMenuMatchModes1, FilterMenuSize, FilterMenuValues as FilterMenuValues1, FilterMenuWidth } from "./components/FilterMenu/FilterMenu";
 export { AnchoredAlign, AnchoredSide } from "./utils/anchored-position";
 export { IconColor as IconColor1, IconSize } from "./components/Icon/Icon";
+export { ImageView, ImageViewAction } from "./components/ImagePanZoom/image-view";
 export { InputSize, InputTextAlign, InputType, InputWidth } from "./components/Input/Input";
 export { InputDateSize, InputDateWidth } from "./components/InputDate/InputDate";
 export { InputTimeSize, InputTimeWidth } from "./components/InputTime/InputTime";
@@ -2309,6 +2311,29 @@ export namespace Components {
           * @default 'md'
          */
         "size": IconSize;
+    }
+    interface DsImagePanZoom {
+        /**
+          * Describe the content or evidence being inspected.
+         */
+        "alt": string;
+        /**
+          * Apply an available toolbar command. Unavailable actions leave the view unchanged.
+         */
+        "applyAction": (action: ImageViewAction) => Promise<ImageView>;
+        /**
+          * Read the latest state without waiting for another change.
+         */
+        "getView": () => Promise<ImageView>;
+        /**
+          * Supply an accessible external toolbar with equivalent actions when hiding the controls.
+          * @default false
+         */
+        "hideControls": boolean;
+        /**
+          * Relative, HTTP(S) or application-owned blob URL. Replacing it resets the view.
+         */
+        "src": string;
     }
     interface DsInlineBannerSettings {
         /**
@@ -5552,6 +5577,10 @@ export interface DsFilterMenuCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLDsFilterMenuElement;
 }
+export interface DsImagePanZoomCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLDsImagePanZoomElement;
+}
 export interface DsInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLDsInputElement;
@@ -6463,6 +6492,23 @@ declare global {
     var HTMLDsIconElement: {
         prototype: HTMLDsIconElement;
         new (): HTMLDsIconElement;
+    };
+    interface HTMLDsImagePanZoomElementEventMap {
+        "dsViewChange": ImageView;
+    }
+    interface HTMLDsImagePanZoomElement extends Components.DsImagePanZoom, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLDsImagePanZoomElementEventMap>(type: K, listener: (this: HTMLDsImagePanZoomElement, ev: DsImagePanZoomCustomEvent<HTMLDsImagePanZoomElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLDsImagePanZoomElementEventMap>(type: K, listener: (this: HTMLDsImagePanZoomElement, ev: DsImagePanZoomCustomEvent<HTMLDsImagePanZoomElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLDsImagePanZoomElement: {
+        prototype: HTMLDsImagePanZoomElement;
+        new (): HTMLDsImagePanZoomElement;
     };
     interface HTMLDsInlineBannerSettingsElement extends Components.DsInlineBannerSettings, HTMLStencilElement {
     }
@@ -7401,6 +7447,7 @@ declare global {
         "ds-field": HTMLDsFieldElement;
         "ds-filter-menu": HTMLDsFilterMenuElement;
         "ds-icon": HTMLDsIconElement;
+        "ds-image-pan-zoom": HTMLDsImagePanZoomElement;
         "ds-inline-banner-settings": HTMLDsInlineBannerSettingsElement;
         "ds-input": HTMLDsInputElement;
         "ds-input-date": HTMLDsInputDateElement;
@@ -9819,6 +9866,25 @@ declare namespace LocalJSX {
           * @default 'md'
          */
         "size"?: IconSize;
+    }
+    interface DsImagePanZoom {
+        /**
+          * Describe the content or evidence being inspected.
+         */
+        "alt": string;
+        /**
+          * Supply an accessible external toolbar with equivalent actions when hiding the controls.
+          * @default false
+         */
+        "hideControls"?: boolean;
+        /**
+          * Current load state, transform and available commands, including changes after resize.
+         */
+        "onDsViewChange"?: (event: DsImagePanZoomCustomEvent<ImageView>) => void;
+        /**
+          * Relative, HTTP(S) or application-owned blob URL. Replacing it resets the view.
+         */
+        "src": string;
     }
     interface DsInlineBannerSettings {
         /**
@@ -13602,6 +13668,11 @@ declare namespace LocalJSX {
         "color": IconColor;
         "label": string | undefined;
     }
+    interface DsImagePanZoomAttributes {
+        "src": string;
+        "alt": string;
+        "hideControls": boolean;
+    }
     interface DsInlineBannerSettingsAttributes {
         "description": string;
         "isLoading": boolean;
@@ -14376,6 +14447,7 @@ declare namespace LocalJSX {
         "ds-field": Omit<DsField, keyof DsFieldAttributes> & { [K in keyof DsField & keyof DsFieldAttributes]?: DsField[K] } & { [K in keyof DsField & keyof DsFieldAttributes as `attr:${K}`]?: DsFieldAttributes[K] } & { [K in keyof DsField & keyof DsFieldAttributes as `prop:${K}`]?: DsField[K] };
         "ds-filter-menu": Omit<DsFilterMenu, keyof DsFilterMenuAttributes> & { [K in keyof DsFilterMenu & keyof DsFilterMenuAttributes]?: DsFilterMenu[K] } & { [K in keyof DsFilterMenu & keyof DsFilterMenuAttributes as `attr:${K}`]?: DsFilterMenuAttributes[K] } & { [K in keyof DsFilterMenu & keyof DsFilterMenuAttributes as `prop:${K}`]?: DsFilterMenu[K] };
         "ds-icon": Omit<DsIcon, keyof DsIconAttributes> & { [K in keyof DsIcon & keyof DsIconAttributes]?: DsIcon[K] } & { [K in keyof DsIcon & keyof DsIconAttributes as `attr:${K}`]?: DsIconAttributes[K] } & { [K in keyof DsIcon & keyof DsIconAttributes as `prop:${K}`]?: DsIcon[K] };
+        "ds-image-pan-zoom": Omit<DsImagePanZoom, keyof DsImagePanZoomAttributes> & { [K in keyof DsImagePanZoom & keyof DsImagePanZoomAttributes]?: DsImagePanZoom[K] } & { [K in keyof DsImagePanZoom & keyof DsImagePanZoomAttributes as `attr:${K}`]?: DsImagePanZoomAttributes[K] } & { [K in keyof DsImagePanZoom & keyof DsImagePanZoomAttributes as `prop:${K}`]?: DsImagePanZoom[K] } & OneOf<"src", DsImagePanZoom["src"], DsImagePanZoomAttributes["src"]> & OneOf<"alt", DsImagePanZoom["alt"], DsImagePanZoomAttributes["alt"]>;
         "ds-inline-banner-settings": Omit<DsInlineBannerSettings, keyof DsInlineBannerSettingsAttributes> & { [K in keyof DsInlineBannerSettings & keyof DsInlineBannerSettingsAttributes]?: DsInlineBannerSettings[K] } & { [K in keyof DsInlineBannerSettings & keyof DsInlineBannerSettingsAttributes as `attr:${K}`]?: DsInlineBannerSettingsAttributes[K] } & { [K in keyof DsInlineBannerSettings & keyof DsInlineBannerSettingsAttributes as `prop:${K}`]?: DsInlineBannerSettings[K] } & OneOf<"description", DsInlineBannerSettings["description"], DsInlineBannerSettingsAttributes["description"]>;
         "ds-input": Omit<DsInput, keyof DsInputAttributes> & { [K in keyof DsInput & keyof DsInputAttributes]?: DsInput[K] } & { [K in keyof DsInput & keyof DsInputAttributes as `attr:${K}`]?: DsInputAttributes[K] } & { [K in keyof DsInput & keyof DsInputAttributes as `prop:${K}`]?: DsInput[K] };
         "ds-input-date": Omit<DsInputDate, keyof DsInputDateAttributes> & { [K in keyof DsInputDate & keyof DsInputDateAttributes]?: DsInputDate[K] } & { [K in keyof DsInputDate & keyof DsInputDateAttributes as `attr:${K}`]?: DsInputDateAttributes[K] } & { [K in keyof DsInputDate & keyof DsInputDateAttributes as `prop:${K}`]?: DsInputDate[K] };
@@ -14509,6 +14581,7 @@ declare module "@stencil/core" {
             "ds-field": LocalJSX.IntrinsicElements["ds-field"] & JSXBase.HTMLAttributes<HTMLDsFieldElement>;
             "ds-filter-menu": LocalJSX.IntrinsicElements["ds-filter-menu"] & JSXBase.HTMLAttributes<HTMLDsFilterMenuElement>;
             "ds-icon": LocalJSX.IntrinsicElements["ds-icon"] & JSXBase.HTMLAttributes<HTMLDsIconElement>;
+            "ds-image-pan-zoom": LocalJSX.IntrinsicElements["ds-image-pan-zoom"] & JSXBase.HTMLAttributes<HTMLDsImagePanZoomElement>;
             "ds-inline-banner-settings": LocalJSX.IntrinsicElements["ds-inline-banner-settings"] & JSXBase.HTMLAttributes<HTMLDsInlineBannerSettingsElement>;
             "ds-input": LocalJSX.IntrinsicElements["ds-input"] & JSXBase.HTMLAttributes<HTMLDsInputElement>;
             "ds-input-date": LocalJSX.IntrinsicElements["ds-input-date"] & JSXBase.HTMLAttributes<HTMLDsInputDateElement>;

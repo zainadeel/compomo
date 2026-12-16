@@ -1,0 +1,207 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image-pan-zoom",
+  "title": "ImagePanZoom",
+  "description": "Inspect one image with bounded pan, zoom and quarter-turn rotation.",
+  "type": "registry:ui",
+  "meta": {
+    "library": "@ds-mo/ui",
+    "distribution": "npm",
+    "storybook": "https://zainadeel.github.io/compomo/?path=/story/image-pan-zoom",
+    "source": "src/wc/components/ImagePanZoom/ImagePanZoom.tsx",
+    "intentStatus": "complete",
+    "intent": {
+      "audience": "general",
+      "status": "experimental",
+      "summary": "Inspect one image with bounded pan, zoom and quarter-turn rotation.",
+      "useWhen": [
+        "People need to read fine details in a photograph or scan without leaving the current task."
+      ],
+      "avoidWhen": [
+        "A static preview or file link is sufficient.",
+        "The task requires document rendering, edits, annotation or persistent rotation."
+      ],
+      "commonlyComposedWith": [
+        "component:ds-modal",
+        "component:ds-button-unfilled"
+      ],
+      "accessibility": [
+        "Supply a useful description of the image. Keep keyboard and single-click alternatives to dragging available, including when providing an external toolbar.",
+        "The viewer owns keyboard shortcuts while focused. A surrounding dialog owns dismissal and focus return."
+      ],
+      "states": [
+        "The application chooses the source, controls any collection and owns blob URL lifetimes. The viewer tracks loading, failure and temporary transforms. Changing the source starts a new inspection."
+      ],
+      "responsiveBehavior": [
+        "The host sets the available space. The viewport refits on resize, constrains movement to overflowing axes and keeps browser pinch zoom available."
+      ],
+      "styling": {
+        "rationale": "The host can size and position the viewer. The component owns image geometry and control layout.",
+        "protected": [],
+        "customProperties": []
+      }
+    },
+    "api": {
+      "props": {
+        "alt": {
+          "type": "string",
+          "resolvedType": "string",
+          "attribute": "alt",
+          "required": true,
+          "mutable": false,
+          "description": "Describe the content or evidence being inspected."
+        },
+        "hideControls": {
+          "type": "boolean",
+          "resolvedType": "boolean",
+          "attribute": "hide-controls",
+          "default": "false",
+          "required": false,
+          "mutable": false,
+          "description": "Supply an accessible external toolbar with equivalent actions when hiding the controls."
+        },
+        "src": {
+          "type": "string",
+          "resolvedType": "string",
+          "attribute": "src",
+          "required": true,
+          "mutable": false,
+          "description": "Relative, HTTP(S) or application-owned blob URL. Replacing it resets the view."
+        }
+      },
+      "events": [
+        {
+          "name": "dsViewChange",
+          "detail": "ImageView",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "description": "Current load state, transform and available commands, including changes after resize."
+        }
+      ],
+      "methods": [
+        {
+          "name": "applyAction",
+          "signature": "applyAction(action: ImageViewAction) => Promise<ImageView>",
+          "description": "Apply an available toolbar command. Unavailable actions leave the view unchanged."
+        },
+        {
+          "name": "getView",
+          "signature": "getView() => Promise<ImageView>",
+          "description": "Read the latest state without waiting for another change."
+        }
+      ],
+      "slots": []
+    },
+    "props": {
+      "alt": {
+        "type": "string",
+        "resolvedType": "string",
+        "attribute": "alt",
+        "required": true,
+        "mutable": false,
+        "description": "Describe the content or evidence being inspected."
+      },
+      "hideControls": {
+        "type": "boolean",
+        "resolvedType": "boolean",
+        "attribute": "hide-controls",
+        "default": "false",
+        "required": false,
+        "mutable": false,
+        "description": "Supply an accessible external toolbar with equivalent actions when hiding the controls."
+      },
+      "src": {
+        "type": "string",
+        "resolvedType": "string",
+        "attribute": "src",
+        "required": true,
+        "mutable": false,
+        "description": "Relative, HTTP(S) or application-owned blob URL. Replacing it resets the view."
+      }
+    },
+    "events": [
+      {
+        "name": "dsViewChange",
+        "detail": "ImageView",
+        "bubbles": true,
+        "cancelable": true,
+        "composed": true,
+        "description": "Current load state, transform and available commands, including changes after resize."
+      }
+    ],
+    "methods": [
+      {
+        "name": "applyAction",
+        "signature": "applyAction(action: ImageViewAction) => Promise<ImageView>",
+        "description": "Apply an available toolbar command. Unavailable actions leave the view unchanged."
+      },
+      {
+        "name": "getView",
+        "signature": "getView() => Promise<ImageView>",
+        "description": "Read the latest state without waiting for another change."
+      }
+    ],
+    "slots": [],
+    "exports": {
+      "customElement": "ds-image-pan-zoom",
+      "react": "DsImagePanZoom",
+      "vue": "DsImagePanZoom",
+      "angular": "DsImagePanZoom"
+    },
+    "consumption": {
+      "install": "npm install @ds-mo/ui @ds-mo/tokens @ds-mo/icons",
+      "cssSetup": "import '@ds-mo/tokens';\nimport '@ds-mo/tokens/reset';\nimport '@ds-mo/tokens/globals';",
+      "customElements": {
+        "import": "import '@ds-mo/ui/dist/components/ds-image-pan-zoom.js';",
+        "example": "<ds-image-pan-zoom></ds-image-pan-zoom>"
+      },
+      "react": {
+        "import": "import { DsImagePanZoom } from '@ds-mo/ui/react';",
+        "example": "<DsImagePanZoom />"
+      },
+      "vue": {
+        "import": "import { DsImagePanZoom } from '@ds-mo/ui/vue';",
+        "example": "<DsImagePanZoom />"
+      },
+      "angular": {
+        "import": "import { DsImagePanZoom } from '@ds-mo/ui/angular/ds-image-pan-zoom';",
+        "example": "<ds-image-pan-zoom></ds-image-pan-zoom>"
+      },
+      "peerDependencies": {
+        "required": [
+          "@ds-mo/tokens ^10.2.0",
+          "@ds-mo/icons ^8.7.0"
+        ],
+        "frameworks": "Custom Elements; React 18/19 wrappers; Vue 3 wrappers; Angular 19-22 standalone adapters."
+      }
+    }
+  },
+  "dependencies": [
+    "@ds-mo/ui",
+    "@ds-mo/tokens"
+  ],
+  "registryDependencies": [
+    "button-unfilled",
+    "loader",
+    "text",
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "src/wc/components/ImagePanZoom/ImagePanZoom.css",
+      "content": "@import '../../utils/focus-ring.css';\n@import '../../utils/forced-colors.css';\n@import '../../utils/visually-hidden.css';\n\n:host {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  height: calc(var(--dimension-size-800) * 6);\n  box-sizing: border-box;\n  color: var(--color-foreground-primary);\n}\n\n.image-view {\n  position: relative;\n  display: grid;\n  place-items: center;\n  flex: 1;\n  min-height: var(--dimension-size-800);\n  overflow: clip;\n  background-color: var(--color-background-secondary);\n  touch-action: auto;\n}\n\n.image-view img {\n  position: absolute;\n  left: 50%;\n  top: 50%;\n  max-width: none;\n  max-height: none;\n  pointer-events: none;\n  user-select: none;\n}\n\n.image-view.pan-x,\n.image-view.pan-y {\n  cursor: grab;\n  -webkit-user-select: none;\n  user-select: none;\n}\n\n/* Reserve only the overflowing axes for dragging. Keep browser pinch zoom. */\n.image-view.pan-x {\n  touch-action: pan-y pinch-zoom;\n}\n\n.image-view.pan-y {\n  touch-action: pan-x pinch-zoom;\n}\n\n.image-view.pan-x.pan-y {\n  touch-action: pinch-zoom;\n}\n\n.image-view.dragging {\n  cursor: grabbing;\n}\n\n.controls,\n.actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: center;\n  gap: var(--dimension-space-025);\n}\n\n.controls {\n  gap: var(--dimension-space-050) var(--dimension-space-200);\n  padding-block: var(--dimension-space-100);\n}\n\n.level {\n  min-width: var(--dimension-size-600);\n  text-align: center;\n  font-variant-numeric: tabular-nums;\n}\n\n@media (forced-colors: active) {\n  .image-view:not(:focus-visible) {\n    outline: var(--dimension-stroke-width-012) solid var(--ds-forced-color-content);\n  }\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/wc/components/ImagePanZoom/ImagePanZoom.tsx",
+      "content": "import {\n  Component,\n  Element,\n  Event,\n  EventEmitter,\n  h,\n  Host,\n  Method,\n  Prop,\n  State,\n  Watch,\n} from '@stencil/core';\nimport { resolveSafeUrl } from '../../utils';\nimport {\n  initialView,\n  layout,\n  updateView,\n  type ImageView,\n  type ImageViewAction,\n  type Size,\n} from './image-view';\n\nconst commands: Record<ImageViewAction, [string, string]> = {\n  'zoom-out': ['Zoom out', 'Minus'],\n  'zoom-in': ['Zoom in', 'Plus'],\n  rotate: ['Rotate counterclockwise', 'Rotate'],\n  reset: ['Reset view', 'FitToScreen'],\n  'pan-left': ['Pan left', 'ArrowLeft'],\n  'pan-right': ['Pan right', 'ArrowRight'],\n  'pan-up': ['Pan up', 'ArrowUp'],\n  'pan-down': ['Pan down', 'ArrowDown'],\n};\nconst keys: Record<string, ImageViewAction> = {\n  '+': 'zoom-in',\n  '=': 'zoom-in',\n  '-': 'zoom-out',\n  '0': 'reset',\n  r: 'rotate',\n  R: 'rotate',\n  ArrowLeft: 'pan-left',\n  ArrowRight: 'pan-right',\n  ArrowUp: 'pan-up',\n  ArrowDown: 'pan-down',\n};\n\n@Component({ tag: 'ds-image-pan-zoom', styleUrl: 'ImagePanZoom.css', scoped: true })\nexport class ImagePanZoom {\n  @Element() el!: HTMLElement;\n  /** Relative, HTTP(S) or application-owned blob URL. Replacing it resets the view. */\n  @Prop() src!: string;\n  /** Describe the content or evidence being inspected. */\n  @Prop() alt!: string;\n  /** Supply an accessible external toolbar with equivalent actions when hiding the controls. */\n  @Prop() hideControls = false;\n  /** Current load state, transform and available commands, including changes after resize. */\n  @Event() dsViewChange!: EventEmitter<ImageView>;\n\n  @State() private view = initialView('loading');\n  @State() private dragging = false;\n  private viewport?: HTMLDivElement;\n  private observer?: ResizeObserver;\n  private frame: Size = { width: 0, height: 0 };\n  private image: Size = { width: 1, height: 1 };\n  private source?: string;\n  private request = 0;\n  private reported?: ImageView;\n  private pointer?: { id: number; x: number; y: number };\n\n  componentWillLoad() {\n    this.load();\n  }\n\n  componentDidLoad() {\n    this.observe();\n  }\n\n  connectedCallback() {\n    if (!this.viewport) return;\n    if (this.view.status === 'loading') this.load();\n    this.observe();\n  }\n\n  disconnectedCallback() {\n    this.endPan();\n    this.observer?.disconnect();\n    this.observer = undefined;\n    // Ignore completions from this connection even if the same source is reinserted.\n    if (this.view.status === 'loading') this.request++;\n  }\n\n  @Watch('src')\n  load() {\n    this.endPan();\n    this.request++;\n    this.source = resolveSafeUrl(this.src, { protocols: ['https:', 'http:', 'blob:'] });\n    this.view = initialView(this.source ? 'loading' : 'error');\n  }\n\n  private observe() {\n    const viewport = this.viewport;\n    if (!viewport) return;\n    this.observer = new ResizeObserver(entries => {\n      if (!this.el.isConnected) return;\n      const { width, height } = entries[0].contentRect;\n      if (width === this.frame.width && height === this.frame.height) return;\n      this.endPan();\n      this.frame = { width, height };\n      this.view = updateView(this.image, this.frame, this.view);\n    });\n    this.observer.observe(viewport);\n  }\n\n  private finish(request: number, image?: HTMLImageElement) {\n    if (request !== this.request || !this.el.isConnected || this.view.status !== 'loading') return;\n    if (!image?.naturalWidth || !image.naturalHeight) {\n      this.view = initialView('error');\n      return;\n    }\n    this.image = { width: image.naturalWidth, height: image.naturalHeight };\n    this.view = updateView(this.image, this.frame, initialView('ready'));\n  }\n\n  private snapshot(): ImageView {\n    return { ...this.view, actions: [...this.view.actions] };\n  }\n\n  componentDidRender() {\n    if (this.el.isConnected && this.reported !== this.view) {\n      this.reported = this.view;\n      this.dsViewChange.emit(this.snapshot());\n    }\n  }\n\n  /** Read the latest state without waiting for another change. */\n  @Method()\n  async getView(): Promise<ImageView> {\n    return this.snapshot();\n  }\n\n  /** Apply an available toolbar command. Unavailable actions leave the view unchanged. */\n  @Method()\n  async applyAction(action: ImageViewAction): Promise<ImageView> {\n    this.run(action);\n    return this.snapshot();\n  }\n\n  private run(action: ImageViewAction) {\n    if (!this.el.isConnected || !this.view.actions.includes(action)) return;\n    this.endPan();\n    this.view = updateView(this.image, this.frame, this.view, action);\n  }\n\n  private keyDown = (event: KeyboardEvent) => {\n    if (\n      event.ctrlKey ||\n      event.altKey ||\n      event.metaKey ||\n      event.isComposing ||\n      event.defaultPrevented\n    )\n      return;\n    const action = keys[event.key];\n    if (!this.view.actions.includes(action)) return;\n    event.preventDefault();\n    this.run(action);\n  };\n\n  private startPan = (event: PointerEvent) => {\n    if (\n      !event.isPrimary ||\n      event.button !== 0 ||\n      this.pointer ||\n      !this.view.actions.some(a => a.startsWith('pan-'))\n    )\n      return;\n    if (!this.el.isConnected) return;\n    const target = event.currentTarget as HTMLElement;\n    target.setPointerCapture(event.pointerId);\n    this.pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };\n    this.dragging = true;\n  };\n\n  private move = (event: PointerEvent) => {\n    const p = this.pointer;\n    if (!p || event.pointerId !== p.id) return;\n    const dx = event.clientX - p.x;\n    const dy = event.clientY - p.y;\n    p.x = event.clientX;\n    p.y = event.clientY;\n    this.view = updateView(this.image, this.frame, this.view, { dx, dy });\n  };\n\n  private endPan = (event?: PointerEvent) => {\n    const p = this.pointer;\n    if (!p || (event && p.id !== event.pointerId)) return;\n    this.pointer = undefined;\n    this.dragging = false;\n    if (this.viewport?.hasPointerCapture(p.id)) this.viewport.releasePointerCapture(p.id);\n  };\n\n  private control(action: ImageViewAction) {\n    const [label, icon] = commands[action];\n    return (\n      <ds-tooltip label={label} size=\"sm\" describedBy={false}>\n        <ds-button-unfilled\n          variant=\"icon\"\n          size=\"md\"\n          icon={icon}\n          aria-label={label}\n          hasBorder={false}\n          isInactive={!this.view.actions.includes(action)}\n          onDsClick={event => {\n            event.stopPropagation();\n            this.run(action);\n            if (!this.view.actions.includes(action)) this.viewport?.focus({ preventScroll: true });\n          }}\n        />\n      </ds-tooltip>\n    );\n  }\n\n  render() {\n    const { status, zoom, rotation, x, y } = this.view;\n    const { width, height, maxX, maxY } = layout(this.image, this.frame, this.view);\n    const ready = status === 'ready';\n    const request = this.request;\n    return (\n      <Host data-status={status}>\n        <div\n          class={{\n            'image-view': true,\n            'ds-focus-ring': true,\n            'pan-x': ready && maxX > 0,\n            'pan-y': ready && maxY > 0,\n            dragging: this.dragging,\n          }}\n          ref={el => {\n            this.viewport = el;\n          }}\n          role=\"region\"\n          aria-label=\"Image viewer\"\n          aria-busy={status === 'loading' ? 'true' : 'false'}\n          tabIndex={0}\n          aria-description=\"Use plus and minus to zoom, arrow keys to pan, R to rotate and 0 to reset.\"\n          aria-keyshortcuts=\"ArrowLeft ArrowRight ArrowUp ArrowDown Plus - 0 R\"\n          onKeyDown={this.keyDown}\n          onPointerDown={this.startPan}\n          onPointerMove={this.move}\n          onPointerUp={this.endPan}\n          onPointerCancel={this.endPan}\n          onLostPointerCapture={this.endPan}\n        >\n          {this.source && status !== 'error' ? (\n            <img\n              key={request}\n              src={this.source}\n              alt={this.alt}\n              draggable={false}\n              hidden={!ready}\n              onLoad={e => this.finish(request, e.currentTarget as HTMLImageElement)}\n              onError={() => this.finish(request)}\n              style={{\n                width: width + 'px',\n                height: height + 'px',\n                transform: `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${rotation}deg)`,\n              }}\n            />\n          ) : null}\n          {status === 'loading' && <ds-loader />}\n          {status === 'error' && (\n            <ds-text variant=\"text-body-medium\">Image unavailable. {this.alt}</ds-text>\n          )}\n        </div>\n        <span class=\"ds-visually-hidden\" role=\"status\">\n          {ready\n            ? `Zoom ${Math.round(zoom * 100)}%, rotation ${(360 - rotation) % 360} degrees counterclockwise`\n            : status === 'loading'\n              ? 'Loading image'\n              : 'Image unavailable'}\n        </span>\n        {!this.hideControls && (\n          <div class=\"controls\" role=\"group\" aria-label=\"Image controls\">\n            <div class=\"actions\">\n              {this.control('zoom-out')}\n              <ds-text as=\"span\" class=\"level\" variant=\"text-body-small\" emphasis>\n                {ready ? Math.round(zoom * 100) + '%' : '—'}\n              </ds-text>\n              {this.control('zoom-in')}\n              {this.control('rotate')}\n              {this.control('reset')}\n            </div>\n            <div class=\"actions\">\n              {this.control('pan-left')}\n              {this.control('pan-up')}\n              {this.control('pan-down')}\n              {this.control('pan-right')}\n            </div>\n          </div>\n        )}\n      </Host>\n    );\n  }\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/wc/components/ImagePanZoom/image-view.ts",
+      "content": "export type ImageViewAction =\n  | 'zoom-in'\n  | 'zoom-out'\n  | 'rotate'\n  | 'reset'\n  | 'pan-left'\n  | 'pan-right'\n  | 'pan-up'\n  | 'pan-down';\n\nexport interface ImageView {\n  status: 'loading' | 'ready' | 'error';\n  /** Multiple of the fitted size, not the natural image size. */\n  zoom: number;\n  /** Clockwise degrees. */\n  rotation: number;\n  /** Image center relative to viewport center in CSS pixels. */\n  x: number;\n  y: number;\n  /** Available commands for a consumer-provided toolbar. */\n  actions: ImageViewAction[];\n}\n\nexport interface Size {\n  width: number;\n  height: number;\n}\n\nconst levels = [1, 1.5, 2, 3, 4, 6, 8];\n\nexport function initialView(status: ImageView['status']): ImageView {\n  return { status, zoom: 1, rotation: 0, x: 0, y: 0, actions: [] };\n}\n\nexport function layout(image: Size, frame: Size, view: ImageView) {\n  const sideways = view.rotation % 180 !== 0;\n  const width = sideways ? image.height : image.width;\n  const height = sideways ? image.width : image.height;\n  // Resolve the fitted box first. Scaling the ratio before the dimensions can\n  // leave a fractional pan step at an otherwise exact viewport edge.\n  const w = Math.min(frame.width, (frame.height * width) / height) * view.zoom;\n  const h = Math.min(frame.height, (frame.width * height) / width) * view.zoom;\n  return {\n    width: sideways ? h : w,\n    height: sideways ? w : h,\n    maxX: Math.max(0, (w - frame.width) / 2),\n    maxY: Math.max(0, (h - frame.height) / 2),\n  };\n}\n\nexport function updateView(\n  image: Size,\n  frame: Size,\n  current: ImageView,\n  action?: ImageViewAction | { dx: number; dy: number }\n): ImageView {\n  if (current.status !== 'ready') return current;\n  if (!frame.width || !frame.height) return { ...current, actions: [] };\n  let { zoom, rotation, x, y } = current;\n  const level = levels.indexOf(zoom);\n  switch (action) {\n    case 'reset':\n      zoom = 1;\n      rotation = 0;\n      x = 0;\n      y = 0;\n      break;\n    case 'rotate':\n      rotation = (rotation + 270) % 360;\n      x = 0;\n      y = 0;\n      break;\n    case 'zoom-in':\n      zoom = levels[level + 1] ?? zoom;\n      break;\n    case 'zoom-out':\n      zoom = levels[level - 1] ?? zoom;\n      break;\n    // Pan directions describe which part of the image to reveal.\n    case 'pan-right':\n      x -= frame.width / 4;\n      break;\n    case 'pan-left':\n      x += frame.width / 4;\n      break;\n    case 'pan-down':\n      y -= frame.height / 4;\n      break;\n    case 'pan-up':\n      y += frame.height / 4;\n      break;\n    default:\n      if (action && typeof action === 'object') {\n        x += action.dx;\n        y += action.dy;\n      }\n  }\n\n  const next: ImageView = { status: 'ready', zoom, rotation, x, y, actions: ['rotate'] };\n  const { maxX, maxY } = layout(image, frame, next);\n  // Zoom around the current center. Keep a letterboxed axis centered.\n  const ratio = zoom / current.zoom;\n  next.x = Math.max(-maxX, Math.min(maxX, x * ratio));\n  next.y = Math.max(-maxY, Math.min(maxY, y * ratio));\n  if (zoom < levels[levels.length - 1]) next.actions.push('zoom-in');\n  if (zoom > 1) next.actions.push('zoom-out');\n  if (zoom > 1 || rotation) next.actions.push('reset');\n  if (next.x < maxX) next.actions.push('pan-left');\n  if (next.x > -maxX) next.actions.push('pan-right');\n  if (next.y < maxY) next.actions.push('pan-up');\n  if (next.y > -maxY) next.actions.push('pan-down');\n  return next;\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

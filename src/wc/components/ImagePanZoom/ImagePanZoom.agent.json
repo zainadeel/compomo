@@ -1,0 +1,34 @@
+{
+  "$schema": "../../../../agent/schemas/component-agent.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "component:ds-image-pan-zoom",
+  "kind": "component",
+  "package": "@ds-mo/ui",
+  "tag": "ds-image-pan-zoom",
+  "audience": "general",
+  "status": "experimental",
+  "summary": "Inspect one image with bounded pan, zoom and quarter-turn rotation.",
+  "useWhen": [
+    "People need to read fine details in a photograph or scan without leaving the current task."
+  ],
+  "avoidWhen": [
+    "A static preview or file link is sufficient.",
+    "The task requires document rendering, edits, annotation or persistent rotation."
+  ],
+  "commonlyComposedWith": ["component:ds-modal", "component:ds-button-unfilled"],
+  "accessibility": [
+    "Supply a useful description of the image. Keep keyboard and single-click alternatives to dragging available, including when providing an external toolbar.",
+    "The viewer owns keyboard shortcuts while focused. A surrounding dialog owns dismissal and focus return."
+  ],
+  "states": [
+    "The application chooses the source, controls any collection and owns blob URL lifetimes. The viewer tracks loading, failure and temporary transforms. Changing the source starts a new inspection."
+  ],
+  "responsiveBehavior": [
+    "The host sets the available space. The viewport refits on resize, constrains movement to overflowing axes and keeps browser pinch zoom available."
+  ],
+  "styling": {
+    "rationale": "The host can size and position the viewer. The component owns image geometry and control layout.",
+    "protected": [],
+    "customProperties": []
+  }
+}
