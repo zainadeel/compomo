@@ -1,0 +1,90 @@
+@import '../../utils/radius.css';
+@import '../../utils/focus-ring.css';
+@import '../../utils/interaction-fill.css';
+@import '../../utils/forced-colors.css';
+
+:host {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  max-width: calc(var(--dimension-size-800) * 4);
+}
+
+.picker,
+.months {
+  display: grid;
+  gap: var(--dimension-space-050);
+}
+.picker {
+  padding: var(--dimension-space-100);
+}
+.heading,
+.row {
+  display: grid;
+  align-items: center;
+  text-align: center;
+  gap: var(--dimension-space-050);
+}
+.heading {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.month {
+  appearance: none;
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: var(--dimension-size-500);
+  overflow-wrap: anywhere;
+  border: 0;
+  border-radius: var(--ds-radius-control);
+  padding: 0;
+  background: transparent;
+  cursor: default;
+}
+/* The ring sits outside the tile on the picker surface, even on bold endpoints. */
+.month.ds-focus-ring {
+  --ds-focus-ring-color: var(--ds-forced-color-selected, var(--color-background-bold-brand));
+}
+.month:disabled {
+  cursor: not-allowed;
+}
+.month.inside {
+  background: var(--color-background-faint-brand);
+}
+.month.preview {
+  background: var(--ds-interaction-hover);
+}
+.month.edge {
+  background: var(--color-background-bold-brand);
+}
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dimension-space-100);
+  padding-top: var(--dimension-space-100);
+  margin-top: var(--dimension-space-050);
+  border-top: var(--dimension-stroke-width-012) solid var(--color-border-tertiary);
+}
+
+@media (forced-colors: active) {
+  .months[aria-invalid='true'] {
+    outline: var(--dimension-stroke-width-012) dashed var(--ds-forced-color-content);
+  }
+  .month.edge::before,
+  .month.inside::before {
+    outline: var(--dimension-stroke-width-012) solid var(--ds-forced-color-selected);
+    outline-offset: calc(-1 * var(--dimension-stroke-width-012));
+  }
+  .month.edge {
+    text-decoration: underline;
+  }
+  .month.preview::before {
+    outline: var(--dimension-stroke-width-012) dashed var(--ds-forced-color-control-boundary);
+  }
+}

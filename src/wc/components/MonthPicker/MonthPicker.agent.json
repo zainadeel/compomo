@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../../agent/schemas/component-agent.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "component:ds-month-picker",
+  "kind": "component",
+  "package": "@ds-mo/ui",
+  "tag": "ds-month-picker",
+  "audience": "general",
+  "status": "experimental",
+  "summary": "Choose a reporting month or an inclusive range of months.",
+  "useWhen": [
+    "A billing or reporting period is defined by Gregorian months and needs no day or time."
+  ],
+  "avoidWhen": [
+    "A calendar day, a relative date preset or a fiscal quarter is the unit of selection."
+  ],
+  "alternatives": [
+    {
+      "when": "People need a specific day or day range.",
+      "component": "component:ds-calendar",
+      "reason": "Calendar provides day-level selection."
+    },
+    {
+      "when": "The form accepts a typed calendar date.",
+      "component": "component:ds-input-date",
+      "reason": "InputDate owns typed entry and an anchored day picker."
+    }
+  ],
+  "commonlyComposedWith": [
+    "component:ds-field",
+    "component:ds-button-unfilled",
+    "component:ds-popover"
+  ],
+  "accessibility": [
+    "Name the grid with Field or an accessible label. Arrow keys move across months and rows. Home and End stay in the row, and Page Up and Page Down change years.",
+    "For anchored selection, let Popover own dismissal and initial focus. Restore focus to the trigger on completion."
+  ],
+  "states": [
+    "The first month of a range is an incomplete draft. Hover and focus preview the span. Both endpoints are inclusive and can be chosen in either order.",
+    "The application owns bounds and locale. Native form submission requires a complete valid selection when a value is present."
+  ],
+  "responsiveBehavior": [
+    "The grid wraps long month labels and fits narrow containers. Use a bounded Popover for anchored selection."
+  ],
+  "styling": {
+    "rationale": "Year navigation uses the same buttons as Calendar. Month cells distinguish endpoints, the included span and keyboard focus.",
+    "protected": [],
+    "customProperties": []
+  }
+}

@@ -73,6 +73,7 @@ import { MobileHeaderHeadingLevel, MobileHeaderSectionsPresentation, MobileHeade
 import { TabGroupItem, TabItem } from "./components/TabGroup/tab-item-utils";
 import { TabGroupSize, TabGroupWidth } from "./components/TabGroup/TabGroup";
 import { ModalCloseDetail as ModalCloseDetail1, ModalWidth } from "./components/Modal/Modal";
+import { MonthSelectionMode } from "./components/MonthPicker/month-model";
 import { PaginationChangeDetail, PaginationPageSizeMode } from "./components/Pagination/pagination-types";
 import { ChromeTransitionDetail } from "./shell/chrome-transition";
 import { PanelSubNavItem } from "./components/PanelSubNav/panel-sub-nav-types";
@@ -173,6 +174,7 @@ export { MobileHeaderHeadingLevel, MobileHeaderSectionsPresentation, MobileHeade
 export { TabGroupItem, TabItem } from "./components/TabGroup/tab-item-utils";
 export { TabGroupSize, TabGroupWidth } from "./components/TabGroup/TabGroup";
 export { ModalCloseDetail as ModalCloseDetail1, ModalWidth } from "./components/Modal/Modal";
+export { MonthSelectionMode } from "./components/MonthPicker/month-model";
 export { PaginationChangeDetail, PaginationPageSizeMode } from "./components/Pagination/pagination-types";
 export { ChromeTransitionDetail } from "./shell/chrome-transition";
 export { PanelSubNavItem } from "./components/PanelSubNav/panel-sub-nav-types";
@@ -3362,6 +3364,71 @@ export namespace Components {
          */
         "open": boolean;
     }
+    interface DsMonthPicker {
+        "ariaDescribedby"?: string;
+        /**
+          * @default null
+         */
+        "ariaLabel": string | null;
+        "ariaLabelledby"?: string;
+        /**
+          * Mark the current grid stop for initial focus in an owning Popover.
+          * @default false
+         */
+        "autoFocus": boolean;
+        /**
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * @default false
+         */
+        "error": boolean;
+        "form"?: string;
+        /**
+          * @default false
+         */
+        "isInactive": boolean;
+        /**
+          * BCP 47 locale for Gregorian month labels.
+          * @default 'en-US'
+         */
+        "locale": string;
+        /**
+          * Latest enabled month, inclusive (YYYY-MM).
+         */
+        "max"?: string;
+        /**
+          * Earliest enabled month, inclusive (YYYY-MM).
+         */
+        "min"?: string;
+        "name"?: string;
+        /**
+          * @default false
+         */
+        "readOnly": boolean;
+        /**
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * @default 'This field is required.'
+         */
+        "requiredMessage": string;
+        /**
+          * @default 'single'
+         */
+        "selectionMode": MonthSelectionMode;
+        /**
+          * Focus the current enabled grid month.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Single YYYY-MM or inclusive range:YYYY-MM/YYYY-MM. A trailing slash marks a pending end. Empty clears the selection.
+          * @default ''
+         */
+        "value": string;
+    }
     interface DsNavigationTabGroup {
         /**
           * @default null
@@ -5822,6 +5889,10 @@ export interface DsModalCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLDsModalElement;
 }
+export interface DsMonthPickerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLDsMonthPickerElement;
+}
 export interface DsNavigationTabGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLDsNavigationTabGroupElement;
@@ -7071,6 +7142,23 @@ declare global {
         prototype: HTMLDsModalElement;
         new (): HTMLDsModalElement;
     };
+    interface HTMLDsMonthPickerElementEventMap {
+        "dsChange": string;
+    }
+    interface HTMLDsMonthPickerElement extends Components.DsMonthPicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLDsMonthPickerElementEventMap>(type: K, listener: (this: HTMLDsMonthPickerElement, ev: DsMonthPickerCustomEvent<HTMLDsMonthPickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLDsMonthPickerElementEventMap>(type: K, listener: (this: HTMLDsMonthPickerElement, ev: DsMonthPickerCustomEvent<HTMLDsMonthPickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLDsMonthPickerElement: {
+        prototype: HTMLDsMonthPickerElement;
+        new (): HTMLDsMonthPickerElement;
+    };
     interface HTMLDsNavigationTabGroupElementEventMap {
         "dsChange": string;
     }
@@ -7748,6 +7836,7 @@ declare global {
         "ds-mobile-section-switcher": HTMLDsMobileSectionSwitcherElement;
         "ds-mobile-sheet-nav": HTMLDsMobileSheetNavElement;
         "ds-modal": HTMLDsModalElement;
+        "ds-month-picker": HTMLDsMonthPickerElement;
         "ds-navigation-tab-group": HTMLDsNavigationTabGroupElement;
         "ds-pagination": HTMLDsPaginationElement;
         "ds-panel-nav": HTMLDsPanelNavElement;
@@ -11269,6 +11358,71 @@ declare namespace LocalJSX {
          */
         "open"?: boolean;
     }
+    interface DsMonthPicker {
+        "ariaDescribedby"?: string;
+        /**
+          * @default null
+         */
+        "ariaLabel"?: string | null;
+        "ariaLabelledby"?: string;
+        /**
+          * Mark the current grid stop for initial focus in an owning Popover.
+          * @default false
+         */
+        "autoFocus"?: boolean;
+        /**
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * @default false
+         */
+        "error"?: boolean;
+        "form"?: string;
+        /**
+          * @default false
+         */
+        "isInactive"?: boolean;
+        /**
+          * BCP 47 locale for Gregorian month labels.
+          * @default 'en-US'
+         */
+        "locale"?: string;
+        /**
+          * Latest enabled month, inclusive (YYYY-MM).
+         */
+        "max"?: string;
+        /**
+          * Earliest enabled month, inclusive (YYYY-MM).
+         */
+        "min"?: string;
+        "name"?: string;
+        /**
+          * Updated string, including an incomplete range after its first activation.
+         */
+        "onDsChange"?: (event: DsMonthPickerCustomEvent<string>) => void;
+        /**
+          * @default false
+         */
+        "readOnly"?: boolean;
+        /**
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * @default 'This field is required.'
+         */
+        "requiredMessage"?: string;
+        /**
+          * @default 'single'
+         */
+        "selectionMode"?: MonthSelectionMode;
+        /**
+          * Single YYYY-MM or inclusive range:YYYY-MM/YYYY-MM. A trailing slash marks a pending end. Empty clears the selection.
+          * @default ''
+         */
+        "value"?: string;
+    }
     interface DsNavigationTabGroup {
         /**
           * @default null
@@ -14414,6 +14568,25 @@ declare namespace LocalJSX {
         "fullscreen": boolean;
         "ariaDescribedby": string | undefined;
     }
+    interface DsMonthPickerAttributes {
+        "value": string;
+        "selectionMode": MonthSelectionMode;
+        "locale": string;
+        "min": string;
+        "max": string;
+        "name": string;
+        "form": string;
+        "disabled": boolean;
+        "readOnly": boolean;
+        "required": boolean;
+        "requiredMessage": string;
+        "isInactive": boolean;
+        "autoFocus": boolean;
+        "ariaLabel": string | null;
+        "ariaLabelledby": string;
+        "ariaDescribedby": string;
+        "error": boolean;
+    }
     interface DsNavigationTabGroupAttributes {
         "value": string;
         "size": TabGroupSize;
@@ -14979,6 +15152,7 @@ declare namespace LocalJSX {
         "ds-mobile-section-switcher": Omit<DsMobileSectionSwitcher, keyof DsMobileSectionSwitcherAttributes> & { [K in keyof DsMobileSectionSwitcher & keyof DsMobileSectionSwitcherAttributes]?: DsMobileSectionSwitcher[K] } & { [K in keyof DsMobileSectionSwitcher & keyof DsMobileSectionSwitcherAttributes as `attr:${K}`]?: DsMobileSectionSwitcherAttributes[K] } & { [K in keyof DsMobileSectionSwitcher & keyof DsMobileSectionSwitcherAttributes as `prop:${K}`]?: DsMobileSectionSwitcher[K] };
         "ds-mobile-sheet-nav": Omit<DsMobileSheetNav, keyof DsMobileSheetNavAttributes> & { [K in keyof DsMobileSheetNav & keyof DsMobileSheetNavAttributes]?: DsMobileSheetNav[K] } & { [K in keyof DsMobileSheetNav & keyof DsMobileSheetNavAttributes as `attr:${K}`]?: DsMobileSheetNavAttributes[K] } & { [K in keyof DsMobileSheetNav & keyof DsMobileSheetNavAttributes as `prop:${K}`]?: DsMobileSheetNav[K] };
         "ds-modal": Omit<DsModal, keyof DsModalAttributes> & { [K in keyof DsModal & keyof DsModalAttributes]?: DsModal[K] } & { [K in keyof DsModal & keyof DsModalAttributes as `attr:${K}`]?: DsModalAttributes[K] } & { [K in keyof DsModal & keyof DsModalAttributes as `prop:${K}`]?: DsModal[K] } & OneOf<"heading", DsModal["heading"], DsModalAttributes["heading"]>;
+        "ds-month-picker": Omit<DsMonthPicker, keyof DsMonthPickerAttributes> & { [K in keyof DsMonthPicker & keyof DsMonthPickerAttributes]?: DsMonthPicker[K] } & { [K in keyof DsMonthPicker & keyof DsMonthPickerAttributes as `attr:${K}`]?: DsMonthPickerAttributes[K] } & { [K in keyof DsMonthPicker & keyof DsMonthPickerAttributes as `prop:${K}`]?: DsMonthPicker[K] };
         "ds-navigation-tab-group": Omit<DsNavigationTabGroup, keyof DsNavigationTabGroupAttributes> & { [K in keyof DsNavigationTabGroup & keyof DsNavigationTabGroupAttributes]?: DsNavigationTabGroup[K] } & { [K in keyof DsNavigationTabGroup & keyof DsNavigationTabGroupAttributes as `attr:${K}`]?: DsNavigationTabGroupAttributes[K] } & { [K in keyof DsNavigationTabGroup & keyof DsNavigationTabGroupAttributes as `prop:${K}`]?: DsNavigationTabGroup[K] };
         "ds-pagination": Omit<DsPagination, keyof DsPaginationAttributes> & { [K in keyof DsPagination & keyof DsPaginationAttributes]?: DsPagination[K] } & { [K in keyof DsPagination & keyof DsPaginationAttributes as `attr:${K}`]?: DsPaginationAttributes[K] } & { [K in keyof DsPagination & keyof DsPaginationAttributes as `prop:${K}`]?: DsPagination[K] };
         "ds-panel-nav": Omit<DsPanelNav, keyof DsPanelNavAttributes> & { [K in keyof DsPanelNav & keyof DsPanelNavAttributes]?: DsPanelNav[K] } & { [K in keyof DsPanelNav & keyof DsPanelNavAttributes as `attr:${K}`]?: DsPanelNavAttributes[K] } & { [K in keyof DsPanelNav & keyof DsPanelNavAttributes as `prop:${K}`]?: DsPanelNav[K] };
@@ -15118,6 +15292,7 @@ declare module "@stencil/core" {
             "ds-mobile-section-switcher": LocalJSX.IntrinsicElements["ds-mobile-section-switcher"] & JSXBase.HTMLAttributes<HTMLDsMobileSectionSwitcherElement>;
             "ds-mobile-sheet-nav": LocalJSX.IntrinsicElements["ds-mobile-sheet-nav"] & JSXBase.HTMLAttributes<HTMLDsMobileSheetNavElement>;
             "ds-modal": LocalJSX.IntrinsicElements["ds-modal"] & JSXBase.HTMLAttributes<HTMLDsModalElement>;
+            "ds-month-picker": LocalJSX.IntrinsicElements["ds-month-picker"] & JSXBase.HTMLAttributes<HTMLDsMonthPickerElement>;
             "ds-navigation-tab-group": LocalJSX.IntrinsicElements["ds-navigation-tab-group"] & JSXBase.HTMLAttributes<HTMLDsNavigationTabGroupElement>;
             "ds-pagination": LocalJSX.IntrinsicElements["ds-pagination"] & JSXBase.HTMLAttributes<HTMLDsPaginationElement>;
             "ds-panel-nav": LocalJSX.IntrinsicElements["ds-panel-nav"] & JSXBase.HTMLAttributes<HTMLDsPanelNavElement>;

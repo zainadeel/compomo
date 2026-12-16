@@ -20,6 +20,7 @@ for (const tag of [
   'input',
   'textarea',
   'input-date',
+  'month-picker',
   'input-time',
   'checkbox',
   'switch',

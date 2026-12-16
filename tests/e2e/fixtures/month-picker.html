@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reporting period</title>
+    <link rel="stylesheet" href="/tokens/index.css" />
+  </head>
+  <body>
+    <main>
+      <form>
+        <ds-field label="Billing period">
+          <ds-month-picker
+            name="billing"
+            value="2026-11"
+            min="2025-11"
+            max="2027-03"
+          ></ds-month-picker>
+        </ds-field>
+        <button type="reset">Reset</button>
+      </form>
+      <ds-button-unfilled label="Report month" haspopup="dialog"></ds-button-unfilled>
+      <ds-popover popover-label="Choose report month" popover-width="xs">
+        <ds-month-picker value="2026-05" auto-focus></ds-month-picker>
+      </ds-popover>
+      <button type="button">After</button>
+    </main>
+    <script type="module">
+      import '/dist/components/ds-month-picker.js';
+      import '/dist/components/ds-button-unfilled.js';
+      import '/dist/components/ds-popover.js';
+      import '/dist/components/ds-field.js';
+      const trigger = document.querySelector('main > ds-button-unfilled');
+      const popup = document.querySelector('ds-popover');
+      trigger.addEventListener('dsClick', () => {
+        popup.anchor = trigger;
+        popup.open = !popup.open;
+        trigger.expanded = popup.open;
+      });
+      popup.addEventListener('dsClose', () => {
+        trigger.expanded = false;
+      });
+      popup.addEventListener('dsChange', e => {
+        trigger.label = e.detail || 'Report month';
+        popup.open = false;
+        trigger.expanded = false;
+        trigger.setFocus();
+      });
+      const picker = document.querySelector('form ds-month-picker');
+      picker.addEventListener('dsChange', event => {
+        picker.dataset.change = event.detail;
+      });
+    </script>
+  </body>
+</html>
