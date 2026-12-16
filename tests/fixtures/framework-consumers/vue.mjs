@@ -3,6 +3,7 @@ import { createApp, h, ref } from 'vue';
 import { createUploadOwner } from './upload.mjs';
 import {
   DsFileUpload,
+  DsReorderableList,
   DsImagePanZoom,
   DsInput,
   DsSwitch,
@@ -15,6 +16,10 @@ const value = ref('initial');
 const checked = ref(false);
 const mounted = ref(true);
 const open = ref(false);
+const stops = ref([
+  { id: 'a', label: 'Pickup' },
+  { id: 'b', label: 'Deliver' },
+]);
 const files = ref([]);
 const upload = createUploadOwner(items => {
   files.value = items;
@@ -84,6 +89,19 @@ createApp({
             onDsFileSelect: upload.select,
             onDsFileAction: upload.action,
           }),
+          h(
+            DsReorderableList,
+            {
+              items: stops.value,
+              onDsListReorder: event => {
+                stops.value = event.detail.items;
+              },
+            },
+            () => [
+              h('input', { slot: 'a', 'aria-label': 'Stop note' }),
+              h('span', { slot: 'b' }, 'Deliver'),
+            ]
+          ),
           h('output', { id: 'value' }, value.value),
           h('output', { id: 'checked' }, String(checked.value)),
         ])

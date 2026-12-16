@@ -89,6 +89,7 @@ export async function verifyFrameworkConsumers(consumerDir) {
             await viewer.getByRole('button', { name: 'Zoom in' }).click();
             await expect.poll(() => page.evaluate(() => window.consumer.zoom)).toBe(1.5);
             await verifyUpload(page);
+            await verifyReorder(page);
             assert.deepEqual(errors, [], `${framework} browser errors`);
             console.log(`✅ Packed ${framework} consumer (${name})`);
           } catch (error) {
@@ -112,6 +113,25 @@ export async function verifyFrameworkConsumers(consumerDir) {
       server.close(error => (error ? reject(error) : resolve()))
     );
   }
+}
+
+async function verifyReorder(page) {
+  const host = page.locator('ds-reorderable-list');
+  const editor = host.getByRole('textbox', { name: 'Stop note' });
+  await editor.fill('Call before arrival');
+  const original = await editor.elementHandle();
+  const handle = host.getByRole('button', { name: 'Reorder Pickup' });
+  await handle.press('Alt+ArrowDown');
+  await expect(host.getByRole('listitem').last().locator('button')).toHaveAccessibleName(
+    'Reorder Pickup'
+  );
+  await expect(handle).toBeFocused();
+  assert.ok(await editor.evaluate((current, before) => current === before, original));
+  await expect(editor).toHaveValue('Call before arrival');
+  await handle.press('Alt+ArrowUp');
+  await expect(host.getByRole('listitem').first().locator('button')).toHaveAccessibleName(
+    'Reorder Pickup'
+  );
 }
 
 async function verifyUpload(page) {

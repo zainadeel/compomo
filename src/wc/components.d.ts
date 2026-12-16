@@ -78,6 +78,7 @@ import { PaperTextureConfig } from "./components/PaperTexture/paper-texture-type
 import { PopoverAlign, PopoverCloseDetail, PopoverSide, PopoverWidth } from "./components/Popover/Popover";
 import { RadioOption, RadioSize } from "./components/Radio/Radio";
 import { RadioTileOption } from "./components/RadioTile/RadioTile";
+import { ListReorderDetail, ReorderableListItem } from "./components/ReorderableList/reorder-model";
 import { SafetyScoreLevel, ScoreSize, ScoreVariant } from "./components/Score/score-types";
 import { ScrollOverlayScrollDetail } from "./components/ScrollOverlay/ScrollOverlay";
 import { SelectBackground, SelectIndicator, SelectOption, SelectOptionActionDetail, SelectOptionSubtextActionDetail, SelectPopupAlign, SelectSection, SelectSize, SelectValue, SelectWidth } from "./components/Select/Select";
@@ -173,6 +174,7 @@ export { PaperTextureConfig } from "./components/PaperTexture/paper-texture-type
 export { PopoverAlign, PopoverCloseDetail, PopoverSide, PopoverWidth } from "./components/Popover/Popover";
 export { RadioOption, RadioSize } from "./components/Radio/Radio";
 export { RadioTileOption } from "./components/RadioTile/RadioTile";
+export { ListReorderDetail, ReorderableListItem } from "./components/ReorderableList/reorder-model";
 export { SafetyScoreLevel, ScoreSize, ScoreVariant } from "./components/Score/score-types";
 export { ScrollOverlayScrollDetail } from "./components/ScrollOverlay/ScrollOverlay";
 export { SelectBackground, SelectIndicator, SelectOption, SelectOptionActionDetail, SelectOptionSubtextActionDetail, SelectPopupAlign, SelectSection, SelectSize, SelectValue, SelectWidth } from "./components/Select/Select";
@@ -3859,6 +3861,28 @@ export namespace Components {
          */
         "value": string;
     }
+    interface DsReorderableList {
+        /**
+          * Leave handles visible but disable all movement.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Ordered row descriptors. Replace this array to accept a proposal or supply a new order.
+          * @default []
+         */
+        "items": ReorderableListItem[];
+        /**
+          * Accessible name for the ordered list.
+          * @default 'Items'
+         */
+        "label": string;
+        /**
+          * Hide the reorder controls. The owner controls the projected content independently.
+          * @default false
+         */
+        "readOnly": boolean;
+    }
     interface DsScore {
         /**
           * Replace the figure with a skeleton while data resolves.
@@ -5732,6 +5756,10 @@ export interface DsRadioTileCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLDsRadioTileElement;
 }
+export interface DsReorderableListCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLDsReorderableListElement;
+}
 export interface DsScrollOverlayCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLDsScrollOverlayElement;
@@ -7081,6 +7109,23 @@ declare global {
         prototype: HTMLDsRadioTileElement;
         new (): HTMLDsRadioTileElement;
     };
+    interface HTMLDsReorderableListElementEventMap {
+        "dsListReorder": ListReorderDetail;
+    }
+    interface HTMLDsReorderableListElement extends Components.DsReorderableList, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLDsReorderableListElementEventMap>(type: K, listener: (this: HTMLDsReorderableListElement, ev: DsReorderableListCustomEvent<HTMLDsReorderableListElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLDsReorderableListElementEventMap>(type: K, listener: (this: HTMLDsReorderableListElement, ev: DsReorderableListCustomEvent<HTMLDsReorderableListElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLDsReorderableListElement: {
+        prototype: HTMLDsReorderableListElement;
+        new (): HTMLDsReorderableListElement;
+    };
     interface HTMLDsScoreElement extends Components.DsScore, HTMLStencilElement {
     }
     var HTMLDsScoreElement: {
@@ -7549,6 +7594,7 @@ declare global {
         "ds-popover": HTMLDsPopoverElement;
         "ds-radio": HTMLDsRadioElement;
         "ds-radio-tile": HTMLDsRadioTileElement;
+        "ds-reorderable-list": HTMLDsReorderableListElement;
         "ds-score": HTMLDsScoreElement;
         "ds-scroll-overlay": HTMLDsScrollOverlayElement;
         "ds-select": HTMLDsSelectElement;
@@ -11595,6 +11641,32 @@ declare namespace LocalJSX {
          */
         "value"?: string;
     }
+    interface DsReorderableList {
+        /**
+          * Leave handles visible but disable all movement.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Ordered row descriptors. Replace this array to accept a proposal or supply a new order.
+          * @default []
+         */
+        "items"?: ReorderableListItem[];
+        /**
+          * Accessible name for the ordered list.
+          * @default 'Items'
+         */
+        "label"?: string;
+        /**
+          * Proposed order with the moved ID and zero-based indices. The original array stays unchanged.
+         */
+        "onDsListReorder"?: (event: DsReorderableListCustomEvent<ListReorderDetail>) => void;
+        /**
+          * Hide the reorder controls. The owner controls the projected content independently.
+          * @default false
+         */
+        "readOnly"?: boolean;
+    }
     interface DsScore {
         /**
           * Replace the figure with a skeleton while data resolves.
@@ -14176,6 +14248,11 @@ declare namespace LocalJSX {
         "ariaLabelledby": string | undefined;
         "ariaDescribedby": string | undefined;
     }
+    interface DsReorderableListAttributes {
+        "label": string;
+        "readOnly": boolean;
+        "disabled": boolean;
+    }
     interface DsScoreAttributes {
         "value": string;
         "size": ScoreSize;
@@ -14613,6 +14690,7 @@ declare namespace LocalJSX {
         "ds-popover": Omit<DsPopover, keyof DsPopoverAttributes> & { [K in keyof DsPopover & keyof DsPopoverAttributes]?: DsPopover[K] } & { [K in keyof DsPopover & keyof DsPopoverAttributes as `attr:${K}`]?: DsPopoverAttributes[K] } & { [K in keyof DsPopover & keyof DsPopoverAttributes as `prop:${K}`]?: DsPopover[K] };
         "ds-radio": Omit<DsRadio, keyof DsRadioAttributes> & { [K in keyof DsRadio & keyof DsRadioAttributes]?: DsRadio[K] } & { [K in keyof DsRadio & keyof DsRadioAttributes as `attr:${K}`]?: DsRadioAttributes[K] } & { [K in keyof DsRadio & keyof DsRadioAttributes as `prop:${K}`]?: DsRadio[K] };
         "ds-radio-tile": Omit<DsRadioTile, keyof DsRadioTileAttributes> & { [K in keyof DsRadioTile & keyof DsRadioTileAttributes]?: DsRadioTile[K] } & { [K in keyof DsRadioTile & keyof DsRadioTileAttributes as `attr:${K}`]?: DsRadioTileAttributes[K] } & { [K in keyof DsRadioTile & keyof DsRadioTileAttributes as `prop:${K}`]?: DsRadioTile[K] };
+        "ds-reorderable-list": Omit<DsReorderableList, keyof DsReorderableListAttributes> & { [K in keyof DsReorderableList & keyof DsReorderableListAttributes]?: DsReorderableList[K] } & { [K in keyof DsReorderableList & keyof DsReorderableListAttributes as `attr:${K}`]?: DsReorderableListAttributes[K] } & { [K in keyof DsReorderableList & keyof DsReorderableListAttributes as `prop:${K}`]?: DsReorderableList[K] };
         "ds-score": Omit<DsScore, keyof DsScoreAttributes> & { [K in keyof DsScore & keyof DsScoreAttributes]?: DsScore[K] } & { [K in keyof DsScore & keyof DsScoreAttributes as `attr:${K}`]?: DsScoreAttributes[K] } & { [K in keyof DsScore & keyof DsScoreAttributes as `prop:${K}`]?: DsScore[K] };
         "ds-scroll-overlay": Omit<DsScrollOverlay, keyof DsScrollOverlayAttributes> & { [K in keyof DsScrollOverlay & keyof DsScrollOverlayAttributes]?: DsScrollOverlay[K] } & { [K in keyof DsScrollOverlay & keyof DsScrollOverlayAttributes as `attr:${K}`]?: DsScrollOverlayAttributes[K] } & { [K in keyof DsScrollOverlay & keyof DsScrollOverlayAttributes as `prop:${K}`]?: DsScrollOverlay[K] };
         "ds-select": Omit<DsSelect, keyof DsSelectAttributes> & { [K in keyof DsSelect & keyof DsSelectAttributes]?: DsSelect[K] } & { [K in keyof DsSelect & keyof DsSelectAttributes as `attr:${K}`]?: DsSelectAttributes[K] } & { [K in keyof DsSelect & keyof DsSelectAttributes as `prop:${K}`]?: DsSelect[K] };
@@ -14748,6 +14826,7 @@ declare module "@stencil/core" {
             "ds-popover": LocalJSX.IntrinsicElements["ds-popover"] & JSXBase.HTMLAttributes<HTMLDsPopoverElement>;
             "ds-radio": LocalJSX.IntrinsicElements["ds-radio"] & JSXBase.HTMLAttributes<HTMLDsRadioElement>;
             "ds-radio-tile": LocalJSX.IntrinsicElements["ds-radio-tile"] & JSXBase.HTMLAttributes<HTMLDsRadioTileElement>;
+            "ds-reorderable-list": LocalJSX.IntrinsicElements["ds-reorderable-list"] & JSXBase.HTMLAttributes<HTMLDsReorderableListElement>;
             "ds-score": LocalJSX.IntrinsicElements["ds-score"] & JSXBase.HTMLAttributes<HTMLDsScoreElement>;
             "ds-scroll-overlay": LocalJSX.IntrinsicElements["ds-scroll-overlay"] & JSXBase.HTMLAttributes<HTMLDsScrollOverlayElement>;
             "ds-select": LocalJSX.IntrinsicElements["ds-select"] & JSXBase.HTMLAttributes<HTMLDsSelectElement>;

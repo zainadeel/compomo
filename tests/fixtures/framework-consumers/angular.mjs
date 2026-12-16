@@ -4,6 +4,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { createUploadOwner } from './upload.mjs';
+import { DsReorderableList } from '@ds-mo/ui/angular/ds-reorderable-list';
 import { DsFileUpload } from '@ds-mo/ui/angular/ds-file-upload';
 import { DsImagePanZoom } from '@ds-mo/ui/angular/ds-image-pan-zoom';
 import { DsInput } from '@ds-mo/ui/angular/ds-input';
@@ -13,6 +14,10 @@ import { DsSlider } from '@ds-mo/ui/angular/ds-slider';
 import { NumericValueAccessor, SelectValueAccessor, TextValueAccessor } from '@ds-mo/ui/angular';
 
 class Consumer {
+  stops = signal([
+    { id: 'a', label: 'Pickup' },
+    { id: 'b', label: 'Deliver' },
+  ]);
   files = signal([]);
   upload = createUploadOwner(items => this.files.set(items));
   zoom = 1;
@@ -51,6 +56,7 @@ Component({
     DsShellApp,
     ReactiveFormsModule,
     DsFileUpload,
+    DsReorderableList,
     DsImagePanZoom,
     DsInput,
     DsSelect,
@@ -76,6 +82,10 @@ Component({
     <button id="after">After</button>
     <ds-image-pan-zoom src="/scan.svg" alt="Packing slip" (dsViewChange)="zoom = $event.detail.zoom" />
     <ds-file-upload [multiple]="true" accept=".pdf" [items]="files()" (dsFileSelect)="upload.select($event)" (dsFileAction)="upload.action($event)" />
+    <ds-reorderable-list [items]="stops()" (dsListReorder)="stops.set($event.detail.items)">
+      <input slot="a" aria-label="Stop note" />
+      <span slot="b">Deliver</span>
+    </ds-reorderable-list>
     </ds-shell-app>`,
 })(Consumer);
 await bootstrapApplication(Consumer);
