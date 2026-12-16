@@ -1,0 +1,275 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "carousel",
+  "title": "Carousel",
+  "description": "Browse a bounded sequence of cards or media inline.",
+  "type": "registry:ui",
+  "meta": {
+    "library": "@ds-mo/ui",
+    "distribution": "npm",
+    "storybook": "https://zainadeel.github.io/compomo/?path=/story/carousel",
+    "source": "src/wc/components/Carousel/Carousel.tsx",
+    "intentStatus": "complete",
+    "intent": {
+      "audience": "general",
+      "status": "experimental",
+      "summary": "Browse a bounded sequence of cards or media inline.",
+      "useWhen": [
+        "People need to browse related thumbnails or cards without losing edits in the other items."
+      ],
+      "avoidWhen": [
+        "The task selects a different application view, fetches another page of records or opens fullscreen media."
+      ],
+      "accessibility": [
+        "Give the collection and every slide a meaningful name. Use expansion only with passive media. Keep editors and links independently labelled in ordinary slides.",
+        "The track supports left and right arrows while focused. Embedded controls keep their own keyboard behavior. Offscreen slides leave the tab order until revealed."
+      ],
+      "states": [
+        "The application provides stable item IDs and matching named slots. Keep the content mounted and replace the descriptors to reorder it.",
+        "The carousel owns finite scrolling. An external ID requests a reveal. The owner handles expansion and controls any separate viewer."
+      ],
+      "responsiveBehavior": [
+        "Supply a shrinkable content root per item. Strips use the projected widths and single-item mode fills the available width. Controls appear only when content overflows."
+      ],
+      "styling": {
+        "rationale": "The carousel owns the scroll track, snapping, range and controls. The application styles the content of each slide.",
+        "protected": [],
+        "customProperties": []
+      },
+      "alternatives": [
+        {
+          "when": "Open an image collection fullscreen.",
+          "component": "component:ds-gallery",
+          "reason": "Gallery supplies the dialog and image inspection controls."
+        },
+        {
+          "when": "Select another page of records.",
+          "component": "component:ds-pagination",
+          "reason": "Pagination requests windows of application data."
+        }
+      ]
+    },
+    "api": {
+      "props": {
+        "activeId": {
+          "type": "string",
+          "resolvedType": "string | undefined",
+          "attribute": "active-id",
+          "required": false,
+          "mutable": false,
+          "description": "Reveal this ID initially and whenever it changes. Users can still scroll independently."
+        },
+        "expandable": {
+          "type": "boolean",
+          "resolvedType": "boolean",
+          "attribute": "expandable",
+          "default": "false",
+          "required": false,
+          "mutable": false,
+          "description": "Make each passive media item an expansion button. Leave off for interactive content."
+        },
+        "items": {
+          "type": "CarouselItem[]",
+          "resolvedType": "CarouselItem[]",
+          "default": "[]",
+          "required": false,
+          "mutable": false,
+          "description": "Ordered descriptors. Replace the array when adding, removing or reordering items."
+        },
+        "label": {
+          "type": "string",
+          "resolvedType": "string",
+          "attribute": "label",
+          "default": "'Items'",
+          "required": false,
+          "mutable": false,
+          "description": "Accessible name of the collection."
+        },
+        "presentation": {
+          "type": "'strip' | 'single'",
+          "resolvedType": "\"single\" | \"strip\"",
+          "attribute": "presentation",
+          "default": "'strip'",
+          "required": false,
+          "mutable": false,
+          "description": "Show a strip sized by its content or one full-width item."
+        },
+        "showPosition": {
+          "type": "boolean",
+          "resolvedType": "boolean",
+          "attribute": "show-position",
+          "default": "true",
+          "required": false,
+          "mutable": false,
+          "description": "Show the range of fully visible items between the navigation controls."
+        }
+      },
+      "events": [
+        {
+          "name": "dsCarouselChange",
+          "detail": "CarouselChange",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "description": "Measured position after layout, external requests, controls or settled native scrolling."
+        },
+        {
+          "name": "dsCarouselExpand",
+          "detail": "string",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "description": "Requested media ID. The application owns any viewer."
+        }
+      ],
+      "methods": [],
+      "slots": [
+        {
+          "name": "",
+          "description": "Give each retained content root a slot name matching its item's ID."
+        }
+      ]
+    },
+    "props": {
+      "activeId": {
+        "type": "string",
+        "resolvedType": "string | undefined",
+        "attribute": "active-id",
+        "required": false,
+        "mutable": false,
+        "description": "Reveal this ID initially and whenever it changes. Users can still scroll independently."
+      },
+      "expandable": {
+        "type": "boolean",
+        "resolvedType": "boolean",
+        "attribute": "expandable",
+        "default": "false",
+        "required": false,
+        "mutable": false,
+        "description": "Make each passive media item an expansion button. Leave off for interactive content."
+      },
+      "items": {
+        "type": "CarouselItem[]",
+        "resolvedType": "CarouselItem[]",
+        "default": "[]",
+        "required": false,
+        "mutable": false,
+        "description": "Ordered descriptors. Replace the array when adding, removing or reordering items."
+      },
+      "label": {
+        "type": "string",
+        "resolvedType": "string",
+        "attribute": "label",
+        "default": "'Items'",
+        "required": false,
+        "mutable": false,
+        "description": "Accessible name of the collection."
+      },
+      "presentation": {
+        "type": "'strip' | 'single'",
+        "resolvedType": "\"single\" | \"strip\"",
+        "attribute": "presentation",
+        "default": "'strip'",
+        "required": false,
+        "mutable": false,
+        "description": "Show a strip sized by its content or one full-width item."
+      },
+      "showPosition": {
+        "type": "boolean",
+        "resolvedType": "boolean",
+        "attribute": "show-position",
+        "default": "true",
+        "required": false,
+        "mutable": false,
+        "description": "Show the range of fully visible items between the navigation controls."
+      }
+    },
+    "events": [
+      {
+        "name": "dsCarouselChange",
+        "detail": "CarouselChange",
+        "bubbles": true,
+        "cancelable": true,
+        "composed": true,
+        "description": "Measured position after layout, external requests, controls or settled native scrolling."
+      },
+      {
+        "name": "dsCarouselExpand",
+        "detail": "string",
+        "bubbles": true,
+        "cancelable": true,
+        "composed": true,
+        "description": "Requested media ID. The application owns any viewer."
+      }
+    ],
+    "methods": [],
+    "slots": [
+      {
+        "name": "",
+        "description": "Give each retained content root a slot name matching its item's ID."
+      }
+    ],
+    "exports": {
+      "customElement": "ds-carousel",
+      "react": "DsCarousel",
+      "vue": "DsCarousel",
+      "angular": "DsCarousel"
+    },
+    "consumption": {
+      "install": "npm install @ds-mo/ui @ds-mo/tokens @ds-mo/icons",
+      "cssSetup": "import '@ds-mo/tokens';\nimport '@ds-mo/tokens/reset';\nimport '@ds-mo/tokens/globals';",
+      "customElements": {
+        "import": "import '@ds-mo/ui/dist/components/ds-carousel.js';",
+        "example": "<ds-carousel></ds-carousel>"
+      },
+      "react": {
+        "import": "import { DsCarousel } from '@ds-mo/ui/react';",
+        "example": "<DsCarousel />"
+      },
+      "vue": {
+        "import": "import { DsCarousel } from '@ds-mo/ui/vue';",
+        "example": "<DsCarousel />"
+      },
+      "angular": {
+        "import": "import { DsCarousel } from '@ds-mo/ui/angular/ds-carousel';",
+        "example": "<ds-carousel></ds-carousel>"
+      },
+      "complexPropertyNote": "Assign these non-primitive values as JavaScript properties: items.",
+      "peerDependencies": {
+        "required": [
+          "@ds-mo/tokens ^10.2.0",
+          "@ds-mo/icons ^8.7.0"
+        ],
+        "frameworks": "Custom Elements; React 18/19 wrappers; Vue 3 wrappers; Angular 19-22 standalone adapters."
+      }
+    }
+  },
+  "dependencies": [
+    "@ds-mo/ui",
+    "@ds-mo/tokens",
+    "@ds-mo/icons"
+  ],
+  "registryDependencies": [
+    "button-unfilled",
+    "icon",
+    "text",
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "src/wc/components/Carousel/Carousel.css",
+      "content": "@import '../../utils/radius.css';\n@import '../../utils/focus-ring.css';\n@import '../../utils/visually-hidden.css';\n@import '../../utils/forced-colors.css';\n\n:host {\n  display: block;\n  min-width: 0;\n  color: var(--color-foreground-primary);\n}\n\n.track {\n  position: relative;\n  display: flex;\n  gap: var(--dimension-space-150);\n  overflow-x: auto;\n  overscroll-behavior-x: contain;\n  scroll-snap-type: x mandatory;\n  scrollbar-width: none;\n}\n\n.slide {\n  position: relative;\n  flex: 0 0 auto;\n  min-width: 0;\n  max-width: 100%;\n  scroll-snap-align: start;\n}\n\n.single .slide {\n  flex-basis: 100%;\n}\n\n::slotted(*) {\n  box-sizing: border-box;\n  max-width: 100%;\n}\n\n.controls {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: var(--dimension-space-100);\n  padding-top: var(--dimension-space-100);\n  font-variant-numeric: tabular-nums;\n}\n\n.expand {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  padding: 0;\n  cursor: pointer;\n  background: transparent;\n  border: 0;\n  border-radius: var(--ds-radius-card);\n}\n.expand::after {\n  content: '';\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n}\n\n.badge {\n  display: grid;\n  place-items: center;\n  position: absolute;\n  top: var(--dimension-space-100);\n  right: var(--dimension-space-100);\n  width: var(--dimension-size-400);\n  height: var(--dimension-size-400);\n  background: var(--color-background-primary);\n  border-radius: var(--ds-radius-control);\n  box-shadow: var(--effect-elevation-elevated-md);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .expand:hover .badge {\n    background: var(--color-background-secondary);\n  }\n}\n\n@media (forced-colors: active) {\n  .badge {\n    outline: var(--dimension-stroke-width-012) solid var(--ds-forced-color-control-boundary);\n  }\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/wc/components/Carousel/Carousel.tsx",
+      "content": "import { Component, Element, Event, EventEmitter, h, Prop, State, Watch } from '@stencil/core';\nimport { ConnectionTasks } from '../../utils/connection-tasks';\nimport {\n  positionAt,\n  samePosition,\n  stepOffset,\n  type CarouselItem,\n  type CarouselChange,\n  type CarouselPosition,\n} from './carousel-model';\n\n/** @slot - Give each retained content root a slot name matching its item's ID. */\n// Native named slots keep editors and framework-owned children mounted as the order changes.\n@Component({ tag: 'ds-carousel', styleUrl: 'Carousel.css', shadow: true })\nexport class Carousel {\n  @Element() el!: HTMLElement;\n  /** Ordered descriptors. Replace the array when adding, removing or reordering items. */\n  @Prop() items: CarouselItem[] = [];\n  /** Accessible name of the collection. */\n  @Prop() label = 'Items';\n  /** Show a strip sized by its content or one full-width item. */\n  @Prop() presentation: 'strip' | 'single' = 'strip';\n  /** Reveal this ID initially and whenever it changes. Users can still scroll independently. */\n  @Prop() activeId?: string;\n  /** Show the range of fully visible items between the navigation controls. */\n  @Prop() showPosition = true;\n  /** Make each passive media item an expansion button. Leave off for interactive content. */\n  @Prop() expandable = false;\n\n  /** Measured position after layout, external requests, controls or settled native scrolling. */\n  @Event() dsCarouselChange!: EventEmitter<CarouselChange>;\n  /** Requested media ID. The application owns any viewer. */\n  @Event() dsCarouselExpand!: EventEmitter<string>;\n\n  @State() private position: CarouselPosition = {\n    visibleIds: [],\n    fullyVisibleIds: [],\n    canPrevious: false,\n    canNext: false,\n  };\n  private track?: HTMLDivElement;\n  private observer?: ResizeObserver;\n  private readonly tasks = new ConnectionTasks(() => this.el.isConnected);\n  private frame?: number;\n  private settleTimer?: ReturnType<typeof setTimeout>;\n  private pending?: { left: number; source: 'next' | 'previous' };\n  private requested?: string;\n  private dirty = false;\n  private measured = false;\n  private lastLeft = 0;\n  private lastWidth = 0;\n  private lastMax = 0;\n\n  componentWillLoad() {\n    this.requested = this.activeId;\n  }\n\n  componentDidLoad() {\n    this.connect();\n  }\n\n  connectedCallback() {\n    if (this.track) this.connect();\n  }\n\n  disconnectedCallback() {\n    this.observer?.disconnect();\n    this.observer = undefined;\n    this.tasks.cancel();\n    this.frame = undefined;\n    this.track?.removeEventListener('scrollend', this.settle);\n    if (this.pending && this.track)\n      this.track.scrollTo({ left: this.track.scrollLeft, behavior: 'instant' });\n    this.cancelScroll();\n  }\n\n  private connect() {\n    if (!this.el.isConnected || !this.track) return;\n    this.track.addEventListener('scrollend', this.settle);\n    this.observer = new ResizeObserver(this.layout);\n    this.observeSlides();\n  }\n\n  @Watch('items')\n  @Watch('presentation')\n  private changed() {\n    this.dirty = true;\n  }\n\n  @Watch('activeId')\n  private reveal() {\n    this.requested = this.activeId;\n    this.layout();\n  }\n\n  componentDidUpdate() {\n    if (!this.dirty) return;\n    this.dirty = false;\n    this.observeSlides();\n  }\n\n  private observeSlides() {\n    if (!this.track || !this.observer) return;\n    this.observer.disconnect();\n    this.observer.observe(this.track);\n    for (const slide of Array.from(this.track.children)) this.observer.observe(slide);\n    this.layout();\n  }\n\n  private read() {\n    const track = this.track!;\n    const slides = Array.from(track.children, element => {\n      const node = element as HTMLElement;\n      return { id: node.dataset.id!, start: node.offsetLeft, width: node.offsetWidth };\n    });\n    const width = track.clientWidth;\n    const max = Math.max(0, track.scrollWidth - width);\n    const left = Math.max(0, Math.min(track.scrollLeft, max));\n    return { slides, width, max, left };\n  }\n\n  private layout = () => {\n    if (this.frame != null || !this.track || !this.el.isConnected) return;\n    this.frame = this.tasks.frame(() => {\n      this.frame = undefined;\n      const { slides, width, max } = this.read();\n      if (!width) return;\n      const target = slides.find(s => s.id === this.requested && s.width);\n      const anchor = target ?? slides.find(s => s.id === this.position.activeId);\n      if (target) this.requested = undefined;\n      this.cancelScroll();\n      this.track!.scrollTo({ left: Math.min(anchor?.start ?? 0, max), behavior: 'instant' });\n      this.sync(target ? 'external' : 'layout', anchor?.id);\n    });\n  };\n\n  private sync(source: CarouselChange['source'], preferred?: string) {\n    const { slides, width, max, left } = this.read();\n    if (!width) return;\n    this.lastLeft = left;\n    this.lastWidth = width;\n    this.lastMax = max;\n    const next = positionAt(slides, left, width, max, preferred);\n    if (this.measured && samePosition(this.position, next)) return;\n    const focused = this.el.shadowRoot?.activeElement as HTMLElement | null;\n    const slide = focused?.closest<HTMLElement>('[data-id]');\n    const node = (this.el.getRootNode() as Document | ShadowRoot).activeElement;\n    const slot =\n      node instanceof HTMLElement && this.el.contains(node)\n        ? node.closest('[slot]')?.getAttribute('slot')\n        : undefined;\n    const focusedId = slide?.dataset.id ?? slot;\n    if (\n      (focusedId && !next.visibleIds.includes(focusedId)) ||\n      (!next.canNext && focused?.closest('.next')) ||\n      (!next.canPrevious && focused?.closest('.previous'))\n    )\n      this.track?.focus({ preventScroll: true });\n    this.measured = true;\n    this.position = next;\n    this.dsCarouselChange.emit({\n      ...next,\n      visibleIds: [...next.visibleIds],\n      fullyVisibleIds: [...next.fullyVisibleIds],\n      source,\n    });\n  }\n\n  private cancelScroll() {\n    clearTimeout(this.settleTimer);\n    this.settleTimer = undefined;\n    this.pending = undefined;\n  }\n\n  private settle = (event?: Event) => {\n    if (!this.el.isConnected || !this.settleTimer) return;\n    const pending = this.pending;\n    const track = this.track!;\n    // WebKit can re-snap before ResizeObserver or the new slot order has settled.\n    // Reconcile that shift against the previous active ID, just like a resize.\n    if (\n      this.frame != null ||\n      this.dirty ||\n      track.clientWidth !== this.lastWidth ||\n      track.scrollWidth - track.clientWidth !== this.lastMax\n    ) {\n      this.cancelScroll();\n      this.layout();\n      return;\n    }\n    const left = track.scrollLeft;\n    const reached = pending && Math.abs(left - pending.left) <= 1;\n    // A previous scroll can finish just after the next button request starts.\n    if (event && pending && !reached) return;\n    this.cancelScroll();\n    // A reveal can share its final offset with several other items.\n    if (!pending && Math.abs(left - this.lastLeft) <= 1) return;\n    this.sync(reached ? pending.source : 'scroll');\n  };\n\n  private scroll = () => {\n    if (!this.el.isConnected) return;\n    clearTimeout(this.settleTimer);\n    // Fallback for engines without scrollend and interrupted snap animations.\n    this.settleTimer = setTimeout(this.settle, 150);\n  };\n\n  private move(step: -1 | 1) {\n    if (!this.el.isConnected || !this.track) return;\n    const { slides, left, max } = this.read();\n    const target = stepOffset(slides, this.pending?.left ?? left, max, step);\n    this.pending = { left: target, source: step === 1 ? 'next' : 'previous' };\n    // Only animate deliberate steps. Native re-snapping during a layout change\n    // must not start a competing smooth scroll back to the old anchor.\n    this.track.scrollTo({\n      left: target,\n      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',\n    });\n    this.scroll();\n  }\n\n  private keyDown = (e: KeyboardEvent) => {\n    if (\n      e.target !== this.track ||\n      e.defaultPrevented ||\n      e.ctrlKey ||\n      e.altKey ||\n      e.metaKey ||\n      e.shiftKey ||\n      e.isComposing\n    )\n      return;\n    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;\n    e.preventDefault();\n    this.move(e.key === 'ArrowLeft' ? -1 : 1);\n  };\n\n  private control(step: -1 | 1) {\n    const previous = step === -1;\n    const label = previous ? 'Previous item' : 'Next item';\n    return (\n      <ds-tooltip label={label} size=\"sm\" describedBy={false}>\n        <ds-button-unfilled\n          class={previous ? 'previous' : 'next'}\n          variant=\"icon\"\n          icon={previous ? 'ChevronLeft' : 'ChevronRight'}\n          size=\"md\"\n          aria-label={label}\n          hasBorder={false}\n          isInactive={previous ? !this.position.canPrevious : !this.position.canNext}\n          onDsClick={e => {\n            e.stopPropagation();\n            this.move(step);\n          }}\n        />\n      </ds-tooltip>\n    );\n  }\n\n  render() {\n    const count = this.items.length;\n    const { visibleIds, fullyVisibleIds, canPrevious, canNext } = this.position;\n    const range = fullyVisibleIds.length ? fullyVisibleIds : visibleIds;\n    const first = this.items.findIndex(item => item.id === range[0]) + 1;\n    const last = this.items.findIndex(item => item.id === range[range.length - 1]) + 1;\n    const overflow = canPrevious || canNext;\n    return (\n      <section role=\"region\" aria-label={this.label} aria-roledescription=\"carousel\">\n        <div\n          class={{ track: true, 'ds-focus-ring': true, single: this.presentation === 'single' }}\n          role=\"group\"\n          aria-label=\"Slides\"\n          ref={el => {\n            this.track = el;\n          }}\n          tabIndex={overflow ? 0 : -1}\n          onScroll={this.scroll}\n          onKeyDown={this.keyDown}\n        >\n          {this.items.map((item, i) => (\n            <div\n              key={item.id}\n              data-id={item.id}\n              class=\"slide\"\n              role=\"group\"\n              aria-roledescription=\"slide\"\n              aria-label={item.label + ', ' + (i + 1) + ' of ' + count}\n              inert={this.measured && !visibleIds.includes(item.id)}\n            >\n              <slot name={item.id} onSlotchange={this.layout} />\n              {this.expandable && (\n                <button\n                  type=\"button\"\n                  aria-label={'Expand ' + item.label}\n                  class=\"expand ds-focus-ring-inset\"\n                  onClick={() => {\n                    if (\n                      this.el.isConnected &&\n                      this.expandable &&\n                      this.items.some(it => it.id === item.id)\n                    )\n                      this.dsCarouselExpand.emit(item.id);\n                  }}\n                >\n                  <span class=\"badge\">\n                    <ds-icon name=\"ArrowsDiagonal\" size=\"md\" />\n                  </span>\n                </button>\n              )}\n            </div>\n          ))}\n        </div>\n        {!count && (\n          <ds-text variant=\"text-body-small\" color=\"secondary\">\n            No items to display.\n          </ds-text>\n        )}\n        {overflow && count > 1 && (\n          <div class=\"controls\">\n            {this.control(-1)}\n            <ds-text\n              variant=\"text-body-small\"\n              as=\"span\"\n              emphasis\n              class={{ 'ds-visually-hidden': !this.showPosition }}\n              role=\"status\"\n              aria-atomic=\"true\"\n            >\n              {first > 0 && (first === last ? String(first) : first + '–' + last) + ' of ' + count}\n            </ds-text>\n            {this.control(1)}\n          </div>\n        )}\n      </section>\n    );\n  }\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/wc/components/Carousel/carousel-model.ts",
+      "content": "export interface CarouselItem {\n  /** Unique, stable, non-empty name of this item's slot. */\n  id: string;\n  /** Accessible description of the item, without a position. */\n  label: string;\n}\n\nexport interface CarouselPosition {\n  /** Requested item when revealed, otherwise the first fully visible item. */\n  activeId?: string;\n  /** Items intersecting the viewport, including partially exposed edges. */\n  visibleIds: string[];\n  /** Items shown in full, used for the position indicator. */\n  fullyVisibleIds: string[];\n  canPrevious: boolean;\n  canNext: boolean;\n}\n\nexport interface CarouselChange extends CarouselPosition {\n  source: 'layout' | 'external' | 'scroll' | 'previous' | 'next';\n}\n\nexport interface SlideBounds {\n  id: string;\n  start: number;\n  width: number;\n}\n\n// offsetLeft and clientWidth are rounded while scrollLeft can be fractional.\nconst tolerance = 1;\n\nexport function positionAt(\n  slides: SlideBounds[],\n  left: number,\n  width: number,\n  max: number,\n  preferred?: string\n): CarouselPosition {\n  const visible = slides.filter(\n    s => s.width > 0 && s.start + s.width > left + tolerance && s.start < left + width - tolerance\n  );\n  const full = visible.filter(\n    s => s.start >= left - tolerance && s.start + s.width <= left + width + tolerance\n  );\n  const active = full.find(s => s.id === preferred) ?? full[0] ?? visible[0];\n  return {\n    activeId: active?.id,\n    visibleIds: visible.map(s => s.id),\n    fullyVisibleIds: full.map(s => s.id),\n    canPrevious: left > tolerance,\n    canNext: max - left > tolerance,\n  };\n}\n\n/** Advance one measured snap point. Several trailing slides can share the end stop. */\nexport function stepOffset(slides: SlideBounds[], left: number, max: number, step: -1 | 1) {\n  if (step === 1) {\n    const next = slides.find(s => s.start > left + tolerance);\n    return Math.min(next?.start ?? max, max);\n  }\n  for (let i = slides.length - 1; i >= 0; i--)\n    if (slides[i].start < left - tolerance) return slides[i].start;\n  return 0;\n}\n\nfunction sameIds(a: string[], b: string[]) {\n  return a.length === b.length && a.every((id, i) => id === b[i]);\n}\n\nexport function samePosition(a: CarouselPosition, b: CarouselPosition) {\n  return (\n    a.activeId === b.activeId &&\n    a.canPrevious === b.canPrevious &&\n    a.canNext === b.canNext &&\n    sameIds(a.visibleIds, b.visibleIds) &&\n    sameIds(a.fullyVisibleIds, b.fullyVisibleIds)\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

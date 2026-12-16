@@ -1,0 +1,89 @@
+@import '../../utils/radius.css';
+@import '../../utils/focus-ring.css';
+@import '../../utils/visually-hidden.css';
+@import '../../utils/forced-colors.css';
+
+:host {
+  display: block;
+  min-width: 0;
+  color: var(--color-foreground-primary);
+}
+
+.track {
+  position: relative;
+  display: flex;
+  gap: var(--dimension-space-150);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.slide {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 100%;
+  scroll-snap-align: start;
+}
+
+.single .slide {
+  flex-basis: 100%;
+}
+
+::slotted(*) {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dimension-space-100);
+  padding-top: var(--dimension-space-100);
+  font-variant-numeric: tabular-nums;
+}
+
+.expand {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--ds-radius-card);
+}
+.expand::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: var(--dimension-space-100);
+  right: var(--dimension-space-100);
+  width: var(--dimension-size-400);
+  height: var(--dimension-size-400);
+  background: var(--color-background-primary);
+  border-radius: var(--ds-radius-control);
+  box-shadow: var(--effect-elevation-elevated-md);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .expand:hover .badge {
+    background: var(--color-background-secondary);
+  }
+}
+
+@media (forced-colors: active) {
+  .badge {
+    outline: var(--dimension-stroke-width-012) solid var(--ds-forced-color-control-boundary);
+  }
+}
