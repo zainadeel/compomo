@@ -11,6 +11,7 @@ const meta: Meta = {
   argTypes: {
     heading: { control: 'text' },
     description: { control: 'text' },
+    fullscreen: { control: 'boolean' },
     modalWidth: { control: 'select', options: ['sm', 'md', 'lg'] },
   },
   args: {
@@ -77,6 +78,7 @@ export const Playground: Story = {
       ?open=${true}
       heading=${args['heading'] ?? 'Save changes?'}
       description=${args['description'] ?? ''}
+      ?fullscreen=${args['fullscreen']}
       modal-width=${args['modalWidth'] ?? 'md'}
       aria-describedby="modal-playground-description"
     >

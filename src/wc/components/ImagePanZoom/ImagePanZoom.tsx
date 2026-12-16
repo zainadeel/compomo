@@ -12,6 +12,7 @@ import {
 } from '@stencil/core';
 import { resolveSafeUrl } from '../../utils';
 import {
+  imageCommands,
   initialView,
   layout,
   updateView,
@@ -20,16 +21,6 @@ import {
   type Size,
 } from './image-view';
 
-const commands: Record<ImageViewAction, [string, string]> = {
-  'zoom-out': ['Zoom out', 'Minus'],
-  'zoom-in': ['Zoom in', 'Plus'],
-  rotate: ['Rotate counterclockwise', 'Rotate'],
-  reset: ['Reset view', 'FitToScreen'],
-  'pan-left': ['Pan left', 'ArrowLeft'],
-  'pan-right': ['Pan right', 'ArrowRight'],
-  'pan-up': ['Pan up', 'ArrowUp'],
-  'pan-down': ['Pan down', 'ArrowDown'],
-};
 const keys: Record<string, ImageViewAction> = {
   '+': 'zoom-in',
   '=': 'zoom-in',
@@ -131,6 +122,12 @@ export class ImagePanZoom {
     }
   }
 
+  /** Return keyboard focus to the inspection surface from an external toolbar. */
+  @Method()
+  async setFocus(): Promise<void> {
+    this.viewport?.focus({ preventScroll: true });
+  }
+
   /** Read the latest state without waiting for another change. */
   @Method()
   async getView(): Promise<ImageView> {
@@ -199,7 +196,7 @@ export class ImagePanZoom {
   };
 
   private control(action: ImageViewAction) {
-    const [label, icon] = commands[action];
+    const [label, icon] = imageCommands[action];
     return (
       <ds-tooltip label={label} size="sm" describedBy={false}>
         <ds-button-unfilled

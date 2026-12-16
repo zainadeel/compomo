@@ -1,11 +1,13 @@
 import '@ds-mo/tokens/css';
 import { createElement as h, createRef, StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { images } from './gallery.mjs';
 import { documents, pdf } from './documents.mjs';
 import { createUploadOwner } from './upload.mjs';
 import {
   DsFileUpload,
   DsDocumentViewer,
+  DsGallery,
   DsReorderableList,
   DsImagePanZoom,
   DsInput,
@@ -21,6 +23,8 @@ function Consumer() {
     { id: 'a', label: 'Pickup' },
     { id: 'b', label: 'Deliver' },
   ]);
+  const [viewing, setViewing] = useState(false);
+  const [image, setImage] = useState('dock');
   const [selected, setSelected] = useState('scan');
   const [files, setFiles] = useState([]);
   const [upload] = useState(() => createUploadOwner(setFiles));
@@ -77,6 +81,14 @@ function Consumer() {
         pdf,
         selectedId: selected,
         onDsDocumentSelect: event => setSelected(event.detail),
+      }),
+      h('button', { onClick: () => setViewing(true) }, 'Inspect delivery'),
+      h(DsGallery, {
+        items: images,
+        open: viewing,
+        selectedId: image,
+        onDsGallerySelect: event => setImage(event.detail),
+        onDsGalleryClose: () => setViewing(false),
       }),
       h('output', { id: 'value' }, value)
     )

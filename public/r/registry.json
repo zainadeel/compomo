@@ -8325,6 +8325,107 @@
       ]
     },
     {
+      "name": "gallery",
+      "title": "Gallery",
+      "description": "Review a collection of images in a fullscreen dialog.",
+      "type": "registry:ui",
+      "meta": {
+        "library": "@ds-mo/ui",
+        "distribution": "npm",
+        "storybook": "https://zainadeel.github.io/compomo/?path=/story/gallery",
+        "source": "src/wc/components/Gallery/Gallery.tsx",
+        "intentStatus": "complete",
+        "intent": {
+          "audience": "general",
+          "status": "experimental",
+          "summary": "Review a collection of images in a fullscreen dialog.",
+          "useWhen": [
+            "A thumbnail or uploaded image leads into a focused inspection of related images."
+          ],
+          "avoidWhen": [
+            "People need inline browsing, a static thumbnail or PDF paging."
+          ],
+          "alternatives": [
+            {
+              "when": "Inspect one image inline.",
+              "component": "component:ds-image-pan-zoom",
+              "reason": "The standalone surface handles fitting and manual transforms."
+            },
+            {
+              "when": "Review files that include PDFs.",
+              "component": "component:ds-document-viewer",
+              "reason": "DocumentViewer supports mixed files and multi-page documents."
+            }
+          ],
+          "commonlyComposedWith": [
+            "component:ds-file-upload"
+          ],
+          "accessibility": [
+            "Name each image and describe its contents. Keep the opener mounted for focus return or provide a replacement focus target after dismissal.",
+            "Focus the image to navigate with left and right at fit. While magnified, arrows pan. Visible buttons provide alternatives to swipes and dragging."
+          ],
+          "states": [
+            "The application owns visibility, selection, image URLs, permissions, confirmation and persistence. Replace the collection to reflect accepted changes. Missing selections display the first remaining item.",
+            "Only the active image loads. View rotation is temporary. To persist a rotation, replace the source with the updated image after saving."
+          ],
+          "responsiveBehavior": [
+            "The dialog fills the viewport. Controls wrap while the image refits. Pinch zoom remains available."
+          ],
+          "styling": {
+            "rationale": "Gallery owns the fullscreen inspection surface, image fit and responsive controls. The application owns the trigger and surrounding workflow.",
+            "protected": [],
+            "customProperties": []
+          }
+        },
+        "props": {
+          "items": {
+            "type": "GalleryImage[]",
+            "required": false
+          },
+          "open": {
+            "type": "boolean",
+            "required": false
+          },
+          "selectedId": {
+            "type": "string",
+            "required": false
+          }
+        },
+        "events": [
+          {
+            "name": "dsGalleryAction",
+            "detail": "GalleryRequest"
+          },
+          {
+            "name": "dsGalleryClose",
+            "detail": "ModalCloseDetail"
+          },
+          {
+            "name": "dsGallerySelect",
+            "detail": "string"
+          }
+        ],
+        "slots": [],
+        "exports": {
+          "customElement": "ds-gallery",
+          "react": "DsGallery",
+          "vue": "DsGallery",
+          "angular": "DsGallery"
+        }
+      },
+      "dependencies": [
+        "@ds-mo/ui",
+        "@ds-mo/tokens"
+      ],
+      "registryDependencies": [
+        "button-unfilled",
+        "image-pan-zoom",
+        "modal",
+        "text",
+        "tooltip"
+      ]
+    },
+    {
       "name": "icon",
       "title": "Icon",
       "description": "Secure, lazily loaded renderer for canonical IcoMo system, flag, and map glyphs, decorative by default with optional graphic semantics.",
@@ -11822,13 +11923,14 @@
           ],
           "states": [
             "The owner opens the modal through the open property and responds to the typed dsClose detail for application state synchronization or dismissal analytics.",
-            "The component mutates open to false for Close, Escape, and backdrop dismissal while retaining its rendered surface through exit motion. The close timer begins only after the closing class has rendered, so the dialog surface and backdrop enter together and exit together before the native top layer closes across browsers.",
+            "Cancel the close request when the owning application needs to decide whether to dismiss. Otherwise the component mutates open to false for Close, Escape, and backdrop dismissal while retaining its rendered surface through exit motion. The close timer begins only after the closing class has rendered, so the dialog surface and backdrop enter together and exit together before the native top layer closes across browsers.",
             "The default slot owns task content; the named footer slot is optional and is hidden when no actions are assigned.",
             "The optional header description remains stacked beneath the title with the shared compact-header rhythm; longer task content belongs in the default slot.",
             "Primary actions use a bold filled button with semantic intent. Secondary and cancel actions use bordered label-only unfilled buttons.",
             "The owner performs save, delete, cancel, and other product consequences before or while closing the modal."
           ],
           "responsiveBehavior": [
+            "Use fullscreen for immersive inspection. The content owns its insets within the safe area and the header stays accessible.",
             "Choose the smallest sm, md, or lg width that fits the focused task; the top-layer dialog clamps to the viewport with token-based outer space.",
             "Content scrolls independently when needed while the header and optional 64px footer remain fixed. The title-only header uses the shared 48px compact geometry and grows when its optional description wraps.",
             "Avoid layouts whose minimum content width exceeds the narrow viewport clamp.",
@@ -11900,6 +12002,10 @@
           },
           "description": {
             "type": "string",
+            "required": false
+          },
+          "fullscreen": {
+            "type": "boolean",
             "required": false
           },
           "heading": {

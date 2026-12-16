@@ -105,6 +105,7 @@ export async function verifyFrameworkConsumers(consumerDir) {
             await verifyUpload(page);
             await verifyReorder(page);
             await verifyDocuments(page);
+            await verifyGallery(page);
             assert.deepEqual(errors, [], `${framework} browser errors`);
             console.log(`✅ Packed ${framework} consumer (${name})`);
           } catch (error) {
@@ -128,6 +129,17 @@ export async function verifyFrameworkConsumers(consumerDir) {
       server.close(error => (error ? reject(error) : resolve()))
     );
   }
+}
+
+async function verifyGallery(page) {
+  const gallery = page.locator('ds-gallery');
+  await page.getByRole('button', { name: 'Inspect delivery' }).click();
+  await expect(gallery.getByRole('img', { name: 'Dock 14' })).toBeVisible();
+  await gallery.getByRole('button', { name: 'Next image' }).click();
+  await expect(gallery.getByRole('img', { name: 'Seal 026491' })).toBeVisible();
+  await gallery.getByRole('button', { name: 'Close gallery' }).press('Escape');
+  await expect(gallery.getByRole('dialog')).toHaveCount(0);
+  await expect(gallery.locator('img')).toHaveCount(0);
 }
 
 async function verifyDocuments(page) {
