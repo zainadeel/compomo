@@ -8,6 +8,8 @@ test('dispatch keeps transcript order and reports completion without moving focu
   const log = page.getByRole('log');
   const status = page.getByRole('status');
   await composer.fill('When will truck 42 arrive?');
+  // Wait for the draft to render before starting the timed reply on a cold browser.
+  await expect(page.getByRole('button', { name: 'Send message' })).toBeEnabled();
   await composer.press('Enter');
   await expect(log).toHaveAttribute('aria-busy', 'true');
   await expect(status).toHaveText('');
