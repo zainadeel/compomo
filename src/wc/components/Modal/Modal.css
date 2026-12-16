@@ -25,6 +25,22 @@
   animation: modalDialogIn var(--effect-motion-short-2) forwards;
 }
 
+.modal-dialog--fullscreen {
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  overscroll-behavior: contain;
+}
+
+.modal-dialog--fullscreen .modal-content {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overscroll-behavior: contain;
+}
+
 .modal-dialog[open] {
   display: flex;
 }

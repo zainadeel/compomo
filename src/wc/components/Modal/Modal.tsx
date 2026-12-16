@@ -53,13 +53,15 @@ export class Modal {
   @Prop() description: string = '';
   @Prop() closeAriaLabel: string = 'Close';
   @Prop() modalWidth: ModalWidth | string = 'md';
+  /** Fill the visual viewport and let the content supply its own insets. Overrides modalWidth. */
+  @Prop() fullscreen = false;
   /** Optional id reference for explanatory content in the default slot. */
   @Prop({ attribute: 'aria-describedby' }) ariaDescribedby: string | undefined;
 
   @State() private closing: boolean = false;
   @State() private hasFooter: boolean = false;
 
-  /** Emitted when an internal dismissal control requests that the modal close. */
+  /** Emitted when an internal dismissal control requests that the modal close. Cancel it to keep open under owner control. */
   @Event() dsClose!: EventEmitter<ModalCloseDetail>;
   /** Emitted after exit motion completes, the top layer closes, and focus is restored. */
   @Event() dsAfterClose!: EventEmitter<void>;
@@ -137,8 +139,8 @@ export class Modal {
 
   private requestClose(reason: ModalCloseReason, originalEvent: Event) {
     if (!this.open || this.closing || !this.dialogEl?.open) return;
-    this.dsClose.emit({ reason, originalEvent });
-    this.open = false;
+    const request = this.dsClose.emit({ reason, originalEvent });
+    if (!request.defaultPrevented) this.open = false;
   }
 
   private updateFooterPresence(slot?: HTMLSlotElement) {
@@ -221,14 +223,20 @@ export class Modal {
           ref={(element?: HTMLDialogElement) => {
             this.dialogEl = element ?? null;
           }}
-          class={{ 'modal-dialog': true, 'modal-dialog--closing': this.closing }}
+          class={{
+            'modal-dialog': true,
+            'modal-dialog--fullscreen': this.fullscreen,
+            'modal-dialog--closing': this.closing,
+          }}
           aria-labelledby={this.titleId}
           aria-describedby={this.describedBy}
           onCancel={(event: Event) => this.handleCancel(event)}
           onPointerDown={(event: PointerEvent) => this.handleBackdropPointerDown(event)}
           onKeyDown={(event: KeyboardEvent) => this.handleKeyDown(event)}
           style={{
-            width: `min(${this.resolvedWidth}, calc(100vw - 2 * var(--dimension-space-200)))`,
+            width: this.fullscreen
+              ? '100%'
+              : `min(${this.resolvedWidth}, calc(100vw - 2 * var(--dimension-space-200)))`,
           }}
         >
           <div class="modal-header ds-chrome-header ds-chrome-header--bounded">

@@ -52,6 +52,8 @@ import { DrawerAfterCloseDetail, DrawerBodyInset, DrawerCloseDetail, DrawerSide,
 import { FileUploadAction, FileUploadItem, FileUploadSelection } from "./components/FileUpload/file-upload-model";
 import { FilterMenuChangeDetail as FilterMenuChangeDetail1, FilterMenuFilter as FilterMenuFilter1, FilterMenuFooterLayout, FilterMenuMatchModeChangeDetail as FilterMenuMatchModeChangeDetail1, FilterMenuMatchModes as FilterMenuMatchModes1, FilterMenuSize, FilterMenuValues as FilterMenuValues1, FilterMenuWidth } from "./components/FilterMenu/FilterMenu";
 import { AnchoredAlign, AnchoredSide } from "./utils/anchored-position";
+import { GalleryImage, GalleryRequest } from "./components/Gallery/gallery-model";
+import { ModalCloseDetail } from "./components/Modal/Modal";
 import { IconColor as IconColor1, IconSize } from "./components/Icon/Icon";
 import { ImageView, ImageViewAction } from "./components/ImagePanZoom/image-view";
 import { InputSize, InputTextAlign, InputType, InputWidth } from "./components/Input/Input";
@@ -69,7 +71,7 @@ import { MobileBarNavDestinationDetail } from "./components/MobileBarNav/mobile-
 import { MobileHeaderHeadingLevel, MobileHeaderSectionsPresentation, MobileHeaderTone } from "./components/MobileHeader/mobile-header-types";
 import { TabGroupItem, TabItem } from "./components/TabGroup/tab-item-utils";
 import { TabGroupSize, TabGroupWidth } from "./components/TabGroup/TabGroup";
-import { ModalCloseDetail, ModalWidth } from "./components/Modal/Modal";
+import { ModalCloseDetail as ModalCloseDetail1, ModalWidth } from "./components/Modal/Modal";
 import { PaginationChangeDetail, PaginationPageSizeMode } from "./components/Pagination/pagination-types";
 import { ChromeTransitionDetail } from "./shell/chrome-transition";
 import { PanelSubNavItem } from "./components/PanelSubNav/panel-sub-nav-types";
@@ -149,6 +151,8 @@ export { DrawerAfterCloseDetail, DrawerBodyInset, DrawerCloseDetail, DrawerSide,
 export { FileUploadAction, FileUploadItem, FileUploadSelection } from "./components/FileUpload/file-upload-model";
 export { FilterMenuChangeDetail as FilterMenuChangeDetail1, FilterMenuFilter as FilterMenuFilter1, FilterMenuFooterLayout, FilterMenuMatchModeChangeDetail as FilterMenuMatchModeChangeDetail1, FilterMenuMatchModes as FilterMenuMatchModes1, FilterMenuSize, FilterMenuValues as FilterMenuValues1, FilterMenuWidth } from "./components/FilterMenu/FilterMenu";
 export { AnchoredAlign, AnchoredSide } from "./utils/anchored-position";
+export { GalleryImage, GalleryRequest } from "./components/Gallery/gallery-model";
+export { ModalCloseDetail } from "./components/Modal/Modal";
 export { IconColor as IconColor1, IconSize } from "./components/Icon/Icon";
 export { ImageView, ImageViewAction } from "./components/ImagePanZoom/image-view";
 export { InputSize, InputTextAlign, InputType, InputWidth } from "./components/Input/Input";
@@ -166,7 +170,7 @@ export { MobileBarNavDestinationDetail } from "./components/MobileBarNav/mobile-
 export { MobileHeaderHeadingLevel, MobileHeaderSectionsPresentation, MobileHeaderTone } from "./components/MobileHeader/mobile-header-types";
 export { TabGroupItem, TabItem } from "./components/TabGroup/tab-item-utils";
 export { TabGroupSize, TabGroupWidth } from "./components/TabGroup/TabGroup";
-export { ModalCloseDetail, ModalWidth } from "./components/Modal/Modal";
+export { ModalCloseDetail as ModalCloseDetail1, ModalWidth } from "./components/Modal/Modal";
 export { PaginationChangeDetail, PaginationPageSizeMode } from "./components/Pagination/pagination-types";
 export { ChromeTransitionDetail } from "./shell/chrome-transition";
 export { PanelSubNavItem } from "./components/PanelSubNav/panel-sub-nav-types";
@@ -2372,6 +2376,22 @@ export namespace Components {
          */
         "width": FilterMenuWidth;
     }
+    interface DsGallery {
+        /**
+          * Replace this array to update order, sources, permissions or feedback.
+          * @default []
+         */
+        "items": GalleryImage[];
+        /**
+          * Controlled visibility. Set false to accept a close request.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Active image ID. Missing IDs display the first remaining image.
+         */
+        "selectedId"?: string;
+    }
     interface DsIcon {
         /**
           * Semantic foreground color token, or a raw CSS var reference. `tertiary` and the still-fainter `quaternary` are restricted to icons inside genuinely inactive/disabled UI or to purely decorative icons; informative icons must retain sufficient contrast.
@@ -2411,6 +2431,10 @@ export namespace Components {
           * @default false
          */
         "hideControls": boolean;
+        /**
+          * Return keyboard focus to the inspection surface from an external toolbar.
+         */
+        "setFocus": () => Promise<void>;
         /**
           * Relative, HTTP(S) or application-owned blob URL. Replacing it resets the view.
          */
@@ -3290,6 +3314,11 @@ export namespace Components {
           * @default ''
          */
         "description": string;
+        /**
+          * Fill the visual viewport and let the content supply its own insets. Overrides modalWidth.
+          * @default false
+         */
+        "fullscreen": boolean;
         "heading": string;
         /**
           * @default 'md'
@@ -5688,6 +5717,10 @@ export interface DsFilterMenuCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLDsFilterMenuElement;
 }
+export interface DsGalleryCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLDsGalleryElement;
+}
 export interface DsImagePanZoomCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLDsImagePanZoomElement;
@@ -6639,6 +6672,25 @@ declare global {
         prototype: HTMLDsFilterMenuElement;
         new (): HTMLDsFilterMenuElement;
     };
+    interface HTMLDsGalleryElementEventMap {
+        "dsGallerySelect": string;
+        "dsGalleryClose": ModalCloseDetail;
+        "dsGalleryAction": GalleryRequest;
+    }
+    interface HTMLDsGalleryElement extends Components.DsGallery, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLDsGalleryElementEventMap>(type: K, listener: (this: HTMLDsGalleryElement, ev: DsGalleryCustomEvent<HTMLDsGalleryElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLDsGalleryElementEventMap>(type: K, listener: (this: HTMLDsGalleryElement, ev: DsGalleryCustomEvent<HTMLDsGalleryElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLDsGalleryElement: {
+        prototype: HTMLDsGalleryElement;
+        new (): HTMLDsGalleryElement;
+    };
     interface HTMLDsIconElement extends Components.DsIcon, HTMLStencilElement {
     }
     var HTMLDsIconElement: {
@@ -6947,7 +6999,7 @@ declare global {
         new (): HTMLDsMobileSheetNavElement;
     };
     interface HTMLDsModalElementEventMap {
-        "dsClose": ModalCloseDetail;
+        "dsClose": ModalCloseDetail1;
         "dsAfterClose": void;
     }
     interface HTMLDsModalElement extends Components.DsModal, HTMLStencilElement {
@@ -7617,6 +7669,7 @@ declare global {
         "ds-field": HTMLDsFieldElement;
         "ds-file-upload": HTMLDsFileUploadElement;
         "ds-filter-menu": HTMLDsFilterMenuElement;
+        "ds-gallery": HTMLDsGalleryElement;
         "ds-icon": HTMLDsIconElement;
         "ds-image-pan-zoom": HTMLDsImagePanZoomElement;
         "ds-inline-banner-settings": HTMLDsInlineBannerSettingsElement;
@@ -10113,6 +10166,34 @@ declare namespace LocalJSX {
          */
         "width"?: FilterMenuWidth;
     }
+    interface DsGallery {
+        /**
+          * Replace this array to update order, sources, permissions or feedback.
+          * @default []
+         */
+        "items"?: GalleryImage[];
+        /**
+          * File action intent. Save rotation reports clockwise degrees relative to the source.
+         */
+        "onDsGalleryAction"?: (event: DsGalleryCustomEvent<GalleryRequest>) => void;
+        /**
+          * Dismissal request. The application owns open.
+         */
+        "onDsGalleryClose"?: (event: DsGalleryCustomEvent<ModalCloseDetail>) => void;
+        /**
+          * Requested ID. Update selectedId to accept navigation.
+         */
+        "onDsGallerySelect"?: (event: DsGalleryCustomEvent<string>) => void;
+        /**
+          * Controlled visibility. Set false to accept a close request.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Active image ID. Missing IDs display the first remaining image.
+         */
+        "selectedId"?: string;
+    }
     interface DsIcon {
         /**
           * Semantic foreground color token, or a raw CSS var reference. `tertiary` and the still-fainter `quaternary` are restricted to icons inside genuinely inactive/disabled UI or to purely decorative icons; informative icons must retain sufficient contrast.
@@ -11070,6 +11151,11 @@ declare namespace LocalJSX {
           * @default ''
          */
         "description"?: string;
+        /**
+          * Fill the visual viewport and let the content supply its own insets. Overrides modalWidth.
+          * @default false
+         */
+        "fullscreen"?: boolean;
         "heading": string;
         /**
           * @default 'md'
@@ -11080,9 +11166,9 @@ declare namespace LocalJSX {
          */
         "onDsAfterClose"?: (event: DsModalCustomEvent<void>) => void;
         /**
-          * Emitted when an internal dismissal control requests that the modal close.
+          * Emitted when an internal dismissal control requests that the modal close. Cancel it to keep open under owner control.
          */
-        "onDsClose"?: (event: DsModalCustomEvent<ModalCloseDetail>) => void;
+        "onDsClose"?: (event: DsModalCustomEvent<ModalCloseDetail1>) => void;
         /**
           * @default false
          */
@@ -13971,6 +14057,10 @@ declare namespace LocalJSX {
         "footerLayout": FilterMenuFooterLayout;
         "initialFocusVisible": boolean;
     }
+    interface DsGalleryAttributes {
+        "open": boolean;
+        "selectedId": string;
+    }
     interface DsIconAttributes {
         "name": string;
         "size": IconSize;
@@ -14219,6 +14309,7 @@ declare namespace LocalJSX {
         "description": string;
         "closeAriaLabel": string;
         "modalWidth": ModalWidth | string;
+        "fullscreen": boolean;
         "ariaDescribedby": string | undefined;
     }
     interface DsNavigationTabGroupAttributes {
@@ -14762,6 +14853,7 @@ declare namespace LocalJSX {
         "ds-field": Omit<DsField, keyof DsFieldAttributes> & { [K in keyof DsField & keyof DsFieldAttributes]?: DsField[K] } & { [K in keyof DsField & keyof DsFieldAttributes as `attr:${K}`]?: DsFieldAttributes[K] } & { [K in keyof DsField & keyof DsFieldAttributes as `prop:${K}`]?: DsField[K] };
         "ds-file-upload": Omit<DsFileUpload, keyof DsFileUploadAttributes> & { [K in keyof DsFileUpload & keyof DsFileUploadAttributes]?: DsFileUpload[K] } & { [K in keyof DsFileUpload & keyof DsFileUploadAttributes as `attr:${K}`]?: DsFileUploadAttributes[K] } & { [K in keyof DsFileUpload & keyof DsFileUploadAttributes as `prop:${K}`]?: DsFileUpload[K] };
         "ds-filter-menu": Omit<DsFilterMenu, keyof DsFilterMenuAttributes> & { [K in keyof DsFilterMenu & keyof DsFilterMenuAttributes]?: DsFilterMenu[K] } & { [K in keyof DsFilterMenu & keyof DsFilterMenuAttributes as `attr:${K}`]?: DsFilterMenuAttributes[K] } & { [K in keyof DsFilterMenu & keyof DsFilterMenuAttributes as `prop:${K}`]?: DsFilterMenu[K] };
+        "ds-gallery": Omit<DsGallery, keyof DsGalleryAttributes> & { [K in keyof DsGallery & keyof DsGalleryAttributes]?: DsGallery[K] } & { [K in keyof DsGallery & keyof DsGalleryAttributes as `attr:${K}`]?: DsGalleryAttributes[K] } & { [K in keyof DsGallery & keyof DsGalleryAttributes as `prop:${K}`]?: DsGallery[K] };
         "ds-icon": Omit<DsIcon, keyof DsIconAttributes> & { [K in keyof DsIcon & keyof DsIconAttributes]?: DsIcon[K] } & { [K in keyof DsIcon & keyof DsIconAttributes as `attr:${K}`]?: DsIconAttributes[K] } & { [K in keyof DsIcon & keyof DsIconAttributes as `prop:${K}`]?: DsIcon[K] };
         "ds-image-pan-zoom": Omit<DsImagePanZoom, keyof DsImagePanZoomAttributes> & { [K in keyof DsImagePanZoom & keyof DsImagePanZoomAttributes]?: DsImagePanZoom[K] } & { [K in keyof DsImagePanZoom & keyof DsImagePanZoomAttributes as `attr:${K}`]?: DsImagePanZoomAttributes[K] } & { [K in keyof DsImagePanZoom & keyof DsImagePanZoomAttributes as `prop:${K}`]?: DsImagePanZoom[K] } & OneOf<"src", DsImagePanZoom["src"], DsImagePanZoomAttributes["src"]> & OneOf<"alt", DsImagePanZoom["alt"], DsImagePanZoomAttributes["alt"]>;
         "ds-inline-banner-settings": Omit<DsInlineBannerSettings, keyof DsInlineBannerSettingsAttributes> & { [K in keyof DsInlineBannerSettings & keyof DsInlineBannerSettingsAttributes]?: DsInlineBannerSettings[K] } & { [K in keyof DsInlineBannerSettings & keyof DsInlineBannerSettingsAttributes as `attr:${K}`]?: DsInlineBannerSettingsAttributes[K] } & { [K in keyof DsInlineBannerSettings & keyof DsInlineBannerSettingsAttributes as `prop:${K}`]?: DsInlineBannerSettings[K] } & OneOf<"description", DsInlineBannerSettings["description"], DsInlineBannerSettingsAttributes["description"]>;
@@ -14899,6 +14991,7 @@ declare module "@stencil/core" {
             "ds-field": LocalJSX.IntrinsicElements["ds-field"] & JSXBase.HTMLAttributes<HTMLDsFieldElement>;
             "ds-file-upload": LocalJSX.IntrinsicElements["ds-file-upload"] & JSXBase.HTMLAttributes<HTMLDsFileUploadElement>;
             "ds-filter-menu": LocalJSX.IntrinsicElements["ds-filter-menu"] & JSXBase.HTMLAttributes<HTMLDsFilterMenuElement>;
+            "ds-gallery": LocalJSX.IntrinsicElements["ds-gallery"] & JSXBase.HTMLAttributes<HTMLDsGalleryElement>;
             "ds-icon": LocalJSX.IntrinsicElements["ds-icon"] & JSXBase.HTMLAttributes<HTMLDsIconElement>;
             "ds-image-pan-zoom": LocalJSX.IntrinsicElements["ds-image-pan-zoom"] & JSXBase.HTMLAttributes<HTMLDsImagePanZoomElement>;
             "ds-inline-banner-settings": LocalJSX.IntrinsicElements["ds-inline-banner-settings"] & JSXBase.HTMLAttributes<HTMLDsInlineBannerSettingsElement>;

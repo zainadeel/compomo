@@ -1,0 +1,230 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gallery",
+  "title": "Gallery",
+  "description": "Review a collection of images in a fullscreen dialog.",
+  "type": "registry:ui",
+  "meta": {
+    "library": "@ds-mo/ui",
+    "distribution": "npm",
+    "storybook": "https://zainadeel.github.io/compomo/?path=/story/gallery",
+    "source": "src/wc/components/Gallery/Gallery.tsx",
+    "intentStatus": "complete",
+    "intent": {
+      "audience": "general",
+      "status": "experimental",
+      "summary": "Review a collection of images in a fullscreen dialog.",
+      "useWhen": [
+        "A thumbnail or uploaded image leads into a focused inspection of related images."
+      ],
+      "avoidWhen": [
+        "People need inline browsing, a static thumbnail or PDF paging."
+      ],
+      "alternatives": [
+        {
+          "when": "Inspect one image inline.",
+          "component": "component:ds-image-pan-zoom",
+          "reason": "The standalone surface handles fitting and manual transforms."
+        },
+        {
+          "when": "Review files that include PDFs.",
+          "component": "component:ds-document-viewer",
+          "reason": "DocumentViewer supports mixed files and multi-page documents."
+        }
+      ],
+      "commonlyComposedWith": [
+        "component:ds-file-upload"
+      ],
+      "accessibility": [
+        "Name each image and describe its contents. Keep the opener mounted for focus return or provide a replacement focus target after dismissal.",
+        "Focus the image to navigate with left and right at fit. While magnified, arrows pan. Visible buttons provide alternatives to swipes and dragging."
+      ],
+      "states": [
+        "The application owns visibility, selection, image URLs, permissions, confirmation and persistence. Replace the collection to reflect accepted changes. Missing selections display the first remaining item.",
+        "Only the active image loads. View rotation is temporary. To persist a rotation, replace the source with the updated image after saving."
+      ],
+      "responsiveBehavior": [
+        "The dialog fills the viewport. Controls wrap while the image refits. Pinch zoom remains available."
+      ],
+      "styling": {
+        "rationale": "Gallery owns the fullscreen inspection surface, image fit and responsive controls. The application owns the trigger and surrounding workflow.",
+        "protected": [],
+        "customProperties": []
+      }
+    },
+    "api": {
+      "props": {
+        "items": {
+          "type": "GalleryImage[]",
+          "resolvedType": "GalleryImage[]",
+          "default": "[]",
+          "required": false,
+          "mutable": false,
+          "description": "Replace this array to update order, sources, permissions or feedback."
+        },
+        "open": {
+          "type": "boolean",
+          "resolvedType": "boolean",
+          "attribute": "open",
+          "default": "false",
+          "required": false,
+          "mutable": false,
+          "description": "Controlled visibility. Set false to accept a close request."
+        },
+        "selectedId": {
+          "type": "string",
+          "resolvedType": "string | undefined",
+          "attribute": "selected-id",
+          "required": false,
+          "mutable": false,
+          "description": "Active image ID. Missing IDs display the first remaining image."
+        }
+      },
+      "events": [
+        {
+          "name": "dsGalleryAction",
+          "detail": "GalleryRequest",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "description": "File action intent. Save rotation reports clockwise degrees relative to the source."
+        },
+        {
+          "name": "dsGalleryClose",
+          "detail": "ModalCloseDetail",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "description": "Dismissal request. The application owns open."
+        },
+        {
+          "name": "dsGallerySelect",
+          "detail": "string",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "description": "Requested ID. Update selectedId to accept navigation."
+        }
+      ],
+      "methods": [],
+      "slots": []
+    },
+    "props": {
+      "items": {
+        "type": "GalleryImage[]",
+        "resolvedType": "GalleryImage[]",
+        "default": "[]",
+        "required": false,
+        "mutable": false,
+        "description": "Replace this array to update order, sources, permissions or feedback."
+      },
+      "open": {
+        "type": "boolean",
+        "resolvedType": "boolean",
+        "attribute": "open",
+        "default": "false",
+        "required": false,
+        "mutable": false,
+        "description": "Controlled visibility. Set false to accept a close request."
+      },
+      "selectedId": {
+        "type": "string",
+        "resolvedType": "string | undefined",
+        "attribute": "selected-id",
+        "required": false,
+        "mutable": false,
+        "description": "Active image ID. Missing IDs display the first remaining image."
+      }
+    },
+    "events": [
+      {
+        "name": "dsGalleryAction",
+        "detail": "GalleryRequest",
+        "bubbles": true,
+        "cancelable": true,
+        "composed": true,
+        "description": "File action intent. Save rotation reports clockwise degrees relative to the source."
+      },
+      {
+        "name": "dsGalleryClose",
+        "detail": "ModalCloseDetail",
+        "bubbles": true,
+        "cancelable": true,
+        "composed": true,
+        "description": "Dismissal request. The application owns open."
+      },
+      {
+        "name": "dsGallerySelect",
+        "detail": "string",
+        "bubbles": true,
+        "cancelable": true,
+        "composed": true,
+        "description": "Requested ID. Update selectedId to accept navigation."
+      }
+    ],
+    "methods": [],
+    "slots": [],
+    "exports": {
+      "customElement": "ds-gallery",
+      "react": "DsGallery",
+      "vue": "DsGallery",
+      "angular": "DsGallery"
+    },
+    "consumption": {
+      "install": "npm install @ds-mo/ui @ds-mo/tokens @ds-mo/icons",
+      "cssSetup": "import '@ds-mo/tokens';\nimport '@ds-mo/tokens/reset';\nimport '@ds-mo/tokens/globals';",
+      "customElements": {
+        "import": "import '@ds-mo/ui/dist/components/ds-gallery.js';",
+        "example": "<ds-gallery></ds-gallery>"
+      },
+      "react": {
+        "import": "import { DsGallery } from '@ds-mo/ui/react';",
+        "example": "<DsGallery />"
+      },
+      "vue": {
+        "import": "import { DsGallery } from '@ds-mo/ui/vue';",
+        "example": "<DsGallery />"
+      },
+      "angular": {
+        "import": "import { DsGallery } from '@ds-mo/ui/angular/ds-gallery';",
+        "example": "<ds-gallery></ds-gallery>"
+      },
+      "complexPropertyNote": "Assign these non-primitive values as JavaScript properties: items.",
+      "peerDependencies": {
+        "required": [
+          "@ds-mo/tokens ^10.2.0",
+          "@ds-mo/icons ^8.7.0"
+        ],
+        "frameworks": "Custom Elements; React 18/19 wrappers; Vue 3 wrappers; Angular 19-22 standalone adapters."
+      }
+    }
+  },
+  "dependencies": [
+    "@ds-mo/ui",
+    "@ds-mo/tokens"
+  ],
+  "registryDependencies": [
+    "button-unfilled",
+    "image-pan-zoom",
+    "modal",
+    "text",
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "src/wc/components/Gallery/Gallery.css",
+      "content": "@import '../../utils/visually-hidden.css';\n@import '../../utils/forced-colors.css';\n\n:host {\n  display: contents;\n}\n\n.gallery {\n  display: flex;\n  flex-direction: column;\n  flex: 1 0 auto;\n  min-width: 0;\n}\n\n.gallery ds-image-pan-zoom {\n  flex: 1 1 auto;\n  height: var(--dimension-size-800);\n}\n\n/* A fitted image reserves horizontal swipes. A magnified one owns its pan axes. */\n.fitted {\n  touch-action: pan-y pinch-zoom;\n}\n\n.toolbar,\n.group,\n.empty {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-wrap: wrap;\n  gap: var(--dimension-space-025);\n}\n\n.empty {\n  flex: 1;\n}\n\n.toolbar {\n  padding: var(--dimension-space-100);\n  gap: var(--dimension-space-100);\n  border-top: var(--dimension-stroke-width-012) solid var(--color-border-tertiary);\n}\n\n.navigation,\n.files {\n  flex: 1 0 auto;\n}\n\n.navigation {\n  justify-content: flex-start;\n}\n\n.files {\n  justify-content: flex-end;\n}\n\n@media (width < 768px) {\n  .toolbar {\n    justify-content: space-between;\n  }\n  .inspection {\n    order: 1;\n    flex-basis: 100%;\n  }\n  .files:empty {\n    display: none;\n  }\n}\n\n.inspection {\n  gap: var(--dimension-space-050) var(--dimension-space-200);\n}\n\n.level {\n  min-width: var(--dimension-size-600);\n  text-align: center;\n}\n\n.level,\n.navigation {\n  font-variant-numeric: tabular-nums;\n}\n\n.feedback:not(:empty) {\n  padding: var(--dimension-space-100);\n  overflow-wrap: anywhere;\n  text-align: center;\n}\n\n@media (forced-colors: active) {\n  .toolbar {\n    border-color: var(--ds-forced-color-content);\n  }\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/wc/components/Gallery/Gallery.tsx",
+      "content": "import {\n  Component,\n  Element,\n  Event,\n  EventEmitter,\n  h,\n  Host,\n  Prop,\n  State,\n  Watch,\n} from '@stencil/core';\nimport { imageCommands, initialView, type ImageViewAction } from '../ImagePanZoom/image-view';\nimport { ConnectionTasks } from '../../utils/connection-tasks';\nimport type { ModalCloseDetail } from '../Modal/Modal';\nimport {\n  galleryIndex,\n  swipeStep,\n  type GalleryAction,\n  type GalleryImage,\n  type GalleryRequest,\n} from './gallery-model';\n\nlet galleryId = 0;\n\nconst progress = {\n  download: 'Downloading original…',\n  'save-rotation': 'Saving rotation…',\n  remove: 'Removing image…',\n};\n\nconst fileCommands: Record<GalleryAction, [string, string]> = {\n  download: ['Download original', 'Download'],\n  'save-rotation': ['Save rotation', 'Check'],\n  remove: ['Remove image', 'Trash'],\n};\n\n@Component({ tag: 'ds-gallery', styleUrl: 'Gallery.css', scoped: true })\nexport class Gallery {\n  @Element() el!: HTMLElement;\n  /** Controlled visibility. Set false to accept a close request. */\n  @Prop() open = false;\n  /** Replace this array to update order, sources, permissions or feedback. */\n  @Prop() items: GalleryImage[] = [];\n  /** Active image ID. Missing IDs display the first remaining image. */\n  @Prop() selectedId?: string;\n  /** Requested ID. Update selectedId to accept navigation. */\n  @Event() dsGallerySelect!: EventEmitter<string>;\n  /** Dismissal request. The application owns open. */\n  @Event() dsGalleryClose!: EventEmitter<ModalCloseDetail>;\n  /** File action intent. Save rotation reports clockwise degrees relative to the source. */\n  @Event() dsGalleryAction!: EventEmitter<GalleryRequest>;\n\n  @State() private view = initialView('loading');\n  private readonly hintId = 'ds-gallery-hint-' + ++galleryId;\n  private viewer?: HTMLDsImagePanZoomElement;\n  private active?: GalleryImage;\n  private generation = 0;\n  private swipe?: { id: number; x: number; y: number; time: number };\n  private readonly tasks = new ConnectionTasks(() => this.el.isConnected);\n\n  componentWillLoad() {\n    this.reconcile();\n  }\n\n  disconnectedCallback() {\n    this.swipe = undefined;\n    this.tasks.cancel();\n  }\n\n  @Watch('open')\n  @Watch('items')\n  @Watch('selectedId')\n  private reconcile() {\n    const item = this.open ? this.items[galleryIndex(this.items, this.selectedId)] : undefined;\n    if (this.active?.id !== item?.id || this.active?.src !== item?.src) this.restart();\n    this.active = item;\n  }\n\n  private restart() {\n    this.swipe = undefined;\n    this.generation++;\n    this.view = initialView('loading');\n  }\n\n  componentWillRender() {\n    const focused = this.el.ownerDocument.activeElement;\n    if (!this.open || !(focused instanceof HTMLElement) || !this.el.contains(focused)) return;\n    // Wait for the new image and control disabled states to render. Never steal\n    // focus back from a user who has already moved to a different control.\n    this.tasks.frame(() => {\n      if (!this.open || (focused.isConnected && !focused.matches(':disabled'))) return;\n      const doc = this.el.ownerDocument;\n      if (doc.activeElement !== doc.body && doc.activeElement !== focused) return;\n      if (this.viewer) void this.viewer.setFocus();\n      else this.el.querySelector<HTMLElement>('.empty')?.focus();\n    });\n  }\n\n  private move(step: number) {\n    if (!this.open || !this.el.isConnected || !step) return;\n    const target = this.items[galleryIndex(this.items, this.selectedId) + step];\n    if (target) this.dsGallerySelect.emit(target.id);\n  }\n\n  private keyDown = (event: KeyboardEvent) => {\n    if (\n      event.defaultPrevented ||\n      event.altKey ||\n      event.metaKey ||\n      event.shiftKey ||\n      event.ctrlKey ||\n      event.isComposing ||\n      this.view.zoom !== 1\n    )\n      return;\n    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;\n    event.preventDefault();\n    this.move(event.key === 'ArrowLeft' ? -1 : 1);\n  };\n\n  private startSwipe = (event: PointerEvent) => {\n    if (event.pointerType !== 'touch' || this.items.length < 2) return;\n    this.swipe =\n      event.isPrimary && this.view.zoom === 1\n        ? { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp }\n        : undefined;\n  };\n\n  private endSwipe = (event: PointerEvent) => {\n    const start = this.swipe;\n    this.swipe = undefined;\n    if (!start || event.pointerId !== start.id || this.view.zoom !== 1) return;\n    this.move(\n      swipeStep(event.clientX - start.x, event.clientY - start.y, event.timeStamp - start.time)\n    );\n  };\n\n  private button(\n    [label, icon]: [string, string],\n    run: () => void,\n    disabled = false,\n    busy = false,\n    key?: string\n  ) {\n    return (\n      <ds-tooltip key={key} label={label} size=\"sm\" describedBy={false}>\n        <ds-button-unfilled\n          size=\"md\"\n          variant=\"icon\"\n          icon={icon}\n          aria-label={label}\n          hasBorder={false}\n          isInactive={disabled && !busy}\n          isLoading={busy}\n          onDsClick={event => {\n            event.stopPropagation();\n            if (this.el.isConnected && this.open && !disabled && !busy) run();\n          }}\n        />\n      </ds-tooltip>\n    );\n  }\n\n  private command(action: ImageViewAction) {\n    return this.button(\n      imageCommands[action],\n      () => void this.viewer?.applyAction(action),\n      !this.view.actions.includes(action)\n    );\n  }\n\n  private request(item: GalleryImage, action: GalleryAction) {\n    const current = this.active;\n    if (\n      !current ||\n      item.id !== current.id ||\n      item.src !== current.src ||\n      current.busy ||\n      current.disabled ||\n      !current.actions?.includes(action)\n    )\n      return;\n    if (action === 'save-rotation') {\n      if (this.view.status === 'ready' && this.view.rotation)\n        this.dsGalleryAction.emit({ id: item.id, action, rotation: this.view.rotation });\n    } else this.dsGalleryAction.emit({ id: item.id, action });\n  }\n\n  private controls(item: GalleryImage, index: number) {\n    const { status, zoom, rotation } = this.view;\n    return (\n      <div class=\"toolbar\">\n        <div class=\"navigation group\" role=\"group\" aria-label=\"Image navigation\">\n          {this.button(['Previous image', 'ChevronLeft'], () => this.move(-1), index === 0)}\n          <ds-text variant=\"text-body-small\" emphasis as=\"span\" role=\"status\" aria-atomic=\"true\">\n            <span class=\"ds-visually-hidden\">{item.title}, </span>\n            {index + 1} of {this.items.length}\n          </ds-text>\n          {this.button(\n            ['Next image', 'ChevronRight'],\n            () => this.move(1),\n            index === this.items.length - 1\n          )}\n        </div>\n        {status === 'error' ? (\n          <ds-button-unfilled\n            size=\"sm\"\n            label=\"Retry\"\n            onDsClick={e => {\n              e.stopPropagation();\n              this.restart();\n            }}\n          />\n        ) : (\n          <div class=\"inspection group\" role=\"group\" aria-label=\"Image controls\">\n            <div class=\"group\">\n              {this.command('zoom-out')}\n              <ds-text class=\"level\" as=\"span\" variant=\"text-body-small\" emphasis>\n                {status === 'ready' ? Math.round(zoom * 100) + '%' : '—'}\n              </ds-text>\n              {this.command('zoom-in')}\n              {this.command('rotate')}\n              {this.command('reset')}\n            </div>\n            <div class=\"group\">\n              {this.command('pan-left')}\n              {this.command('pan-up')}\n              {this.command('pan-down')}\n              {this.command('pan-right')}\n            </div>\n          </div>\n        )}\n        <div class=\"files group\">\n          {item.actions?.map(action =>\n            this.button(\n              fileCommands[action],\n              () => this.request(item, action),\n              !!item.disabled ||\n                !!item.busy ||\n                (action === 'save-rotation' && (!rotation || status !== 'ready')),\n              item.busy === action,\n              item.id + ':' + action\n            )\n          )}\n        </div>\n      </div>\n    );\n  }\n\n  render() {\n    const item = this.active;\n    const generation = this.generation;\n    return (\n      <Host>\n        <ds-modal\n          open={this.open}\n          fullscreen\n          heading={item?.title || 'Gallery'}\n          closeAriaLabel=\"Close gallery\"\n          ariaDescribedby={this.items.length > 1 ? this.hintId : undefined}\n          onDsClose={e => {\n            e.preventDefault();\n            e.stopPropagation();\n            if (this.open && this.el.isConnected) this.dsGalleryClose.emit(e.detail);\n          }}\n        >\n          <div class=\"gallery\">\n            <span id={this.hintId} hidden>\n              Focus the image and use left and right arrows to change images at fit. When zoomed in,\n              arrow keys pan.\n            </span>\n            {this.open &&\n              (item ? (\n                [\n                  <ds-image-pan-zoom\n                    key={generation}\n                    ref={el => {\n                      this.viewer = el;\n                    }}\n                    src={item.src}\n                    alt={item.alt}\n                    hideControls\n                    class={{ fitted: this.view.zoom === 1 && this.items.length > 1 }}\n                    onKeyDown={this.keyDown}\n                    onPointerDown={this.startSwipe}\n                    onPointerUp={this.endSwipe}\n                    onPointerCancel={() => {\n                      this.swipe = undefined;\n                    }}\n                    onDsViewChange={e => {\n                      e.stopPropagation();\n                      if (!this.el.isConnected || generation !== this.generation) return;\n                      const v = e.detail;\n                      if (v.zoom !== 1) this.swipe = undefined;\n                      if (\n                        v.status !== this.view.status ||\n                        v.zoom !== this.view.zoom ||\n                        v.rotation !== this.view.rotation ||\n                        v.actions.join() !== this.view.actions.join()\n                      )\n                        this.view = v;\n                    }}\n                  />,\n                  <div class=\"feedback\" role=\"status\">\n                    {item.busy ? (\n                      <ds-text variant=\"text-body-small\">{progress[item.busy]}</ds-text>\n                    ) : (\n                      item.error && (\n                        <ds-text variant=\"text-body-small\" color=\"negative\">\n                          {item.error}\n                        </ds-text>\n                      )\n                    )}\n                  </div>,\n                  this.controls(item, galleryIndex(this.items, this.selectedId)),\n                ]\n              ) : (\n                <ds-text\n                  class=\"empty\"\n                  tabindex=\"-1\"\n                  role=\"status\"\n                  variant=\"text-body-medium\"\n                  align=\"center\"\n                >\n                  No images to review.\n                </ds-text>\n              ))}\n          </div>\n        </ds-modal>\n      </Host>\n    );\n  }\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/wc/components/Gallery/gallery-model.ts",
+      "content": "export type GalleryAction = 'download' | 'save-rotation' | 'remove';\n\nexport interface GalleryImage {\n  /** Unique, stable application identifier. */\n  id: string;\n  title: string;\n  alt: string;\n  /** Relative, HTTP(S) or application-owned blob URL. */\n  src: string;\n  /** Omit for inspection only. */\n  actions?: readonly GalleryAction[];\n  /** Lock file actions while retaining inspection and navigation. */\n  disabled?: boolean;\n  /** Application operation in progress on this image. */\n  busy?: GalleryAction;\n  /** Feedback belonging to this image, cleared by the application. */\n  error?: string;\n}\n\nexport type GalleryRequest =\n  | { id: string; action: 'download' | 'remove' }\n  | { id: string; action: 'save-rotation'; rotation: number };\n\n/** Missing or omitted selections fall back to the first remaining item. */\nexport function galleryIndex(items: readonly GalleryImage[], selectedId?: string) {\n  if (!items.length) return -1;\n  return Math.max(\n    0,\n    items.findIndex(item => item.id === selectedId)\n  );\n}\n\n/** Ignore jitter, predominantly vertical gestures and slow drags. */\nexport function swipeStep(dx: number, dy: number, duration: number) {\n  if (duration > 600 || Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 2) return 0;\n  return dx < 0 ? 1 : -1;\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -56,13 +56,14 @@
   ],
   "states": [
     "The owner opens the modal through the open property and responds to the typed dsClose detail for application state synchronization or dismissal analytics.",
-    "The component mutates open to false for Close, Escape, and backdrop dismissal while retaining its rendered surface through exit motion. The close timer begins only after the closing class has rendered, so the dialog surface and backdrop enter together and exit together before the native top layer closes across browsers.",
+    "Cancel the close request when the owning application needs to decide whether to dismiss. Otherwise the component mutates open to false for Close, Escape, and backdrop dismissal while retaining its rendered surface through exit motion. The close timer begins only after the closing class has rendered, so the dialog surface and backdrop enter together and exit together before the native top layer closes across browsers.",
     "The default slot owns task content; the named footer slot is optional and is hidden when no actions are assigned.",
     "The optional header description remains stacked beneath the title with the shared compact-header rhythm; longer task content belongs in the default slot.",
     "Primary actions use a bold filled button with semantic intent. Secondary and cancel actions use bordered label-only unfilled buttons.",
     "The owner performs save, delete, cancel, and other product consequences before or while closing the modal."
   ],
   "responsiveBehavior": [
+    "Use fullscreen for immersive inspection. The content owns its insets within the safe area and the header stays accessible.",
     "Choose the smallest sm, md, or lg width that fits the focused task; the top-layer dialog clamps to the viewport with token-based outer space.",
     "Content scrolls independently when needed while the header and optional 64px footer remain fixed. The title-only header uses the shared 48px compact geometry and grows when its optional description wraps.",
     "Avoid layouts whose minimum content width exceeds the narrow viewport clamp.",

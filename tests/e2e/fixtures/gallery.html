@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Review delivery images</title>
+    <link rel="stylesheet" href="/tokens/index.css" />
+  </head>
+  <body>
+    <main>
+      <table aria-label="Delivery photos">
+        <tr>
+          <td>
+            <button id="opener" aria-label="Review seal">
+              <img width="80" alt="Seal tag" src="/photo/thumb.svg" />
+            </button>
+          </td>
+        </tr>
+      </table>
+      <ds-gallery></ds-gallery>
+    </main>
+    <script type="module">
+      import '/dist/components/ds-gallery.js';
+      const g = document.querySelector('ds-gallery');
+      g.items = [
+        { id: 'dock', src: '/photo/dock.svg', title: 'Loading dock', alt: 'Dock 14' },
+        {
+          id: 'seal',
+          src: '/photo/seal.svg',
+          title: 'Seal tag',
+          alt: 'Seal 026491',
+          actions: ['download', 'save-rotation', 'remove'],
+        },
+        { id: 'pallet', src: '/photo/pallet.svg', title: 'Pallet', alt: 'Eight boxes' },
+      ];
+      document.querySelector('#opener').onclick = e => {
+        e.currentTarget.focus();
+        g.selectedId = 'seal';
+        g.open = true;
+      };
+      g.addEventListener('dsGallerySelect', e => {
+        g.dataset.request = e.detail;
+        if (!g.hasAttribute('data-reject')) g.selectedId = e.detail;
+      });
+      g.addEventListener('dsGalleryClose', e => {
+        g.dataset.reason = e.detail.reason;
+        if (!g.hasAttribute('data-reject')) g.open = false;
+      });
+      g.addEventListener('dsGalleryAction', e => {
+        g.dataset.action = JSON.stringify(e.detail);
+      });
+      document.documentElement.dataset.ready = 'true';
+    </script>
+  </body>
+</html>

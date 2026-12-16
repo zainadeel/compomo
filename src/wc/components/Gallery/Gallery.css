@@ -1,0 +1,95 @@
+@import '../../utils/visually-hidden.css';
+@import '../../utils/forced-colors.css';
+
+:host {
+  display: contents;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  min-width: 0;
+}
+
+.gallery ds-image-pan-zoom {
+  flex: 1 1 auto;
+  height: var(--dimension-size-800);
+}
+
+/* A fitted image reserves horizontal swipes. A magnified one owns its pan axes. */
+.fitted {
+  touch-action: pan-y pinch-zoom;
+}
+
+.toolbar,
+.group,
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--dimension-space-025);
+}
+
+.empty {
+  flex: 1;
+}
+
+.toolbar {
+  padding: var(--dimension-space-100);
+  gap: var(--dimension-space-100);
+  border-top: var(--dimension-stroke-width-012) solid var(--color-border-tertiary);
+}
+
+.navigation,
+.files {
+  flex: 1 0 auto;
+}
+
+.navigation {
+  justify-content: flex-start;
+}
+
+.files {
+  justify-content: flex-end;
+}
+
+@media (width < 768px) {
+  .toolbar {
+    justify-content: space-between;
+  }
+  .inspection {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .files:empty {
+    display: none;
+  }
+}
+
+.inspection {
+  gap: var(--dimension-space-050) var(--dimension-space-200);
+}
+
+.level {
+  min-width: var(--dimension-size-600);
+  text-align: center;
+}
+
+.level,
+.navigation {
+  font-variant-numeric: tabular-nums;
+}
+
+.feedback:not(:empty) {
+  padding: var(--dimension-space-100);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+@media (forced-colors: active) {
+  .toolbar {
+    border-color: var(--ds-forced-color-content);
+  }
+}

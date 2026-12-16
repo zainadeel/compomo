@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="920" viewBox="0 0 680 920">
+  <title>Sample security seal tag 026491</title>
+  <rect width="680" height="920" fill="#ffcc58"/>
+  <g fill="#122b39" font-family="Arial, sans-serif">
+    <rect x="28" y="28" width="624" height="864" rx="16" fill="none" stroke="#122b39" stroke-width="4"/>
+    <text x="60" y="100" font-size="38" font-weight="bold">Northline Freight</text>
+    <circle cx="573" cy="85" r="32" fill="#fff1bd" stroke="#122b39" stroke-width="7"/>
+    <path d="M28 146H652V292H28Z"/>
+    <text x="340" y="241" fill="white" font-size="58" text-anchor="middle" font-weight="bold" letter-spacing="4">SEAL CHECK</text>
+    <text x="62" y="380" font-size="24" font-weight="bold" letter-spacing="3">SECURITY SEAL NUMBER</text>
+    <text x="340" y="520" font-size="142" text-anchor="middle" font-family="monospace" font-weight="bold" letter-spacing="4">026491</text>
+    <path d="M60 580H620M60 755H620" stroke="#122b39" stroke-width="3"/>
+    <g font-size="24" letter-spacing="2">
+      <text x="62" y="642">SHIPMENT</text>
+      <text x="485" y="642">BAY</text>
+    </g>
+    <g font-size="46" font-weight="bold">
+      <text x="60" y="705">NF-78041</text>
+      <text x="480" y="705">C14</text>
+    </g>
+    <text x="340" y="836" text-anchor="middle" font-weight="bold" font-size="27">Verify before breaking seal</text>
+  </g>
+</svg>

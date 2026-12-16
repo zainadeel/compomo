@@ -8,6 +8,17 @@ export type ImageViewAction =
   | 'pan-up'
   | 'pan-down';
 
+export const imageCommands: Record<ImageViewAction, [string, string]> = {
+  'zoom-out': ['Zoom out', 'Minus'],
+  'zoom-in': ['Zoom in', 'Plus'],
+  rotate: ['Rotate counterclockwise', 'Rotate'],
+  reset: ['Reset view', 'FitToScreen'],
+  'pan-left': ['Pan left', 'ArrowLeft'],
+  'pan-right': ['Pan right', 'ArrowRight'],
+  'pan-up': ['Pan up', 'ArrowUp'],
+  'pan-down': ['Pan down', 'ArrowDown'],
+};
+
 export interface ImageView {
   status: 'loading' | 'ready' | 'error';
   /** Multiple of the fitted size, not the natural image size. */

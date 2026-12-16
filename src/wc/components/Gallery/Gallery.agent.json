@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../agent/schemas/component-agent.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "component:ds-gallery",
+  "kind": "component",
+  "package": "@ds-mo/ui",
+  "tag": "ds-gallery",
+  "audience": "general",
+  "status": "experimental",
+  "summary": "Review a collection of images in a fullscreen dialog.",
+  "useWhen": ["A thumbnail or uploaded image leads into a focused inspection of related images."],
+  "avoidWhen": ["People need inline browsing, a static thumbnail or PDF paging."],
+  "alternatives": [
+    {
+      "when": "Inspect one image inline.",
+      "component": "component:ds-image-pan-zoom",
+      "reason": "The standalone surface handles fitting and manual transforms."
+    },
+    {
+      "when": "Review files that include PDFs.",
+      "component": "component:ds-document-viewer",
+      "reason": "DocumentViewer supports mixed files and multi-page documents."
+    }
+  ],
+  "commonlyComposedWith": ["component:ds-file-upload"],
+  "accessibility": [
+    "Name each image and describe its contents. Keep the opener mounted for focus return or provide a replacement focus target after dismissal.",
+    "Focus the image to navigate with left and right at fit. While magnified, arrows pan. Visible buttons provide alternatives to swipes and dragging."
+  ],
+  "states": [
+    "The application owns visibility, selection, image URLs, permissions, confirmation and persistence. Replace the collection to reflect accepted changes. Missing selections display the first remaining item.",
+    "Only the active image loads. View rotation is temporary. To persist a rotation, replace the source with the updated image after saving."
+  ],
+  "responsiveBehavior": [
+    "The dialog fills the viewport. Controls wrap while the image refits. Pinch zoom remains available."
+  ],
+  "styling": {
+    "rationale": "Gallery owns the fullscreen inspection surface, image fit and responsive controls. The application owns the trigger and surrounding workflow.",
+    "protected": [],
+    "customProperties": []
+  }
+}

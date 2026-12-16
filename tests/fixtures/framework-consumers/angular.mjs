@@ -5,7 +5,9 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { createUploadOwner } from './upload.mjs';
 import { DsReorderableList } from '@ds-mo/ui/angular/ds-reorderable-list';
+import { images } from './gallery.mjs';
 import { documents, pdf } from './documents.mjs';
+import { DsGallery } from '@ds-mo/ui/angular/ds-gallery';
 import { DsDocumentViewer } from '@ds-mo/ui/angular/ds-document-viewer';
 import { DsFileUpload } from '@ds-mo/ui/angular/ds-file-upload';
 import { DsImagePanZoom } from '@ds-mo/ui/angular/ds-image-pan-zoom';
@@ -20,6 +22,9 @@ class Consumer {
     { id: 'a', label: 'Pickup' },
     { id: 'b', label: 'Deliver' },
   ]);
+  images = images;
+  viewing = signal(false);
+  image = signal('dock');
   documents = documents;
   pdf = pdf;
   selected = signal('scan');
@@ -62,6 +67,7 @@ Component({
     ReactiveFormsModule,
     DsFileUpload,
     DsDocumentViewer,
+    DsGallery,
     DsReorderableList,
     DsImagePanZoom,
     DsInput,
@@ -93,6 +99,8 @@ Component({
       <span slot="b">Deliver</span>
     </ds-reorderable-list>
     <ds-document-viewer [files]="documents" [pdf]="pdf" [selectedId]="selected()" (dsDocumentSelect)="selected.set($event.detail)" />
+    <button (click)="viewing.set(true)">Inspect delivery</button>
+    <ds-gallery [items]="images" [open]="viewing()" [selectedId]="image()" (dsGallerySelect)="image.set($event.detail)" (dsGalleryClose)="viewing.set(false)" />
     </ds-shell-app>`,
 })(Consumer);
 await bootstrapApplication(Consumer);
