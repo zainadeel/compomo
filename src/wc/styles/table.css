@@ -1967,10 +1967,10 @@
   --_table-cell-intent: var(--color-border-bold-positive);
 }
 :where(.ds-table__cell[data-cell-highlight='warning']) {
-  --_table-cell-intent: var(--color-border-bold-warning);
+  --_table-cell-intent: var(--color-border-medium-warning);
 }
 :where(.ds-table__cell[data-cell-highlight='caution']) {
-  --_table-cell-intent: var(--color-border-bold-caution);
+  --_table-cell-intent: var(--color-border-medium-caution);
 }
 :where(.ds-table__cell[data-cell-borders~='start']) {
   border-inline-start: var(--dimension-stroke-width-012) solid var(--_table-border-strong);
