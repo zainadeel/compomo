@@ -386,6 +386,25 @@ for (const layout of ['virtual', 'native', 'document'] as const) {
         return matches;
       })
     ).toBe(true);
+    // Warning and caution highlights use the medium contrast; the other intents use bold.
+    expect(
+      await highlight.evaluate(cell => {
+        const accentEl = cell.querySelector('.ds-table__cell-highlight')!;
+        const original = cell.getAttribute('data-cell-highlight');
+        const results = ['warning', 'caution'].map(intent => {
+          cell.setAttribute('data-cell-highlight', intent);
+          const expected = document.createElement('span');
+          expected.style.color = `var(--color-border-medium-${intent})`;
+          accentEl.append(expected);
+          const matches =
+            getComputedStyle(accentEl).outlineColor === getComputedStyle(expected).color;
+          expected.remove();
+          return matches;
+        });
+        cell.setAttribute('data-cell-highlight', original!);
+        return results;
+      })
+    ).toEqual([true, true]);
     expect((await icon.boundingBox())!.width).toBe(20);
     expect((await icon.boundingBox())!.height).toBe(20);
     const primary = table.locator(
