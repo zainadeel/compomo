@@ -1,5 +1,12 @@
 # Changelog
 
+## [17.2.1](https://github.com/zainadeel/compomo/compare/v17.2.0...v17.2.1) (2026-12-22)
+
+
+### Fixed
+
+* use medium contrast for warning and caution table cell highlights ([#762](https://github.com/zainadeel/compomo/issues/762)) ([98ec116](https://github.com/zainadeel/compomo/commit/98ec1168bbf8a7dd935a5fd01b1347643b2407fe))
+
 ## [17.2.0](https://github.com/zainadeel/compomo/compare/v17.1.4...v17.2.0) (2026-12-16)
 
 
