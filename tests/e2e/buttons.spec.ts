@@ -202,7 +202,9 @@ test('split segments stay flush and use border separators in default and rounded
   await expect(borderless.locator('.ds-button-split__divider')).toHaveCSS('height', '20px');
 });
 
-test('split separators match the secondary border of their surface', async ({ page }) => {
+test('split separators match the outline and fall back to a divider without one', async ({
+  page,
+}) => {
   const separatorColors = (id: string, property: string, value: string, token: string) =>
     page.locator(`#${id}`).evaluate(
       async (element, [prop, next, name]) => {
@@ -233,20 +235,56 @@ test('split separators match the secondary border of their surface', async ({ pa
       element.setAttribute('data-theme', value);
     }, theme);
 
-    for (const [background, token] of [
-      ['faint', '--color-border-secondary'],
-      ['medium', '--color-border-on-medium-background-secondary'],
-      ['bold', '--color-border-on-bold-background-secondary'],
-      ['strong', '--color-border-on-strong-background-secondary'],
-      ['translucent', '--color-translucent-border-secondary'],
-      ['inverted', '--color-inverted-border-secondary'],
-      ['media', '--color-media-border-secondary'],
-      ['always-dark', '--color-always-dark-border-secondary'],
-      ['chrome', '--color-chrome-border-secondary'],
+    for (const [background, outlined, borderless] of [
+      ['faint', '--color-border-secondary', '--color-border-tertiary'],
+      [
+        'medium',
+        '--color-border-on-medium-background-secondary',
+        '--color-border-on-medium-background-tertiary',
+      ],
+      [
+        'bold',
+        '--color-border-on-bold-background-secondary',
+        '--color-border-on-bold-background-tertiary',
+      ],
+      [
+        'strong',
+        '--color-border-on-strong-background-secondary',
+        '--color-border-on-strong-background-tertiary',
+      ],
+      [
+        'translucent',
+        '--color-translucent-border-secondary',
+        '--color-translucent-border-tertiary',
+      ],
+      ['inverted', '--color-inverted-border-secondary', '--color-inverted-border-tertiary'],
+      ['media', '--color-media-border-secondary', '--color-media-border-tertiary'],
+      [
+        'always-dark',
+        '--color-always-dark-border-secondary',
+        '--color-always-dark-border-tertiary',
+      ],
+      ['chrome', '--color-chrome-border-secondary', '--color-chrome-divider'],
     ]) {
-      const colors = await separatorColors('unfilled-split-label', 'background', background, token);
-      expect(colors.divider, `unfilled ${background} ${theme}`).toBe(colors.expected);
-      expect(colors.divider, `unfilled ${background} ${theme} outline`).toBe(colors.outline);
+      const name = `unfilled ${background} ${theme}`;
+      const bordered = await separatorColors(
+        'unfilled-split-label',
+        'background',
+        background,
+        outlined
+      );
+      expect(bordered.divider, name).toBe(bordered.expected);
+      expect(bordered.divider, `${name} outline`).toBe(bordered.outline);
+
+      const plain = await separatorColors(
+        'unfilled-split-borderless',
+        'background',
+        background,
+        borderless
+      );
+      expect(plain.outline, `${name} borderless outline`).toBeNull();
+      expect(plain.divider, `${name} borderless`).toBe(plain.expected);
+      expect(plain.divider, `${name} borderless differs`).not.toBe(bordered.divider);
     }
 
     for (const [contrast, token] of [
