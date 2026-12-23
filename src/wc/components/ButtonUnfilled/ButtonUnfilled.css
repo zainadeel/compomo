@@ -9,47 +9,47 @@
   --ds-button-unfilled-dot-ring: var(--color-background-secondary);
   --ds-button-unfilled-border: var(--color-border-secondary);
   --ds-button-split-border: var(--color-border-secondary);
-  --ds-button-split-divider: var(--color-border-tertiary);
+  --ds-button-split-divider: var(--color-border-secondary);
 }
 
 :host(.button-unfilled-host--background-medium) {
   --ds-button-split-border: var(--color-border-on-medium-background-secondary);
-  --ds-button-split-divider: var(--color-border-on-medium-background-tertiary);
+  --ds-button-split-divider: var(--color-border-on-medium-background-secondary);
 }
 
 :host(.button-unfilled-host--background-bold) {
   --ds-button-split-border: var(--color-border-on-bold-background-secondary);
-  --ds-button-split-divider: var(--color-border-on-bold-background-tertiary);
+  --ds-button-split-divider: var(--color-border-on-bold-background-secondary);
 }
 
 :host(.button-unfilled-host--background-strong) {
   --ds-button-split-border: var(--color-border-on-strong-background-secondary);
-  --ds-button-split-divider: var(--color-border-on-strong-background-tertiary);
+  --ds-button-split-divider: var(--color-border-on-strong-background-secondary);
 }
 
 :host(.button-unfilled-host--background-translucent) {
   --ds-button-split-border: var(--color-translucent-border-secondary);
-  --ds-button-split-divider: var(--color-translucent-border-tertiary);
+  --ds-button-split-divider: var(--color-translucent-border-secondary);
 }
 
 :host(.button-unfilled-host--background-inverted) {
   --ds-button-split-border: var(--color-inverted-border-secondary);
-  --ds-button-split-divider: var(--color-inverted-border-tertiary);
+  --ds-button-split-divider: var(--color-inverted-border-secondary);
 }
 
 :host(.button-unfilled-host--background-media) {
   --ds-button-split-border: var(--color-media-border-secondary);
-  --ds-button-split-divider: var(--color-media-border-tertiary);
+  --ds-button-split-divider: var(--color-media-border-secondary);
 }
 
 :host(.button-unfilled-host--background-always-dark) {
   --ds-button-split-border: var(--color-always-dark-border-secondary);
-  --ds-button-split-divider: var(--color-always-dark-border-tertiary);
+  --ds-button-split-divider: var(--color-always-dark-border-secondary);
 }
 
 :host(.button-unfilled-host--background-chrome) {
   --ds-button-split-border: var(--color-chrome-border-secondary);
-  --ds-button-split-divider: var(--color-chrome-divider);
+  --ds-button-split-divider: var(--color-chrome-border-secondary);
 }
 
 .button-unfilled {

@@ -7,19 +7,19 @@
   --ds-button-filled-fg: var(--color-foreground-faint-brand);
   --ds-button-filled-border: var(--color-border-secondary);
   --ds-button-split-border: var(--color-border-secondary);
-  --ds-button-split-divider: var(--color-border-on-bold-background-tertiary);
+  --ds-button-split-divider: var(--color-border-on-bold-background-secondary);
 }
 
 :host(.button-filled-host--contrast-strong) {
-  --ds-button-split-divider: var(--color-border-on-strong-background-tertiary);
+  --ds-button-split-divider: var(--color-border-on-strong-background-secondary);
 }
 
 :host(.button-filled-host--contrast-medium) {
-  --ds-button-split-divider: var(--color-border-on-medium-background-tertiary);
+  --ds-button-split-divider: var(--color-border-on-medium-background-secondary);
 }
 
 :host(.button-filled-host--contrast-faint) {
-  --ds-button-split-divider: var(--color-border-tertiary);
+  --ds-button-split-divider: var(--color-border-secondary);
 }
 
 :host(.button-filled-host--background-medium) {

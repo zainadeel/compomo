@@ -631,7 +631,7 @@
   "files": [
     {
       "path": "src/wc/components/ButtonInverted/ButtonInverted.css",
-      "content": "@import '../../utils/radius.css';\n@import '../../utils/button-base.css';\n@import '../../utils/button-split.css';\n\n:host {\n  --ds-button-split-divider: var(--color-inverted-border-tertiary);\n}\n\n.button-inverted {\n  background-color: var(--color-inverted-background);\n  color: var(--color-inverted-foreground-primary);\n  transition:\n    background-color var(--effect-motion-short-2),\n    color var(--effect-motion-short-2);\n}\n",
+      "content": "@import '../../utils/radius.css';\n@import '../../utils/button-base.css';\n@import '../../utils/button-split.css';\n\n:host {\n  --ds-button-split-divider: var(--color-inverted-border-secondary);\n}\n\n.button-inverted {\n  background-color: var(--color-inverted-background);\n  color: var(--color-inverted-foreground-primary);\n  transition:\n    background-color var(--effect-motion-short-2),\n    color var(--effect-motion-short-2);\n}\n",
       "type": "registry:ui"
     },
     {

@@ -275,17 +275,22 @@ export class Calendar {
                     this.selectionMode === 'single' &&
                     Boolean(day.value) &&
                     day.value === selectedSingle;
-                  const textColor = rangeEdge
-                    ? 'on-bold'
-                    : selected ||
-                        inRange ||
-                        pendingStartDay ||
-                        previewInRange ||
-                        day.value === today
-                      ? 'primary'
-                      : day.inMonth
-                        ? 'secondary'
-                        : 'tertiary';
+                  // Brand fills promise a clickable day, so a selected day that cannot be
+                  // clicked keeps its selection semantics and turns neutral instead.
+                  const inactiveSelection = disabled && (selected || selectedInRange || inRange);
+                  const textColor = inactiveSelection
+                    ? 'tertiary'
+                    : rangeEdge
+                      ? 'on-bold'
+                      : selected ||
+                          inRange ||
+                          pendingStartDay ||
+                          previewInRange ||
+                          day.value === today
+                        ? 'primary'
+                        : day.inMonth
+                          ? 'secondary'
+                          : 'tertiary';
                   return (
                     <button
                       type="button"
@@ -299,9 +304,10 @@ export class Calendar {
                         'calendar-day--range-preview': previewInRange,
                         'calendar-day--range-edge': rangeEdge,
                         'calendar-day--selected': selected,
+                        'calendar-day--inactive-selection': inactiveSelection,
                         'ds-focus-ring-inset': true,
                         'ds-interaction-fill': true,
-                        'ds-interaction-fill--on-bold': rangeEdge,
+                        'ds-interaction-fill--on-bold': rangeEdge && !disabled,
                         'ds-interaction-fill--surface-open': pendingStartDay && !disabled,
                         'ds-interaction-fill--selected': selected && !disabled,
                       }}

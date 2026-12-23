@@ -202,6 +202,65 @@ test('split segments stay flush and use border separators in default and rounded
   await expect(borderless.locator('.ds-button-split__divider')).toHaveCSS('height', '20px');
 });
 
+test('split separators match the secondary border of their surface', async ({ page }) => {
+  const separatorColors = (id: string, property: string, value: string, token: string) =>
+    page.locator(`#${id}`).evaluate(
+      async (element, [prop, next, name]) => {
+        const host = element as HTMLElement & Record<string, unknown>;
+        host[prop] = next;
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const divider = host.querySelector<HTMLElement>('.ds-button-split__divider')!;
+        const outline = host.querySelector<HTMLElement>('.ds-button-split__outline');
+        if (!getComputedStyle(host).getPropertyValue(name).trim()) {
+          throw new Error(`Missing token: ${name}`);
+        }
+        const probe = document.createElement('span');
+        probe.style.color = `var(${name})`;
+        host.append(probe);
+        const expected = getComputedStyle(probe).color;
+        probe.remove();
+        return {
+          expected,
+          divider: getComputedStyle(divider).borderInlineStartColor,
+          outline: outline && getComputedStyle(outline).borderInlineStartColor,
+        };
+      },
+      [property, value, token] as const
+    );
+
+  for (const theme of ['light', 'dark']) {
+    await page.locator('html').evaluate((element, value) => {
+      element.setAttribute('data-theme', value);
+    }, theme);
+
+    for (const [background, token] of [
+      ['faint', '--color-border-secondary'],
+      ['medium', '--color-border-on-medium-background-secondary'],
+      ['bold', '--color-border-on-bold-background-secondary'],
+      ['strong', '--color-border-on-strong-background-secondary'],
+      ['translucent', '--color-translucent-border-secondary'],
+      ['inverted', '--color-inverted-border-secondary'],
+      ['media', '--color-media-border-secondary'],
+      ['always-dark', '--color-always-dark-border-secondary'],
+      ['chrome', '--color-chrome-border-secondary'],
+    ]) {
+      const colors = await separatorColors('unfilled-split-label', 'background', background, token);
+      expect(colors.divider, `unfilled ${background} ${theme}`).toBe(colors.expected);
+      expect(colors.divider, `unfilled ${background} ${theme} outline`).toBe(colors.outline);
+    }
+
+    for (const [contrast, token] of [
+      ['bold', '--color-border-on-bold-background-secondary'],
+      ['strong', '--color-border-on-strong-background-secondary'],
+      ['medium', '--color-border-on-medium-background-secondary'],
+      ['faint', '--color-border-secondary'],
+    ]) {
+      const colors = await separatorColors('filled-split-label', 'contrast', contrast, token);
+      expect(colors.divider, `filled ${contrast} ${theme}`).toBe(colors.expected);
+    }
+  }
+});
+
 test('icon-only split primary and menu segments retain every control size @cross-browser', async ({
   page,
 }) => {
