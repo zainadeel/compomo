@@ -91,7 +91,7 @@ test('keeps split segments on the same inverted recipe and emits separate events
   });
   const expectedDivider = await page.evaluate(() => {
     const probe = document.createElement('div');
-    probe.style.borderColor = 'var(--color-inverted-border-tertiary)';
+    probe.style.borderColor = 'var(--color-inverted-border-secondary)';
     document.body.append(probe);
     const color = getComputedStyle(probe).borderColor;
     probe.remove();

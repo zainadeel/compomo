@@ -1,4 +1,8 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
+import { expectSelectionPaint, type SelectionPaint } from './selection-paint';
+
+const expectSelectedDay = (calendar: Locator, date: string, paint: SelectionPaint) =>
+  expectSelectionPaint(calendar.locator(`[data-date-option="${date}"]`), paint, date);
 
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-09-05T12:00:00'));
@@ -172,4 +176,54 @@ test('page navigation clamps to the last day of a shorter month @cross-browser',
   await marchLast.press('PageUp');
   await expect(calendar.getByRole('grid')).toHaveAttribute('aria-label', 'February 2026');
   await expect(calendar.locator('[data-date-option="2026-02-28"]')).toBeFocused();
+});
+
+test('selected dates are brand colored only while they can be clicked @cross-browser', async ({
+  page,
+}) => {
+  const range = page.locator('#range');
+  const single = page.locator('#single');
+  const bounded = page.locator('#bounded');
+  const inactive = page.locator('#inactive');
+  await range.evaluate(element => {
+    (element as HTMLDsCalendarElement).value = 'range:2026-09-28/2026-10-02';
+  });
+  await bounded.evaluate(element => {
+    const calendar = element as HTMLDsCalendarElement;
+    calendar.selectionMode = 'range';
+    calendar.value = 'range:2026-09-08/2026-09-12';
+  });
+  // Keep the pointer off the days so hover washes cannot mask the resting paint.
+  await page.mouse.move(0, 0);
+
+  for (const theme of ['light', 'dark']) {
+    await page.locator('html').evaluate((element, value) => {
+      element.setAttribute('data-theme', value);
+    }, theme);
+
+    await expectSelectedDay(range, '2026-09-28', 'brand-edge');
+    await expectSelectedDay(range, '2026-09-29', 'brand');
+    // Outside the visible month: inside the range, then its end.
+    await expectSelectedDay(range, '2026-10-01', 'inactive');
+    await expectSelectedDay(range, '2026-10-02', 'inactive');
+
+    // Before min: the range start, then a day inside it.
+    await expectSelectedDay(bounded, '2026-09-08', 'inactive');
+    await expectSelectedDay(bounded, '2026-09-09', 'inactive');
+    await expectSelectedDay(bounded, '2026-09-10', 'brand');
+    await expectSelectedDay(bounded, '2026-09-12', 'brand-edge');
+
+    await expectSelectedDay(inactive, '2026-09-30', 'inactive');
+  }
+
+  // The same dates swap treatment once their own month makes them clickable.
+  await range.getByRole('button', { name: 'Next month' }).click();
+  await page.mouse.move(0, 0);
+  await expectSelectedDay(range, '2026-09-28', 'inactive');
+  await expectSelectedDay(range, '2026-09-29', 'inactive');
+  await expectSelectedDay(range, '2026-10-01', 'brand');
+  await expectSelectedDay(range, '2026-10-02', 'brand-edge');
+
+  await single.getByRole('button', { name: 'Next month' }).click();
+  await expectSelectedDay(single, '2026-09-30', 'inactive');
 });

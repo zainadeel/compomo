@@ -3,7 +3,7 @@
 @import '../../utils/button-split.css';
 
 :host {
-  --ds-button-split-divider: var(--color-inverted-border-tertiary);
+  --ds-button-split-divider: var(--color-inverted-border-secondary);
 }
 
 .button-inverted {

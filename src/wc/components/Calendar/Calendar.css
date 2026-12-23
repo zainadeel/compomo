@@ -105,6 +105,12 @@
   color: var(--color-foreground-on-bold-background-primary);
 }
 
+/* After the brand fills: a selected day that cannot be clicked is neutral, edges included. */
+.calendar-day--inactive-selection {
+  background: var(--color-background-faint-neutral);
+  color: var(--color-foreground-tertiary);
+}
+
 @media (forced-colors: active) {
   .calendar-day--range-edge {
     outline: var(--dimension-stroke-width-012) solid var(--ds-forced-color-content);
