@@ -305,6 +305,8 @@ export class MonthPicker {
                 const enabled = this.available(month);
                 const selected = !!start && month >= start && month <= (end || start);
                 const edge = selected && (month === start || month === end);
+                // Matches Calendar: brand fills mark only selected months that are available.
+                const inactiveSelection = selected && !enabled;
                 const preview = !!from && month >= from && month <= to && !selected;
                 const tabStop = enabled && this.cursor === month;
                 return (
@@ -316,9 +318,10 @@ export class MonthPicker {
                       month: true,
                       'ds-interaction-fill': true,
                       'ds-focus-ring': true,
-                      'ds-interaction-fill--on-bold': edge,
+                      'ds-interaction-fill--on-bold': edge && enabled,
                       edge,
                       inside: selected && !edge,
+                      'inactive-selection': inactiveSelection,
                       preview,
                     }}
                     aria-label={this.labels.full(month)}
@@ -339,7 +342,7 @@ export class MonthPicker {
                       as="span"
                       variant="text-body-medium"
                       class="ds-interaction-fill__content"
-                      color={edge ? 'on-bold' : enabled ? 'primary' : 'tertiary'}
+                      color={!enabled ? 'tertiary' : edge ? 'on-bold' : 'primary'}
                       emphasis={month === today}
                     >
                       {this.labels.short(month)}

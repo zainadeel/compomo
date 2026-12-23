@@ -62,6 +62,10 @@
 .month.edge {
   background: var(--color-background-bold-brand);
 }
+/* After the brand fills: an unavailable selected month is neutral, endpoints included. */
+.month.inactive-selection {
+  background: var(--color-background-faint-neutral);
+}
 .footer {
   display: flex;
   align-items: center;

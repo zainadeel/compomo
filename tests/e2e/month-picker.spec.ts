@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { expectSelectionPaint } from './selection-paint';
 
 const picker = (page: Page) => page.locator('form ds-month-picker');
 const cell = (page: Page, name: string) =>
@@ -122,6 +123,44 @@ test.describe('MonthPicker @cross-browser', () => {
     });
     await expect(button(page, 'Clear')).toBeDisabled();
     expect(await valid(page)).toBe(true);
+  });
+
+  // Values outside min and max are rejected rather than selected, so a selected
+  // month is unavailable only while the whole picker is inactive.
+  test('selected months are brand colored only while they are available', async ({ page }) => {
+    const host = picker(page);
+    const select = (selectionMode: 'single' | 'range', value: string, disabled: boolean) =>
+      host.evaluate(
+        (el: HTMLDsMonthPickerElement, next) => {
+          el.selectionMode = next.selectionMode;
+          el.value = next.value;
+          el.disabled = next.disabled;
+        },
+        { selectionMode, value, disabled }
+      );
+    // Keep the pointer off the months so hover washes cannot mask the resting paint.
+    await page.mouse.move(0, 0);
+
+    for (const theme of ['light', 'dark']) {
+      await page.locator('html').evaluate((element, value) => {
+        element.setAttribute('data-theme', value);
+      }, theme);
+
+      for (const disabled of [false, true]) {
+        const edge = disabled ? 'inactive' : 'brand-edge';
+        await select('range', 'range:2026-03/2026-05', disabled);
+        await expectSelectionPaint(cell(page, 'March 2026'), edge, `${theme} range start`);
+        await expectSelectionPaint(
+          cell(page, 'April 2026'),
+          disabled ? 'inactive' : 'brand',
+          `${theme} inside range`
+        );
+        await expectSelectionPaint(cell(page, 'May 2026'), edge, `${theme} range end`);
+
+        await select('single', '2026-06', disabled);
+        await expectSelectionPaint(cell(page, 'June 2026'), edge, `${theme} single`);
+      }
+    }
   });
 
   test('invalid submission targets the grid and the focus ring stays visible on a selected month', async ({

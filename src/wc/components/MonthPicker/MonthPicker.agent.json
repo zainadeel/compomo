@@ -37,6 +37,7 @@
   ],
   "states": [
     "The first month of a range is an incomplete draft. Hover and focus preview the span. Both endpoints are inclusive and can be chosen in either order.",
+    "Brand color marks only selected months that are available. In an inactive picker, selected months use the faint neutral fill with tertiary text, including at range endpoints, and remain exposed as selected. Values outside the min and max bounds are invalid and are not shown as selected.",
     "The application owns bounds and locale. Native form submission requires a complete valid selection when a value is present."
   ],
   "responsiveBehavior": [
