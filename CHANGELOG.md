@@ -1,5 +1,12 @@
 # Changelog
 
+## [17.2.2](https://github.com/zainadeel/compomo/compare/v17.2.1...v17.2.2) (2026-12-23)
+
+
+### Fixed
+
+* align selected date, month and split button colors with interactivity ([#765](https://github.com/zainadeel/compomo/issues/765)) ([8ec6e3c](https://github.com/zainadeel/compomo/commit/8ec6e3c4d3d204340a4a1c173903fd8ee17460d4))
+
 ## [17.2.1](https://github.com/zainadeel/compomo/compare/v17.2.0...v17.2.1) (2026-12-22)
 
 
